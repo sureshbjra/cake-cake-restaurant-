@@ -1,10 +1,19 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, ChefHat, Heart, Sparkles, UtensilsCrossed } from "lucide-react";
+import {
+  ArrowRight,
+  ChefHat,
+  Flame,
+  Heart,
+  Layers,
+  Sparkles,
+  UtensilsCrossed,
+} from "lucide-react";
 import { CakeCanvasWrapper } from "@/components/cake-canvas-wrapper";
 import { CartDrawer } from "@/components/cart-drawer";
 import { MenuSection } from "@/components/menu-section";
@@ -14,14 +23,52 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CAKE_FLAVORS, RESTAURANT_HIGHLIGHTS } from "@/data/bakery-data";
+import { formatINR } from "@/lib/utils";
 import { useBakeryStore } from "@/store/use-bakery-store";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const MARQUEE_ITEMS = [
+  "Belgian Couverture",
+  "100% Eggless Options",
+  "Custom Wedding Tiers",
+  "Wood-Fired Sourdough",
+  "Specialty Espresso",
+  "Hand-Painted Macarons",
+  "24-Hour Celebration Preorder",
+];
+
 export function BakeryExperience() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const [weightKg, setWeightKg] = useState<number>(1.5);
+  const [eggless, setEggless] = useState<boolean>(true);
+
   const activeFlavor = useBakeryStore((s) => s.activeFlavor);
   const setActiveFlavor = useBakeryStore((s) => s.setActiveFlavor);
+  const isExploded = useBakeryStore((s) => s.isExploded);
+  const toggleExploded = useBakeryStore((s) => s.toggleExploded);
+  const candlesLit = useBakeryStore((s) => s.candlesLit);
+  const toggleCandlesLit = useBakeryStore((s) => s.toggleCandlesLit);
+  const setSelectedCakeForForm = useBakeryStore(
+    (s) => s.setSelectedCakeForForm
+  );
+
+  // Scroll progress ribbon
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  // Hero scroll parallax
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroSectionRef,
+    offset: ["start start", "end start"],
+  });
+  const canvasY = useTransform(heroProgress, [0, 1], [0, 48]);
+  const copyY = useTransform(heroProgress, [0, 1], [0, 22]);
 
   useGSAP(
     () => {
@@ -31,18 +78,19 @@ export function BakeryExperience() {
       if (prefersReduced) return;
 
       gsap.from(".hero-stagger", {
-        y: 26,
+        y: 28,
         opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
+        duration: 0.72,
+        stagger: 0.09,
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
 
       gsap.utils.toArray<HTMLElement>(".reveal-item").forEach((el) => {
         gsap.from(el, {
-          y: 24,
+          y: 28,
           opacity: 0,
+          scale: 0.98,
           duration: 0.65,
           ease: "power2.out",
           clearProps: "transform,opacity",
@@ -53,53 +101,100 @@ export function BakeryExperience() {
           },
         });
       });
+
+      gsap.to(".artisan-marquee-track", {
+        xPercent: -50,
+        duration: 24,
+        ease: "none",
+        repeat: -1,
+      });
     },
     { scope: containerRef }
   );
 
+  const flavorObj =
+    CAKE_FLAVORS.find((f) => f.id === activeFlavor) ?? CAKE_FLAVORS[0];
+  const estimatedPrice = Math.round(
+    flavorObj.pricePerKg * weightKg + (eggless ? 120 : 0)
+  );
+  const estimatedServes = `${Math.round(weightKg * 8)}–${Math.round(
+    weightKg * 10
+  )} guests`;
+
+  const handleLockEstimate = () => {
+    setSelectedCakeForForm(
+      `${flavorObj.name} · ${weightKg} kg (${
+        eggless ? "Eggless" : "Classic Egg"
+      }) · Est. ${formatINR(estimatedPrice)}`
+    );
+    document.getElementById("reserve")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div ref={containerRef} id="top" className="flex min-h-full flex-col">
+      {/* Scroll progress golden ribbon */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress }}
+        className="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-gradient-to-r from-primary via-accent to-primary"
+      />
+
       <Navbar />
 
       <main id="main-content" className="flex-1">
         {/* Hero + Interactive 3D Cake */}
         <section
+          ref={heroSectionRef}
           id="showcase"
-          className="relative overflow-hidden border-b border-border/60 bg-gradient-to-b from-[#fffaf4] via-[#fff4e8] to-background"
+          className="relative overflow-hidden border-b border-border/60 bg-gradient-to-b from-[#fffaf4] via-[#fff2e4] to-background"
         >
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8">
-            <div className="flex flex-col items-start gap-6">
+          {/* Decorative soft blobs */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-primary/10 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-20 -left-16 h-72 w-72 rounded-full bg-accent/15 blur-3xl"
+          />
+
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:px-8">
+            <motion.div
+              style={{ y: copyY }}
+              className="flex flex-col items-start gap-5"
+            >
               <Badge variant="gold" className="hero-stagger">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Freshly Baked Daily · Interactive 3D Preview
+                Freshly Baked Daily · Interactive 3D Studio
               </Badge>
 
               <h1
                 tabIndex={-1}
-                className="hero-stagger font-serif text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+                className="hero-stagger font-serif text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
               >
                 Every slice turns a meal into a{" "}
                 <span className="text-primary">celebration.</span>
               </h1>
 
               <p className="hero-stagger max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Welcome to <strong>Cake &amp; Cake Restaurant</strong> — where
-                handcrafted three-tier celebration cakes meet warm all-day
-                dining, specialty coffee, and French patisserie.
+                Spin our 3-tier cake in 360°,{" "}
+                <strong>explode its sponge &amp; cream layers</strong>, blow out
+                the candles, and customize your price live below.
               </p>
 
               {/* Flavor switcher synced to the 3D cake via Zustand */}
               <div className="hero-stagger w-full">
-                <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Preview a signature flavour in 3D
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  1. Choose flavour (live 3D colour morph)
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {CAKE_FLAVORS.map((flavor) => {
                     const selected = activeFlavor === flavor.id;
                     return (
-                      <button
+                      <motion.button
                         key={flavor.id}
                         type="button"
+                        whileTap={{ scale: 0.95 }}
                         onClick={() => setActiveFlavor(flavor.id)}
                         aria-pressed={selected}
                         className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
@@ -114,20 +209,85 @@ export function BakeryExperience() {
                           aria-hidden="true"
                         />
                         {flavor.shortLabel}
-                      </button>
+                      </motion.button>
                     );
                   })}
                 </div>
               </div>
 
+              {/* Interactive live price & weight estimator card */}
+              <div className="hero-stagger w-full rounded-2xl border border-border bg-card/90 p-4 shadow-sm backdrop-blur">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label
+                    htmlFor="cake-weight-slider"
+                    className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                  >
+                    2. Cake weight:{" "}
+                    <span className="text-foreground">{weightKg} kg</span> (
+                    {estimatedServes})
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setEggless((v) => !v)}
+                    aria-pressed={eggless}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                      eggless
+                        ? "bg-[#e3f3e6] text-[#1f6231]"
+                        : "bg-secondary text-secondary-foreground"
+                    }`}
+                  >
+                    {eggless ? "✓ Eggless (+₹120)" : "Classic Egg"}
+                  </button>
+                </div>
+
+                <input
+                  id="cake-weight-slider"
+                  type="range"
+                  min={0.5}
+                  max={5}
+                  step={0.5}
+                  value={weightKg}
+                  onChange={(e) => setWeightKg(Number(e.target.value))}
+                  className="mt-3 w-full accent-[#b83354] cursor-pointer"
+                />
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                      Live estimate
+                    </p>
+                    <p className="font-serif text-2xl font-bold text-primary">
+                      {formatINR(estimatedPrice)}
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={toggleExploded}
+                      aria-pressed={isExploded}
+                    >
+                      <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                      {isExploded ? "Stack" : "Layers"}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={toggleCandlesLit}
+                      aria-pressed={candlesLit}
+                    >
+                      <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+                      {candlesLit ? "Blow Out" : "Light"}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
               <div className="hero-stagger flex flex-wrap gap-3 pt-1">
-                <a
-                  href="#reserve"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 text-base font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-[#9c2845]"
-                >
-                  Order Custom Cake
+                <Button size="lg" onClick={handleLockEstimate}>
+                  Order This Custom Cake
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </Button>
                 <a
                   href="#menu"
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border bg-card px-8 py-3 text-base font-semibold text-foreground transition-colors hover:bg-muted"
@@ -135,31 +295,50 @@ export function BakeryExperience() {
                   Explore Menu
                 </a>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="hero-stagger">
+            <motion.div style={{ y: canvasY }} className="hero-stagger">
               <CakeCanvasWrapper />
-            </div>
+            </motion.div>
           </div>
         </section>
+
+        {/* Continuous horizontal marquee ribbon */}
+        <div
+          aria-hidden="true"
+          className="overflow-hidden border-b border-border/60 bg-[#241610] py-3 text-[#f5e6d7]"
+        >
+          <div className="artisan-marquee-track flex w-max gap-10 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.2em]">
+            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+              <span key={idx} className="inline-flex items-center gap-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* Highlight Counters */}
         <section className="border-b border-border/60 bg-card/60">
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4 lg:px-8">
             {RESTAURANT_HIGHLIGHTS.map((stat) => (
-              <div key={stat.label} className="reveal-item text-center">
+              <motion.div
+                key={stat.label}
+                whileHover={{ scale: 1.06 }}
+                className="reveal-item rounded-2xl p-3 text-center transition-colors hover:bg-secondary/50"
+              >
                 <p className="font-serif text-3xl font-bold text-primary sm:text-4xl">
                   {stat.value}
                 </p>
                 <p className="mt-1 text-sm font-medium text-muted-foreground">
                   {stat.label}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </section>
 
-        {/* Signature Menu */}
+        {/* Signature Menu with 3D tilt cards */}
         <MenuSection />
 
         {/* Our Craft / Story */}
@@ -195,19 +374,26 @@ export function BakeryExperience() {
                   body: "Every signature flavour can be crafted eggless with personalized themes, toppers, and same-week delivery.",
                 },
               ].map(({ icon: Icon, title, body }) => (
-                <Card key={title} className="reveal-item">
-                  <CardContent className="p-7">
-                    <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <h3 className="font-serif text-xl font-semibold text-foreground">
-                      {title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {body}
-                    </p>
-                  </CardContent>
-                </Card>
+                <motion.div
+                  key={title}
+                  whileHover={{ y: -6 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                  className="reveal-item"
+                >
+                  <Card className="h-full transition-shadow hover:shadow-[0_18px_40px_rgba(36,22,16,0.1)]">
+                    <CardContent className="p-7">
+                      <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <h3 className="font-serif text-xl font-semibold text-foreground">
+                        {title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {body}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               ))}
             </div>
           </div>

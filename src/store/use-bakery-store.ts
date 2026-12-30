@@ -3,6 +3,8 @@
 import { create } from "zustand";
 import type { CakeFlavorId, MenuItem } from "@/data/bakery-data";
 
+export type CakeTierId = "base" | "middle" | "top" | null;
+
 export interface CartItem {
   item: MenuItem;
   quantity: number;
@@ -13,6 +15,12 @@ interface BakeryStore {
   setActiveFlavor: (flavor: CakeFlavorId) => void;
   isRotationPaused: boolean;
   toggleRotationPaused: () => void;
+  isExploded: boolean;
+  toggleExploded: () => void;
+  candlesLit: boolean;
+  toggleCandlesLit: () => void;
+  selectedTier: CakeTierId;
+  setSelectedTier: (tier: CakeTierId) => void;
   cart: CartItem[];
   isCartOpen: boolean;
   setCartOpen: (open: boolean) => void;
@@ -29,6 +37,13 @@ export const useBakeryStore = create<BakeryStore>((set) => ({
   isRotationPaused: false,
   toggleRotationPaused: () =>
     set((state) => ({ isRotationPaused: !state.isRotationPaused })),
+  isExploded: false,
+  toggleExploded: () => set((state) => ({ isExploded: !state.isExploded })),
+  candlesLit: true,
+  toggleCandlesLit: () =>
+    set((state) => ({ candlesLit: !state.candlesLit })),
+  selectedTier: null,
+  setSelectedTier: (selectedTier) => set({ selectedTier }),
   cart: [],
   isCartOpen: false,
   setCartOpen: (isCartOpen) => set({ isCartOpen }),
