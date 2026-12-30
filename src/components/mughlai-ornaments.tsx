@@ -24,7 +24,7 @@ export function MughalLogo({ light = true }: { light?: boolean }) {
             light ? "text-[#faf1e6]" : "text-[#241410]"
           }`}
         >
-          The Mughlai Room
+          Cake &amp; Cake
         </span>
         <span
           className={`mt-1 text-[9px] font-semibold tracking-[0.28em] uppercase ${

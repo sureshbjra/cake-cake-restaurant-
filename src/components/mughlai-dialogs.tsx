@@ -55,7 +55,7 @@ export function CartDrawer() {
   );
 
   const handleOrder = () => {
-    const code = `MR-${Math.floor(1000 + Math.random() * 9000)}`;
+    const code = `CC-${Math.floor(1000 + Math.random() * 9000)}`;
     setOrderedRef(code);
     clearCart();
   };

@@ -17,9 +17,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "The Mughlai Room | Authentic Royal Indian Restaurant & Online Ordering",
+  title: "Cake & Cake | Authentic Royal Mughlai Restaurant & Online Ordering",
   description:
-    "Explore The Mughlai Room — slow-cooked royal biryanis, smoky seekh kebabs, velvety curries, heritage recipes, online ordering, and table reservations.",
+    "Explore Cake & Cake — slow-cooked royal biryanis, smoky seekh kebabs, velvety curries, heritage recipes, online ordering, and table reservations.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,6 +1,6 @@
-# The Mughlai Room
+# Cake & Cake Restaurant
 
-Royal Mughlai / North Indian fine-dining and online food-ordering website built with **Next.js 16 (App Router, TypeScript, React 19)**, **Tailwind CSS v4**, **Framer Motion**, **Lenis**, **Zustand**, **React Hook Form**, and **Zod**.
+Royal Mughlai / North Indian fine-dining and online food-ordering website for **Cake & Cake Restaurant**, built with **Next.js 16 (App Router, TypeScript, React 19)**, **Tailwind CSS v4**, **Framer Motion**, **Lenis**, **Zustand**, **React Hook Form**, and **Zod**.
 
 ## Features
 

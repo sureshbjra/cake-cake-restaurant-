@@ -708,7 +708,7 @@ export function MughlaiExperience() {
               </button>
             </nav>
             <p className="text-xs text-[#f5eae0]/55">
-              © 2026 The Mughlai Room. All Rights Reserved.
+              © 2026 Cake &amp; Cake. All Rights Reserved.
             </p>
           </div>
 
