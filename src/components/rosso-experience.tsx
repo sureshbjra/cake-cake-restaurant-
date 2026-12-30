@@ -4,207 +4,233 @@ import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
+  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { ArrowRight, Pause, Play, Search, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Pause, Play, Search, X } from "lucide-react";
 import { MenuSection } from "@/components/menu-section";
-import { Navbar } from "@/components/navbar";
+import { Navbar, type NavbarTone } from "@/components/navbar";
 import { OrderFormSection } from "@/components/order-form-section";
 import { HERO_SLIDES, ROSSO_HIGHLIGHTS } from "@/data/rosso-data";
 import { withBasePath } from "@/lib/utils";
 
-gsap.registerPlugin(ScrollTrigger);
+const SCROLL_DOTS = [
+  { id: "hero", label: "01 · The Twirl" },
+  { id: "ballet", label: "02 · The Ingredient Ballet" },
+  { id: "masterpiece", label: "03 · The Masterpiece" },
+  { id: "menu", label: "04 · The Menu" },
+  { id: "reserve", label: "05 · Reservations" },
+];
 
-function EditorialHeroForkArtwork({ slideId }: { slideId: string }) {
-  const accent =
-    slideId === "truffle"
-      ? "#d8a863"
-      : slideId === "fire"
-        ? "#c94c31"
-        : "#d49b54";
+const CALLOUTS = [
+  {
+    id: "prawn-left",
+    title: "Wild Tiger Prawn",
+    note: "Charred in garlic butter",
+    positionClass: "top-[16%] left-[2%] sm:left-[4%]",
+    align: "left" as const,
+    lineClass: "left-full top-1/2 ml-3 w-12 sm:w-24 origin-left",
+    range: [0.3, 0.44] as const,
+  },
+  {
+    id: "mussels-left",
+    title: "Black Mussels",
+    note: "Steamed with white wine",
+    positionClass: "top-[44%] left-[0%] sm:left-[2%]",
+    align: "left" as const,
+    lineClass: "left-full top-1/2 ml-3 w-10 sm:w-20 origin-left",
+    range: [0.38, 0.52] as const,
+  },
+  {
+    id: "tomato-left",
+    title: "San Marzano",
+    note: "Sun-ripened tomato confit",
+    positionClass: "bottom-[22%] left-[2%] sm:left-[4%]",
+    align: "left" as const,
+    lineClass: "left-full top-1/2 ml-3 w-12 sm:w-24 origin-left",
+    range: [0.46, 0.6] as const,
+  },
+  {
+    id: "mussels-right",
+    title: "Sea Brine",
+    note: "Fresh morning catch",
+    positionClass: "top-[24%] right-[1%] sm:right-[4%]",
+    align: "right" as const,
+    lineClass: "right-full top-1/2 mr-3 w-12 sm:w-24 origin-right",
+    range: [0.36, 0.5] as const,
+  },
+  {
+    id: "basil-right",
+    title: "Sweet Basil",
+    note: "Genovese torn to order",
+    positionClass: "bottom-[30%] right-[2%] sm:right-[4%]",
+    align: "right" as const,
+    lineClass: "right-full top-1/2 mr-3 w-10 sm:w-22 origin-right",
+    range: [0.48, 0.62] as const,
+  },
+];
 
-  return (
-    <div className="relative mx-auto flex h-[380px] w-full max-w-[440px] items-center justify-center sm:h-[460px] lg:h-[520px]">
-      {/* Subtle warm radial glow behind visual */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle_at_center,rgba(212,155,84,0.22)_0%,rgba(184,41,30,0.12)_45%,transparent_72%)] blur-2xl"
-      />
-      <svg
-        viewBox="0 0 420 480"
-        role="img"
-        aria-label="Editorial illustration of a silver fork lifting twirled spaghetti with shrimp, fresh basil leaves, and falling crimson tomato sauce droplet"
-        className="relative h-full w-full drop-shadow-[0_28px_46px_rgba(0,0,0,0.52)]"
-      >
-        <defs>
-          <linearGradient id="silverFork" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f2eee9" />
-            <stop offset="48%" stopColor="#b8b0a6" />
-            <stop offset="100%" stopColor="#5e5750" />
-          </linearGradient>
-          <linearGradient id="sauceRed" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#cf3726" />
-            <stop offset="100%" stopColor="#7a150e" />
-          </linearGradient>
-          <linearGradient id="shrimpGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ff9f7c" />
-            <stop offset="55%" stopColor="#d9532f" />
-            <stop offset="100%" stopColor="#8c2315" />
-          </linearGradient>
-        </defs>
-
-        {/* Silver fork descending from top right */}
-        <g transform="rotate(-14 230 140)">
-          <rect x="218" y="-30" width="16" height="190" rx="8" fill="url(#silverFork)" />
-          <path
-            d="M196 150 Q226 144 256 150 L256 232 Q256 244 246 244 L242 244 L242 178 L234 178 L234 244 L224 244 L224 178 L216 178 L216 244 L206 244 Q196 244 196 232 Z"
-            fill="url(#silverFork)"
-          />
-        </g>
-
-        {/* Glossy twirled pasta ribbons */}
-        <g fill="none" strokeLinecap="round">
-          <path
-            d="M148 258 C142 204, 286 196, 278 260 C272 316, 152 326, 148 258 Z"
-            stroke={accent}
-            strokeWidth="15"
-          />
-          <path
-            d="M160 270 C158 218, 276 218, 266 274 C258 320, 166 322, 160 270 Z"
-            stroke="#e8ba74"
-            strokeWidth="11"
-          />
-          <path
-            d="M170 250 C180 202, 262 202, 258 256"
-            stroke="#b8291e"
-            strokeWidth="8"
-            opacity="0.88"
-          />
-          {/* Trailing strands */}
-          <path d="M180 304 C174 340, 190 364, 182 396" stroke={accent} strokeWidth="9" />
-          <path d="M214 312 C218 352, 202 380, 212 424" stroke="#e2aa5a" strokeWidth="10" />
-          <path d="M242 300 C252 332, 236 356, 244 388" stroke={accent} strokeWidth="8" />
-          <path d="M196 310 C188 338, 200 356, 196 376" stroke="#b8291e" strokeWidth="5" opacity="0.9" />
-        </g>
-
-        {/* Seared tiger shrimp nestled in the twirl */}
-        <path
-          d="M238 228 C278 212, 312 248, 294 288 C280 318, 242 312, 238 286 C234 268, 258 268, 264 276 C272 260, 260 242, 238 228 Z"
-          fill="url(#shrimpGrad)"
-        />
-        <path
-          d="M294 288 L314 302 L298 312 Z"
-          fill="#8c2315"
-        />
-
-        {/* Fresh basil leaves */}
-        <path
-          d="M168 232 C122 222, 108 188, 132 178 C154 170, 178 198, 168 232 Z"
-          fill="#4a6b2c"
-        />
-        <path
-          d="M166 230 C148 212, 138 196, 134 182"
-          stroke="#7ba24f"
-          strokeWidth="2"
-          fill="none"
-        />
-        <path
-          d="M254 218 C276 184, 314 180, 316 202 C318 220, 286 230, 254 218 Z"
-          fill="#3f5d24"
-        />
-
-        {/* Falling crimson tomato sauce droplets */}
-        <path
-          d="M214 434 C205 448, 204 462, 214 466 C224 462, 223 448, 214 434 Z"
-          fill="url(#sauceRed)"
-        />
-        <circle cx="176" cy="412" r="5" fill="#b8291e" />
-        <circle cx="248" cy="404" r="4" fill="#b8291e" opacity="0.88" />
-      </svg>
-    </div>
+function BalletCallout({
+  callout,
+  progress,
+}: {
+  callout: (typeof CALLOUTS)[number];
+  progress: ReturnType<typeof useScroll>["scrollYProgress"];
+}) {
+  const opacity = useTransform(
+    progress,
+    [callout.range[0], callout.range[1], 0.94, 1],
+    [0, 1, 1, 0.4]
   );
-}
+  const x = useTransform(
+    progress,
+    [callout.range[0], callout.range[1]],
+    [callout.align === "left" ? -18 : 18, 0]
+  );
+  const lineScale = useTransform(
+    progress,
+    [callout.range[0], callout.range[1]],
+    [0, 1]
+  );
 
-function EditorialPlateArtwork() {
   return (
-    <div className="relative mx-auto flex aspect-square max-w-[21rem] items-center justify-center sm:max-w-[26rem]">
-      <div
-        aria-hidden="true"
-        className="absolute inset-6 rounded-full bg-[radial-gradient(circle_at_center,rgba(30,25,22,0.28)_0%,transparent_72%)] blur-2xl translate-y-6"
-      />
-      <div className="relative flex h-full w-full items-center justify-center rounded-full border border-[#1e1916]/15 bg-[radial-gradient(circle_at_32%_28%,#38302b_0%,#1e1916_62%,#100d0b_100%)] shadow-[0_36px_80px_rgba(30,25,22,0.34)]">
-        <div className="flex h-[74%] w-[74%] items-center justify-center rounded-full border border-[#f3efe6]/10 bg-[radial-gradient(circle_at_40%_36%,#2c241f_0%,#171310_80%)]">
-          <svg
-            viewBox="0 0 240 240"
-            role="img"
-            aria-label="Illustration of hand-rolled pasta nest plated in a dark matte ceramic bowl with basil and crimson sauce"
-            className="h-[78%] w-[78%]"
-          >
-            <g fill="none" strokeLinecap="round">
-              <circle cx="120" cy="122" r="64" stroke="#c89248" strokeWidth="14" />
-              <circle cx="118" cy="120" r="52" stroke="#e4b76e" strokeWidth="11" />
-              <circle cx="122" cy="118" r="38" stroke="#b8291e" strokeWidth="9" opacity="0.92" />
-              <circle cx="120" cy="116" r="24" stroke="#e8be7a" strokeWidth="10" />
-            </g>
-            <path
-              d="M118 96 C92 80, 96 52, 118 64 C132 72, 130 88, 118 96 Z"
-              fill="#4a6b2c"
-            />
-            <path
-              d="M132 104 C156 84, 178 96, 166 112 C158 122, 144 114, 132 104 Z"
-              fill="#3d5a22"
-            />
-            <circle cx="102" cy="136" r="9" fill="#b8291e" />
-            <circle cx="146" cy="138" r="7" fill="#cf3726" />
-          </svg>
-        </div>
+    <motion.div
+      style={{ opacity, x }}
+      className={`pointer-events-none absolute z-20 hidden max-w-[175px] md:block ${callout.positionClass} ${
+        callout.align === "right" ? "text-right" : "text-left"
+      }`}
+    >
+      <div className="relative">
+        <p className="font-serif text-sm italic font-semibold text-[#5d1c12] lg:text-base">
+          {callout.title}
+        </p>
+        <p className="mt-0.5 text-[11px] text-[#5f4f47]">{callout.note}</p>
+        <motion.span
+          style={{ scaleX: lineScale }}
+          className={`absolute block h-px bg-[#5d1c12]/55 ${callout.lineClass}`}
+        />
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 export function RossoExperience({
   hasHeroPhoto,
-  hasPlatePhoto,
+  hasBalletPhoto,
+  hasMasterpiecePhoto,
 }: {
   hasHeroPhoto: boolean;
-  hasPlatePhoto: boolean;
+  hasBalletPhoto: boolean;
+  hasMasterpiecePhoto: boolean;
 }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const signatureRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const balletRef = useRef<HTMLElement>(null);
+  const masterpieceRef = useRef<HTMLElement>(null);
   const searchDialogRef = useRef<HTMLDialogElement>(null);
 
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [isAutoPaused, setIsAutoPaused] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [navTone, setNavTone] = useState<NavbarTone>("burgundy");
+  const [chapterLabel, setChapterLabel] = useState<string | null>(null);
+  const [activeDot, setActiveDot] = useState<string>("hero");
 
+  // Global scroll progress bar (top golden hairline)
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,
-    damping: 26,
+    damping: 28,
     restDelta: 0.001,
   });
 
-  const { scrollYProgress: plateProgress } = useScroll({
-    target: signatureRef,
-    offset: ["start end", "end start"],
+  // ACT 1: Hero → Sauce drip stretching down into rising cream section
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
   });
-  const plateY = useTransform(plateProgress, [0, 1], [48, -48]);
-  const plateScale = useTransform(plateProgress, [0, 0.5, 1], [0.94, 1.03, 0.96]);
+  const heroCopyY = useTransform(heroScroll, [0, 1], [0, -75]);
+  const heroCopyOpacity = useTransform(heroScroll, [0, 0.72], [1, 0]);
+  const forkY = useTransform(heroScroll, [0, 1], [0, -60]);
+  const forkScale = useTransform(heroScroll, [0, 1], [1, 1.07]);
+  const dripScaleY = useTransform(heroScroll, [0.05, 0.85], [0.1, 1]);
+  const dripOpacity = useTransform(heroScroll, [0.02, 0.2, 0.9], [0, 1, 0.85]);
+
+  // ACT 2: Sticky Ingredient Ballet S-spiral + callouts
+  const { scrollYProgress: balletScroll } = useScroll({
+    target: balletRef,
+    offset: ["start start", "end end"],
+  });
+  const balletHeadingY = useTransform(balletScroll, [0, 0.35, 0.75], [40, 0, -90]);
+  const balletHeadingOpacity = useTransform(
+    balletScroll,
+    [0, 0.16, 0.56, 0.78],
+    [0.2, 1, 1, 0]
+  );
+  const spiralY = useTransform(balletScroll, [0, 0.5, 1], [-120, 0, 120]);
+  const spiralScale = useTransform(balletScroll, [0, 0.48, 1], [0.84, 1.05, 0.9]);
+  const spiralRotate = useTransform(balletScroll, [0, 0.5, 1], [-5, 0, 4]);
+  const balletChapterOpacity = useTransform(
+    balletScroll,
+    [0.32, 0.48, 0.92, 1],
+    [0, 1, 1, 0.2]
+  );
+
+  // ACT 3: Sticky Masterpiece plating drop + garnish settle
+  const { scrollYProgress: plateScroll } = useScroll({
+    target: masterpieceRef,
+    offset: ["start end", "center center"],
+  });
+  const plateHeadingY = useTransform(plateScroll, [0, 0.7, 1], [50, 0, 0]);
+  const plateHeadingOpacity = useTransform(plateScroll, [0.1, 0.65], [0, 1]);
+  const plateDropY = useTransform(plateScroll, [0.05, 0.85], [-110, 0]);
+  const plateDropScale = useTransform(plateScroll, [0.05, 0.85], [1.12, 1]);
+  const plateCtaOpacity = useTransform(plateScroll, [0.55, 0.95], [0, 1]);
+  const plateCtaY = useTransform(plateScroll, [0.55, 0.95], [24, 0]);
+
+  // Switch navbar tone, chapter label, and right-edge scroll dots cleanly
+  useMotionValueEvent(scrollYProgress, "change", () => {
+    const vh = window.innerHeight || 800;
+    const heroRect = heroRef.current?.getBoundingClientRect();
+    const balletRect = balletRef.current?.getBoundingClientRect();
+    const masterRect = masterpieceRef.current?.getBoundingClientRect();
+    const menuEl = document.getElementById("menu")?.getBoundingClientRect();
+    const reserveEl = document.getElementById("reserve")?.getBoundingClientRect();
+
+    if (reserveEl && reserveEl.top < vh * 0.45) {
+      setNavTone("cream");
+      setChapterLabel("RESERVATIONS");
+      setActiveDot("reserve");
+    } else if (menuEl && menuEl.top < vh * 0.45) {
+      setNavTone("cream");
+      setChapterLabel("THE MENU");
+      setActiveDot("menu");
+    } else if (masterRect && masterRect.top < vh * 0.48) {
+      setNavTone("cream");
+      setChapterLabel("THE MASTERPIECE");
+      setActiveDot("masterpiece");
+    } else if (balletRect && balletRect.top < vh * 0.25) {
+      setNavTone("cream");
+      setChapterLabel("THE INGREDIENT BALLET");
+      setActiveDot("ballet");
+    } else if (heroRect && heroRect.bottom > vh * 0.35) {
+      setNavTone("burgundy");
+      setChapterLabel(null);
+      setActiveDot("hero");
+    } else {
+      setNavTone("burgundy");
+      setChapterLabel(null);
+      setActiveDot("ballet");
+    }
+  });
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) {
-      setIsAutoPaused(true);
-    }
+    if (prefersReduced) setIsAutoPaused(true);
   }, []);
 
   useEffect(() => {
@@ -222,40 +248,6 @@ export function RossoExperience({
     if (!searchOpen && dialog.open) dialog.close();
   }, [searchOpen]);
 
-  useGSAP(
-    () => {
-      const prefersReduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (prefersReduced) return;
-
-      gsap.from(".hero-stagger", {
-        y: 26,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.1,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-
-      gsap.utils.toArray<HTMLElement>(".reveal-item").forEach((el) => {
-        gsap.from(el, {
-          y: 28,
-          opacity: 0,
-          duration: 0.65,
-          ease: "power2.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 86%",
-            once: true,
-          },
-        });
-      });
-    },
-    { scope: containerRef }
-  );
-
   const slide = HERO_SLIDES[activeSlideIndex];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -265,204 +257,322 @@ export function RossoExperience({
   };
 
   return (
-    <div ref={containerRef} id="top" className="flex min-h-full flex-col">
+    <div id="top" className="flex min-h-full flex-col bg-[#f5f0e1]">
+      {/* Thin golden global scroll progress */}
       <motion.div
         aria-hidden="true"
         style={{ scaleX: smoothProgress }}
         className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[#d49b54]"
       />
 
-      <Navbar onOpenSearch={() => setSearchOpen(true)} />
+      <Navbar
+        tone={navTone}
+        chapterLabel={chapterLabel}
+        onOpenSearch={() => setSearchOpen(true)}
+      />
+
+      {/* Right-edge vertical scroll progress dots (matches ROSSO 0:00 → 0:07) */}
+      <nav
+        aria-label="Section progress"
+        className="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 sm:right-6 md:flex"
+      >
+        {SCROLL_DOTS.map((dot) => {
+          const active = activeDot === dot.id;
+          return (
+            <a
+              key={dot.id}
+              href={`#${dot.id}`}
+              aria-label={`Jump to ${dot.label}`}
+              className={`rounded-full transition-all duration-300 ${
+                active
+                  ? navTone === "burgundy"
+                    ? "h-6 w-2 bg-[#f5f0e1]"
+                    : "h-6 w-2 bg-[#5d1c12]"
+                  : navTone === "burgundy"
+                    ? "h-2 w-2 bg-[#f5f0e1]/38 hover:bg-[#f5f0e1]/75"
+                    : "h-2 w-2 bg-[#5d1c12]/30 hover:bg-[#5d1c12]/70"
+              }`}
+            />
+          );
+        })}
+      </nav>
 
       <main id="main-content" className="flex-1">
-        {/* SECTION 01 — Deep Burgundy ROSSO Hero */}
+        {/* ACT 1 (0:00–0:02) — Deep Burgundy Hero + Stretching Sauce Drip */}
         <section
+          ref={heroRef}
           id="hero"
-          className="relative flex min-h-[100svh] items-center overflow-hidden bg-[radial-gradient(circle_at_74%_44%,#621b15_0%,#4a1410_38%,#3a0d0a_74%,#290806_100%)] pt-24 pb-16 text-[#f3efe6]"
+          className="relative flex min-h-[104svh] items-center overflow-hidden bg-[radial-gradient(circle_at_72%_44%,#702418_0%,#5d1c12_38%,#46130b_76%,#2c0905_100%)] pt-24 pb-20 text-[#f5f0e1]"
         >
-          {/* Left rotated editorial rail */}
+          {/* Left vertical rail */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-5 hidden -translate-y-1/2 flex-col items-center gap-4 text-[#f3efe6]/48 xl:flex"
+            className="pointer-events-none absolute top-1/2 left-5 hidden -translate-y-1/2 flex-col items-center gap-4 text-[#f5f0e1]/50 xl:flex"
           >
             <span className="section-rail text-[10px] font-semibold tracking-[0.32em] uppercase">
-              SECTION {slide.sectionCode}
+              SECTION 01
             </span>
-            <span className="h-12 w-px bg-[#f3efe6]/28" />
-            <span className="font-serif text-sm font-semibold">
-              {slide.sectionCode}
-            </span>
+            <span className="h-12 w-px bg-[#f5f0e1]/30" />
+            <span className="font-serif text-sm font-semibold">01</span>
           </div>
 
-          <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:px-14">
-            {/* Editorial Copy */}
-            <div className="lg:col-span-6">
+          <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-6 sm:px-10 lg:grid-cols-12 lg:px-14">
+            <motion.div
+              style={{ y: heroCopyY, opacity: heroCopyOpacity }}
+              className="lg:col-span-6"
+            >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={slide.id}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.34, ease: "easeOut" }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
                   className="flex flex-col items-start"
                 >
-                  <p className="hero-stagger text-[11px] font-semibold tracking-[0.34em] uppercase text-[#d49b54]">
+                  <p className="text-[11px] font-semibold tracking-[0.34em] uppercase text-[#d49b54]">
                     {slide.eyebrow}
                   </p>
-
                   <h1
                     tabIndex={-1}
-                    className="hero-stagger mt-5 font-serif text-5xl font-bold leading-[0.98] tracking-[-0.015em] text-[#f3efe6] sm:text-6xl lg:text-[4.9rem]"
+                    className="mt-5 font-serif text-5xl font-bold leading-[0.96] tracking-[-0.015em] text-[#f5f0e1] sm:text-6xl lg:text-[5rem]"
                   >
                     {slide.headlineLine1}
                     <br />
                     {slide.headlineLine2}
                   </h1>
-
-                  <p className="hero-stagger mt-6 max-w-md text-base leading-relaxed text-[#f3efe6]/78 sm:text-lg">
+                  <p className="mt-6 max-w-md text-base leading-relaxed text-[#f5f0e1]/80 sm:text-lg">
                     {slide.subcopy}
                   </p>
-
-                  <div className="hero-stagger mt-9 flex flex-wrap items-center gap-4">
-                    <a
-                      href={slide.ctaHref}
-                      className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#f3efe6] px-8 py-3 text-[11px] font-bold tracking-[0.22em] uppercase text-[#1e1916] shadow-[0_12px_36px_rgba(0,0,0,0.28)] transition-transform hover:scale-[1.03] hover:bg-white active:scale-95"
-                    >
-                      {slide.ctaLabel}
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  </div>
+                  <a
+                    href={slide.ctaHref}
+                    className="mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#f5f0e1] px-8 py-3 text-[11px] font-bold tracking-[0.22em] uppercase text-[#2b1b17] shadow-[0_14px_38px_rgba(0,0,0,0.3)] transition-transform hover:scale-[1.03] hover:bg-white active:scale-95"
+                  >
+                    {slide.ctaLabel}
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                 </motion.div>
               </AnimatePresence>
+            </motion.div>
+
+            {/* Right: Seamless Silver Fork Twirl + Stretching Sauce Drip */}
+            <div className="relative flex flex-col items-center lg:col-span-6">
+              <motion.div
+                style={{ y: forkY, scale: forkScale }}
+                className="relative w-full max-w-[460px]"
+              >
+                {hasHeroPhoto && (
+                  <img
+                    src={withBasePath("/images/rosso-hero.jpg")}
+                    alt="Silver fork twirling glossy marinara spaghetti with seared tiger prawn, basil leaf, and falling crimson sauce droplet"
+                    className="mx-auto aspect-[3/4] max-h-[540px] w-full object-cover [mask-image:radial-gradient(ellipse_78%_80%_at_50%_46%,black_60%,transparent_100%)]"
+                  />
+                )}
+              </motion.div>
+
+              {/* Hero dots + Pause/Play */}
+              <div className="mt-2 flex items-center gap-3">
+                <div
+                  role="group"
+                  aria-label="Hero showcase slides"
+                  className="flex items-center gap-2"
+                >
+                  {HERO_SLIDES.map((s, idx) => {
+                    const active = idx === activeSlideIndex;
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setActiveSlideIndex(idx)}
+                        aria-label={`View slide ${idx + 1}: ${s.eyebrow}`}
+                        aria-pressed={active}
+                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                          active
+                            ? "w-8 bg-[#f5f0e1]"
+                            : "w-2 bg-[#f5f0e1]/35 hover:bg-[#f5f0e1]/70"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsAutoPaused((p) => !p)}
+                  aria-label={
+                    isAutoPaused ? "Play slideshow" : "Pause slideshow"
+                  }
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#f5f0e1]/28 text-[#f5f0e1]/85 hover:border-[#d49b54] hover:text-[#d49b54] cursor-pointer"
+                >
+                  {isAutoPaused ? (
+                    <Play className="h-3 w-3" aria-hidden="true" />
+                  ) : (
+                    <Pause className="h-3 w-3" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Animated vertical crimson sauce strand stretching across the Hero→Cream boundary on scroll */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: dripScaleY, opacity: dripOpacity }}
+            className="pointer-events-none absolute right-[24%] bottom-0 z-20 hidden h-44 w-2.5 origin-top rounded-b-full bg-gradient-to-b from-[#b82a1e] via-[#a31d14] to-[#7c120b] shadow-[0_6px_18px_rgba(184,42,30,0.45)] lg:block"
+          />
+
+          {/* Scroll indicator cue */}
+          <a
+            href="#ballet"
+            className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 text-[10px] font-semibold tracking-[0.26em] uppercase text-[#f5f0e1]/65 hover:text-[#f5f0e1]"
+          >
+            Scroll to twirl
+            <ArrowDown className="h-3.5 w-3.5 animate-bounce" aria-hidden="true" />
+          </a>
+
+          {/* Slight cream horizon peeking at the bottom edge (0:00 frame!) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-5 rounded-t-[2rem] bg-[#f5f0e1]"
+          />
+        </section>
+
+        {/* ACT 2 (0:03–0:04) — Sticky "THE INGREDIENT BALLET" Scrollytelling Stage */}
+        <section
+          ref={balletRef}
+          id="ballet"
+          className="relative min-h-[210vh] bg-[#f5f0e1] text-[#2b1b17]"
+        >
+          <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pt-16">
+            {/* Left vertical rail */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-5 hidden -translate-y-1/2 flex-col items-center gap-4 text-[#2b1b17]/40 xl:flex"
+            >
+              <span className="section-rail text-[10px] font-semibold tracking-[0.3em] uppercase">
+                SECTION 02
+              </span>
+              <span className="h-12 w-px bg-[#2b1b17]/25" />
+              <span className="font-serif text-sm font-semibold">02</span>
             </div>
 
-            {/* Hero Visual + Horizontal Slide Dots */}
-            <div className="hero-stagger flex flex-col items-center lg:col-span-6">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={slide.id}
-                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 1.02, y: -10 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                  className="w-full"
-                >
-                  {hasHeroPhoto ? (
-                    <div className="relative mx-auto flex max-w-[460px] items-center justify-center">
-                      <img
-                        src={withBasePath("/images/rosso-hero.jpg")}
-                        alt={slide.dishLabel}
-                        className="mx-auto aspect-[3/4] max-h-[560px] w-full object-cover [mask-image:radial-gradient(ellipse_78%_80%_at_50%_48%,black_58%,transparent_100%)]"
-                      />
-                    </div>
-                  ) : (
-                    <EditorialHeroForkArtwork slideId={slide.id} />
-                  )}
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Dish caption + Slide dots + Pause/Play */}
-              <div className="mt-4 flex flex-col items-center gap-3">
-                <p className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#f3efe6]/55">
-                  {slide.dishLabel} · {slide.accentNote}
+            <div className="relative mx-auto flex h-full w-full max-w-6xl items-center justify-center px-6 sm:px-10">
+              {/* Upper-left editorial headline ("A LITTLE BIT OF EVERYTHING.") */}
+              <motion.div
+                style={{ y: balletHeadingY, opacity: balletHeadingOpacity }}
+                className="pointer-events-none absolute top-10 left-6 z-20 sm:top-16 sm:left-10"
+              >
+                <p className="text-[10px] font-semibold tracking-[0.32em] uppercase text-[#5d1c12]">
+                  THE TWIRL
                 </p>
-                <div className="flex items-center gap-3">
-                  <div
-                    role="group"
-                    aria-label="Hero showcase slides"
-                    className="flex items-center gap-2"
-                  >
-                    {HERO_SLIDES.map((s, idx) => {
-                      const active = idx === activeSlideIndex;
-                      return (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => setActiveSlideIndex(idx)}
-                          aria-label={`View slide ${idx + 1}: ${s.eyebrow}`}
-                          aria-pressed={active}
-                          className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                            active
-                              ? "w-8 bg-[#f3efe6]"
-                              : "w-2 bg-[#f3efe6]/35 hover:bg-[#f3efe6]/65"
-                          }`}
-                        />
-                      );
-                    })}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsAutoPaused((p) => !p)}
-                    aria-label={
-                      isAutoPaused ? "Play slideshow" : "Pause slideshow"
-                    }
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#f3efe6]/28 text-[#f3efe6]/80 hover:border-[#d49b54] hover:text-[#d49b54] cursor-pointer"
-                  >
-                    {isAutoPaused ? (
-                      <Play className="h-3 w-3" aria-hidden="true" />
-                    ) : (
-                      <Pause className="h-3 w-3" aria-hidden="true" />
-                    )}
-                  </button>
-                </div>
-              </div>
+                <h2 className="mt-2 font-serif text-3xl font-bold leading-[1.02] tracking-tight sm:text-5xl">
+                  A LITTLE BIT OF
+                  <br />
+                  EVERYTHING.
+                </h2>
+              </motion.div>
+
+              {/* Bottom-left subtle chapter label appearing once callouts lock in */}
+              <motion.p
+                style={{ opacity: balletChapterOpacity }}
+                className="pointer-events-none absolute bottom-10 left-6 z-20 hidden text-[10px] font-semibold tracking-[0.32em] uppercase text-[#5d1c12] sm:block sm:left-10"
+              >
+                The Ingredient Ballet · Hoverless Scroll Anatomy
+              </motion.p>
+
+              {/* Central Exploding Spaghetti S-Spiral with scroll-linked descent & rotation */}
+              <motion.div
+                style={{ y: spiralY, scale: spiralScale, rotate: spiralRotate }}
+                className="relative z-10 flex h-[72svh] w-full max-w-[460px] items-center justify-center will-change-transform"
+              >
+                {hasBalletPhoto && (
+                  <img
+                    src={withBasePath("/images/rosso-ballet.jpg")}
+                    alt="Exploding vertical S-spiral of marinara spaghetti with floating tiger prawns, open black mussels, cherry tomatoes, and fresh basil leaves"
+                    className="h-full w-auto object-contain mix-blend-multiply [mask-image:radial-gradient(ellipse_85%_88%_at_50%_50%,black_72%,transparent_100%)]"
+                  />
+                )}
+              </motion.div>
+
+              {/* Hairline leader lines & italic ingredient callouts revealed on scroll */}
+              {CALLOUTS.map((callout) => (
+                <BalletCallout
+                  key={callout.id}
+                  callout={callout}
+                  progress={balletScroll}
+                />
+              ))}
             </div>
           </div>
         </section>
 
-        {/* SECTION 02 — Warm Cream Scroll Transition ("YOU...") */}
+        {/* ACT 3 (0:05–0:07) — "THE MASTERPIECE" Mid-Air Plating Drop */}
         <section
-          ref={signatureRef}
-          id="signature"
-          className="relative overflow-hidden bg-[#f3efe6] py-24 text-[#1e1916] sm:py-32"
+          ref={masterpieceRef}
+          id="masterpiece"
+          className="relative flex min-h-[108svh] items-center overflow-hidden border-t border-[#2b1b17]/10 bg-[#f5f0e1] py-24 text-[#2b1b17]"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-24 left-5 hidden flex-col items-center gap-4 text-[#1e1916]/40 xl:flex"
+            className="pointer-events-none absolute top-24 left-5 hidden -translate-y-0 flex-col items-center gap-4 text-[#2b1b17]/40 xl:flex"
           >
             <span className="section-rail text-[10px] font-semibold tracking-[0.3em] uppercase">
-              SECTION 02
+              SECTION 03
             </span>
-            <span className="h-10 w-px bg-[#1e1916]/25" />
-            <span className="font-serif text-sm font-semibold">02</span>
+            <span className="h-12 w-px bg-[#2b1b17]/25" />
+            <span className="font-serif text-sm font-semibold">03</span>
           </div>
 
-          <div className="mx-auto max-w-5xl px-6 text-center sm:px-10">
-            <p className="reveal-item text-[11px] font-semibold tracking-[0.32em] uppercase text-[#4a1410]">
-              THE TWIRL
-            </p>
-            <h2 className="reveal-item mt-4 font-serif text-4xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              YOU TASTE
-              <br />
-              ITALY FIRST.
-            </h2>
-            <p className="reveal-item mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#5f5148]">
-              Bronze-die pasta, slow-simmered San Marzano tomatoes, cold-pressed
-              olive oil, and evenings built to linger around the table.
-            </p>
-
+          <div className="mx-auto flex max-w-5xl flex-col items-center px-6 text-center sm:px-10">
             <motion.div
-              style={{ y: plateY, scale: plateScale }}
-              className="mx-auto mt-14 max-w-md"
+              style={{ y: plateHeadingY, opacity: plateHeadingOpacity }}
             >
-              {hasPlatePhoto ? (
+              <p className="font-serif text-lg font-semibold text-[#5d1c12]/70">
+                03
+              </p>
+              <p className="mt-2 text-[11px] font-semibold tracking-[0.34em] uppercase text-[#5d1c12]">
+                THE MASTERPIECE
+              </p>
+              <h2 className="mt-4 font-serif text-4xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+                YOUR TABLE IS
+                <br />
+                WAITING.
+              </h2>
+            </motion.div>
+
+            {/* Cinematic Plating Drop onto wide white ceramic plate */}
+            <motion.div
+              style={{ y: plateDropY, scale: plateDropScale }}
+              className="relative mt-8 w-full max-w-xl will-change-transform"
+            >
+              {hasMasterpiecePhoto && (
                 <img
-                  src={withBasePath("/images/rosso-plate.jpg")}
-                  alt="Artisanal truffle tagliatelle plated on matte dark charcoal ceramic bowl"
-                  className="mx-auto aspect-square w-full object-cover [mask-image:radial-gradient(ellipse_78%_78%_at_50%_50%,black_62%,transparent_100%)]"
+                  src={withBasePath("/images/rosso-masterpiece.jpg")}
+                  alt="Plated marinara spaghetti topped with seared tiger prawn and basil, flanked by open black mussels and cherry tomatoes on white ceramic plate"
+                  className="mx-auto aspect-[4/3] w-full object-contain mix-blend-multiply [mask-image:radial-gradient(ellipse_88%_88%_at_50%_50%,black_75%,transparent_100%)]"
                 />
-              ) : (
-                <EditorialPlateArtwork />
               )}
             </motion.div>
 
-            <div className="mt-16 grid grid-cols-2 gap-8 border-t border-[#1e1916]/12 pt-10 md:grid-cols-4">
+            <motion.div
+              style={{ opacity: plateCtaOpacity, y: plateCtaY }}
+              className="mt-8"
+            >
+              <a
+                href="#reserve"
+                className="inline-flex min-h-12 items-center gap-3 rounded-full border border-[#2b1b17] bg-transparent px-9 py-3 text-[11px] font-bold tracking-[0.22em] uppercase text-[#2b1b17] transition-all hover:bg-[#5d1c12] hover:border-[#5d1c12] hover:text-[#f5f0e1]"
+              >
+                BOOK A TABLE
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </motion.div>
+
+            <div className="mt-16 grid w-full grid-cols-2 gap-8 border-t border-[#2b1b17]/12 pt-10 md:grid-cols-4">
               {ROSSO_HIGHLIGHTS.map((stat) => (
-                <div key={stat.label} className="reveal-item">
-                  <p className="font-serif text-3xl font-bold text-[#4a1410] sm:text-4xl">
+                <div key={stat.label}>
+                  <p className="font-serif text-3xl font-bold text-[#5d1c12] sm:text-4xl">
                     {stat.value}
                   </p>
-                  <p className="mt-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#5f5148]">
+                  <p className="mt-1.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#5f4f47]">
                     {stat.label}
                   </p>
                 </div>
@@ -471,25 +581,25 @@ export function RossoExperience({
           </div>
         </section>
 
-        {/* SECTION 03 — Editorial Fine-Dining Menu */}
+        {/* SECTION 04 — Editorial Menu */}
         <MenuSection
           searchQuery={searchQuery}
           onClearSearch={() => setSearchQuery("")}
         />
 
-        {/* SECTION 04 — Reservations */}
+        {/* SECTION 05 — Reservations */}
         <OrderFormSection />
       </main>
 
       {/* Deep Oxblood Minimalist Footer */}
-      <footer className="overflow-hidden bg-[#290806] text-[#f3efe6]">
+      <footer className="overflow-hidden bg-[#2c0905] text-[#f5f0e1]">
         <div className="mx-auto max-w-7xl px-6 pt-16 pb-10 sm:px-10 lg:px-14">
-          <div className="flex flex-col items-start justify-between gap-8 border-b border-[#f3efe6]/12 pb-12 sm:flex-row sm:items-end">
+          <div className="flex flex-col items-start justify-between gap-8 border-b border-[#f5f0e1]/12 pb-12 sm:flex-row sm:items-end">
             <div>
               <p className="font-serif text-2xl font-bold tracking-[0.08em]">
                 ROSSO
               </p>
-              <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#f3efe6]/68">
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#f5f0e1]/68">
                 Italian restaurant &amp; fine dining · Tue – Sun, 12:30 PM –
                 11:00 PM.
               </p>
@@ -497,25 +607,31 @@ export function RossoExperience({
             <div className="flex flex-wrap items-center gap-7">
               <a
                 href="#hero"
-                className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#f3efe6]/80 hover:text-[#d49b54]"
+                className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#f5f0e1]/80 hover:text-[#d49b54]"
               >
                 Home
               </a>
               <a
-                href="#signature"
-                className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#f3efe6]/80 hover:text-[#d49b54]"
+                href="#ballet"
+                className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#f5f0e1]/80 hover:text-[#d49b54]"
               >
-                Story
+                The Ballet
+              </a>
+              <a
+                href="#masterpiece"
+                className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#f5f0e1]/80 hover:text-[#d49b54]"
+              >
+                Masterpiece
               </a>
               <a
                 href="#menu"
-                className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#f3efe6]/80 hover:text-[#d49b54]"
+                className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#f5f0e1]/80 hover:text-[#d49b54]"
               >
                 Menu
               </a>
               <a
                 href="#reserve"
-                className="inline-flex min-h-10 items-center rounded-full bg-[#f3efe6] px-6 py-2 text-[11px] font-bold tracking-[0.18em] uppercase text-[#1e1916] hover:bg-white"
+                className="inline-flex min-h-10 items-center rounded-full bg-[#f5f0e1] px-6 py-2 text-[11px] font-bold tracking-[0.18em] uppercase text-[#2b1b17] hover:bg-white"
               >
                 Book a Table
               </a>
@@ -523,14 +639,14 @@ export function RossoExperience({
           </div>
           <p
             aria-hidden="true"
-            className="mt-8 select-none text-center font-serif text-6xl font-bold tracking-[0.18em] text-[#f3efe6]/[0.06] sm:text-9xl"
+            className="mt-8 select-none text-center font-serif text-6xl font-bold tracking-[0.18em] text-[#f5f0e1]/[0.06] sm:text-9xl"
           >
             ROSSO
           </p>
         </div>
       </footer>
 
-      {/* Native <dialog> search overlay wired to navbar Search pill */}
+      {/* Native <dialog> search overlay */}
       <dialog
         ref={searchDialogRef}
         aria-labelledby="search-menu-title"
@@ -541,7 +657,7 @@ export function RossoExperience({
         onClick={(e) => {
           if (e.target === searchDialogRef.current) setSearchOpen(false);
         }}
-        className="m-auto w-[min(92vw,520px)] rounded-2xl border border-[#1e1916]/15 bg-[#f3efe6] p-6 text-[#1e1916] shadow-2xl backdrop:bg-[#290806]/65 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(92vw,520px)] rounded-2xl border border-[#2b1b17]/15 bg-[#f5f0e1] p-6 text-[#2b1b17] shadow-2xl backdrop:bg-[#2c0905]/65 backdrop:backdrop-blur-sm"
       >
         <div className="flex items-center justify-between">
           <h2 id="search-menu-title" className="font-serif text-2xl font-semibold">
@@ -551,19 +667,22 @@ export function RossoExperience({
             type="button"
             onClick={() => setSearchOpen(false)}
             aria-label="Close search"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#1e1916]/20 hover:bg-[#ede6d8] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2b1b17]/20 hover:bg-[#e8e0cc] cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
         <search>
           <form onSubmit={handleSearchSubmit} className="mt-5 flex flex-col gap-4">
-            <label htmlFor="menu-search-input" className="text-xs font-semibold tracking-[0.16em] uppercase text-[#5f5148]">
+            <label
+              htmlFor="menu-search-input"
+              className="text-xs font-semibold tracking-[0.16em] uppercase text-[#5f4f47]"
+            >
               Dish, ingredient, or course
             </label>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#5f5148]"
+                className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#5f4f47]"
                 aria-hidden="true"
               />
               <input
@@ -573,7 +692,7 @@ export function RossoExperience({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Try truffle, burrata, shrimp, tiramisu..."
                 autoFocus
-                className="min-h-12 w-full rounded-full border border-[#1e1916]/25 bg-[#faf7f1] pr-4 pl-11 text-base text-[#1e1916]"
+                className="min-h-12 w-full rounded-full border border-[#2b1b17]/25 bg-[#faf6eb] pr-4 pl-11 text-base text-[#2b1b17]"
               />
             </div>
             <div className="flex justify-end gap-2">
@@ -583,13 +702,13 @@ export function RossoExperience({
                   setSearchQuery("");
                   setSearchOpen(false);
                 }}
-                className="min-h-10 rounded-full px-5 text-xs font-semibold tracking-[0.16em] uppercase text-[#5f5148] hover:bg-[#ede6d8] cursor-pointer"
+                className="min-h-10 rounded-full px-5 text-xs font-semibold tracking-[0.16em] uppercase text-[#5f4f47] hover:bg-[#e8e0cc] cursor-pointer"
               >
                 Reset
               </button>
               <button
                 type="submit"
-                className="min-h-10 rounded-full bg-[#4a1410] px-6 text-xs font-semibold tracking-[0.16em] uppercase text-[#f3efe6] hover:bg-[#3a0d0a] cursor-pointer"
+                className="min-h-10 rounded-full bg-[#5d1c12] px-6 text-xs font-semibold tracking-[0.16em] uppercase text-[#f5f0e1] hover:bg-[#46130b] cursor-pointer"
               >
                 Find Dishes
               </button>

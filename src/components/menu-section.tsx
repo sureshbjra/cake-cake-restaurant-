@@ -40,10 +40,10 @@ export function MenuSection({
         className="pointer-events-none absolute top-24 left-5 hidden flex-col items-center gap-4 text-[#1e1916]/40 xl:flex"
       >
         <span className="section-rail text-[10px] font-semibold tracking-[0.3em] uppercase">
-          SECTION 03
+          SECTION 04
         </span>
         <span className="h-10 w-px bg-[#1e1916]/25" />
-        <span className="font-serif text-sm font-semibold">03</span>
+        <span className="font-serif text-sm font-semibold">04</span>
       </div>
 
       <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 lg:px-14">

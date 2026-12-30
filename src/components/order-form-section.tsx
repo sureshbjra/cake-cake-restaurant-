@@ -94,10 +94,10 @@ export function OrderFormSection() {
         className="pointer-events-none absolute top-24 left-5 hidden flex-col items-center gap-4 text-[#1e1916]/40 xl:flex"
       >
         <span className="section-rail text-[10px] font-semibold tracking-[0.3em] uppercase">
-          SECTION 04
+          SECTION 05
         </span>
         <span className="h-10 w-px bg-[#1e1916]/25" />
-        <span className="font-serif text-sm font-semibold">04</span>
+        <span className="font-serif text-sm font-semibold">05</span>
       </div>
 
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:px-10 lg:grid-cols-12 lg:px-14">
