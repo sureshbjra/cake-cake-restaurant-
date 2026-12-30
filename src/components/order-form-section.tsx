@@ -1,20 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CalendarDays, CheckCircle2, Clock, MapPin, Phone } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useBakeryStore } from "@/store/use-bakery-store";
 
-const bookingSchema = z.object({
-  requestType: z.enum(["custom-cake", "table-booking", "event-catering"]),
+const reserveSchema = z.object({
+  seating: z.enum(["dining-room", "chefs-counter", "private-table"]),
   fullName: z
     .string()
     .trim()
@@ -35,395 +32,276 @@ const bookingSchema = z.object({
   preferredDate: z
     .string()
     .trim()
-    .min(1, "Please choose your preferred date."),
-  details: z
-    .string()
-    .trim()
-    .min(10, "Share a few details such as cake flavour, weight, or guest count."),
+    .min(1, "Please choose your preferred evening."),
+  notes: z.string().trim().max(400).optional(),
 });
 
-type BookingFormValues = z.infer<typeof bookingSchema>;
+type ReserveValues = z.infer<typeof reserveSchema>;
 
-const REQUEST_OPTIONS = [
-  {
-    value: "custom-cake" as const,
-    label: "Custom Cake Order",
-    helper: "Birthdays, weddings & designer tiers",
-  },
-  {
-    value: "table-booking" as const,
-    label: "Table Reservation",
-    helper: "Brunch, high tea & dinner seating",
-  },
-  {
-    value: "event-catering" as const,
-    label: "Event Dessert Bar",
-    helper: "Corporate & private celebrations",
-  },
+const SEATING_OPTIONS = [
+  { value: "dining-room" as const, label: "Main Dining Room", hint: "Candlelit tables" },
+  { value: "chefs-counter" as const, label: "Chef’s Counter", hint: "Open pasta kitchen" },
+  { value: "private-table" as const, label: "Private Wine Room", hint: "Groups of 6–12" },
 ];
 
 export function OrderFormSection() {
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
-  const selectedCakeForForm = useBakeryStore((s) => s.selectedCakeForForm);
-  const clearCart = useBakeryStore((s) => s.clearCart);
+  const [confirmation, setConfirmation] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
-    setValue,
     setFocus,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<BookingFormValues>({
-    resolver: zodResolver(bookingSchema),
+  } = useForm<ReserveValues>({
+    resolver: zodResolver(reserveSchema),
     mode: "onTouched",
     defaultValues: {
-      requestType: "custom-cake",
+      seating: "dining-room",
       fullName: "",
       phone: "",
       email: "",
       preferredDate: "",
-      details: "",
+      notes: "",
     },
   });
 
-  useEffect(() => {
-    if (selectedCakeForForm) {
-      setValue("requestType", "custom-cake");
-      setValue(
-        "details",
-        `Order Box Items: ${selectedCakeForForm}. Please confirm availability and pickup/delivery time.`
-      );
-    }
-  }, [selectedCakeForForm, setValue]);
-
-  const onSubmit = async (data: BookingFormValues) => {
-    await new Promise((resolve) => setTimeout(resolve, 450));
-    const code = `CC-${Math.floor(1000 + Math.random() * 9000)}`;
-    setSubmittedRef(`${code} (${data.fullName})`);
-    clearCart();
-    reset({
-      requestType: "custom-cake",
-      fullName: "",
-      phone: "",
-      email: "",
-      preferredDate: "",
-      details: "",
-    });
+  const onSubmit = async (data: ReserveValues) => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    const code = `RS-${Math.floor(1000 + Math.random() * 9000)}`;
+    setConfirmation(`${code} — ${data.fullName}`);
+    reset();
   };
 
   const onInvalid = (formErrors: typeof errors) => {
-    const order: (keyof BookingFormValues)[] = [
+    const fields: (keyof ReserveValues)[] = [
       "fullName",
       "phone",
       "email",
       "preferredDate",
-      "details",
     ];
-    const first = order.find((key) => Boolean(formErrors[key]));
+    const first = fields.find((f) => Boolean(formErrors[f]));
     if (first) setFocus(first);
   };
 
   return (
     <section
       id="reserve"
-      className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8"
+      className="relative scroll-mt-20 border-t border-[#1e1916]/12 bg-[#f3efe6] text-[#1e1916]"
     >
-      <div className="grid gap-10 lg:grid-cols-5">
-        <div className="reveal-item lg:col-span-2">
-          <Badge variant="default" className="mb-4">
-            <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-            Custom Orders &amp; Reservations
-          </Badge>
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Plan your next sweet celebration
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-24 left-5 hidden flex-col items-center gap-4 text-[#1e1916]/40 xl:flex"
+      >
+        <span className="section-rail text-[10px] font-semibold tracking-[0.3em] uppercase">
+          SECTION 04
+        </span>
+        <span className="h-10 w-px bg-[#1e1916]/25" />
+        <span className="font-serif text-sm font-semibold">04</span>
+      </div>
+
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:px-10 lg:grid-cols-12 lg:px-14">
+        <div className="reveal-item lg:col-span-5">
+          <p className="text-[11px] font-semibold tracking-[0.3em] uppercase text-[#4a1410]">
+            RESERVATIONS
+          </p>
+          <h2 className="mt-3 font-serif text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
+            Your table is waiting.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            Reserve a cozy dining table or send your custom cake brief. Our
-            pastry chef reviews every request personally and confirms within 2
-            hours.
+          <p className="mt-5 text-base leading-relaxed text-[#5f5148]">
+            Book an intimate candlelit dinner, a seat beside the pasta bench, or
+            our private cellar table for celebrations.
           </p>
 
-          <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-border bg-secondary/50 p-6">
-            <div className="flex items-start gap-3">
-              <MapPin
-                className="mt-0.5 h-5 w-5 shrink-0 text-primary"
-                aria-hidden="true"
-              />
+          <div className="mt-10 flex flex-col gap-5 border-t border-[#1e1916]/15 pt-8">
+            <div className="flex items-start gap-3.5">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#4a1410]" aria-hidden="true" />
               <div>
-                <p className="text-sm font-semibold text-foreground">
-                  Visit Cake &amp; Cake Restaurant
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  42 Blossom Avenue, Heritage Square (update address in{" "}
-                  <code className="rounded bg-card px-1 py-0.5 text-xs">
-                    order-form-section.tsx
-                  </code>
-                  )
-                </p>
+                <p className="text-sm font-semibold">ROSSO Italian Restaurant</p>
+                <p className="text-sm text-[#5f5148]">18 Via Roma Terrace (sample address)</p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Clock
-                className="mt-0.5 h-5 w-5 shrink-0 text-primary"
-                aria-hidden="true"
-              />
+            <div className="flex items-start gap-3.5">
+              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#4a1410]" aria-hidden="true" />
               <div>
-                <p className="text-sm font-semibold text-foreground">
-                  Opening Hours
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Daily, 9:00 AM – 10:30 PM
-                </p>
+                <p className="text-sm font-semibold">Dinner &amp; Weekend Lunch</p>
+                <p className="text-sm text-[#5f5148]">Tue – Sun, 12:30 PM – 11:00 PM</p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Phone
-                className="mt-0.5 h-5 w-5 shrink-0 text-primary"
-                aria-hidden="true"
-              />
+            <div className="flex items-start gap-3.5">
+              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#4a1410]" aria-hidden="true" />
               <div>
-                <p className="text-sm font-semibold text-foreground">
-                  Direct Pastry Desk
-                </p>
-                <p className="text-sm text-muted-foreground">+91 98765 43210</p>
+                <p className="text-sm font-semibold">Host Desk</p>
+                <p className="text-sm text-[#5f5148]">+91 98765 43210</p>
               </div>
             </div>
           </div>
         </div>
 
-        <Card className="reveal-item lg:col-span-3">
-          <CardContent className="p-6 sm:p-8">
-            <form
-              onSubmit={handleSubmit(onSubmit, onInvalid)}
-              noValidate
-              aria-labelledby="booking-form-heading"
-              className="flex flex-col gap-6"
-            >
-              <h3
-                id="booking-form-heading"
-                className="font-serif text-2xl font-semibold text-foreground"
-              >
-                Send Request
+        <div className="reveal-item rounded-2xl border border-[#1e1916]/15 bg-[#faf7f1] p-7 shadow-[0_24px_60px_rgba(30,25,22,0.06)] sm:p-9 lg:col-span-7">
+          <form
+            onSubmit={handleSubmit(onSubmit, onInvalid)}
+            noValidate
+            aria-labelledby="reserve-heading"
+            className="flex flex-col gap-6"
+          >
+            <div className="flex items-center gap-2.5">
+              <CalendarDays className="h-5 w-5 text-[#4a1410]" aria-hidden="true" />
+              <h3 id="reserve-heading" className="font-serif text-2xl font-semibold">
+                Reserve a Table
               </h3>
+            </div>
 
-              <div role="status" aria-live="polite" className="empty:hidden">
-                {submittedRef && (
-                  <div className="flex items-start gap-3 rounded-xl border border-[#1f6231]/30 bg-[#e3f3e6] p-4 text-sm text-[#184c25]">
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0"
-                      aria-hidden="true"
-                    />
-                    <p>
-                      <strong>Request received!</strong> Reference:{" "}
-                      <span className="font-semibold">{submittedRef}</span>.
-                      Connect this form to a Next.js Server Action or email API
-                      before launch.
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              <fieldset className="flex flex-col gap-2.5">
-                <legend className="text-sm font-semibold text-foreground">
-                  What would you like to book?{" "}
-                  <span aria-hidden="true" className="text-primary">
-                    *
-                  </span>
-                </legend>
-                <div className="grid gap-3 sm:grid-cols-3">
-                  {REQUEST_OPTIONS.map((opt) => (
-                    <label
-                      key={opt.value}
-                      className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border bg-background p-3.5 transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5"
-                    >
-                      <input
-                        type="radio"
-                        value={opt.value}
-                        {...register("requestType")}
-                        className="mt-1 h-4 w-4 accent-[#4a1410]"
-                      />
-                      <span>
-                        <span className="block text-sm font-semibold text-foreground">
-                          {opt.label}
-                        </span>
-                        <span className="block text-xs text-muted-foreground">
-                          {opt.helper}
-                        </span>
-                      </span>
-                    </label>
-                  ))}
+            <div role="status" aria-live="polite" className="empty:hidden">
+              {confirmation && (
+                <div className="flex items-start gap-3 rounded-xl border border-[#1f6231]/30 bg-[#e3f3e6] p-4 text-sm text-[#184c25]">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                  <p>
+                    <strong>Reservation requested!</strong> Reference:{" "}
+                    <span className="font-semibold">{confirmation}</span>. Connect
+                    this form to your booking API or email service before launch.
+                  </p>
                 </div>
-              </fieldset>
+              )}
+            </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="full-name">
-                    Full Name{" "}
-                    <span aria-hidden="true" className="text-primary">
-                      *
-                    </span>
-                  </Label>
-                  <Input
-                    id="full-name"
-                    autoComplete="name"
-                    enterKeyHint="next"
-                    required
-                    aria-invalid={errors.fullName ? "true" : "false"}
-                    aria-describedby={
-                      errors.fullName ? "full-name-error" : undefined
-                    }
-                    {...register("fullName")}
-                  />
-                  {errors.fullName && (
-                    <p
-                      id="full-name-error"
-                      className="text-xs font-medium text-[#b91c1c]"
-                    >
-                      Error: {errors.fullName.message}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="phone">
-                    Phone Number{" "}
-                    <span aria-hidden="true" className="text-primary">
-                      *
-                    </span>
-                  </Label>
-                  <span id="phone-hint" className="text-xs text-muted-foreground">
-                    Example: +91 98765 43210
-                  </span>
-                  <Input
-                    id="phone"
-                    type="text"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    enterKeyHint="next"
-                    required
-                    aria-invalid={errors.phone ? "true" : "false"}
-                    aria-describedby={
-                      errors.phone ? "phone-hint phone-error" : "phone-hint"
-                    }
-                    {...register("phone")}
-                  />
-                  {errors.phone && (
-                    <p
-                      id="phone-error"
-                      className="text-xs font-medium text-[#b91c1c]"
-                    >
-                      Error: {errors.phone.message}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="email">Email (optional)</Label>
-                  <span id="email-hint" className="text-xs text-muted-foreground">
-                    Format: you@example.com
-                  </span>
-                  <Input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    autoCorrect="off"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    enterKeyHint="next"
-                    aria-invalid={errors.email ? "true" : "false"}
-                    aria-describedby={
-                      errors.email ? "email-hint email-error" : "email-hint"
-                    }
-                    {...register("email")}
-                  />
-                  {errors.email && (
-                    <p
-                      id="email-error"
-                      className="text-xs font-medium text-[#b91c1c]"
-                    >
-                      Error: {errors.email.message}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="preferred-date">
-                    Preferred Date{" "}
-                    <span aria-hidden="true" className="text-primary">
-                      *
-                    </span>
-                  </Label>
-                  <span id="date-hint" className="text-xs text-muted-foreground">
-                    Pickup, delivery, or dining date
-                  </span>
-                  <Input
-                    id="preferred-date"
-                    type="date"
-                    required
-                    aria-invalid={errors.preferredDate ? "true" : "false"}
-                    aria-describedby={
-                      errors.preferredDate
-                        ? "date-hint preferred-date-error"
-                        : "date-hint"
-                    }
-                    {...register("preferredDate")}
-                  />
-                  {errors.preferredDate && (
-                    <p
-                      id="preferred-date-error"
-                      className="text-xs font-medium text-[#b91c1c]"
-                    >
-                      Error: {errors.preferredDate.message}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="details">
-                  Cake or Table Details{" "}
-                  <span aria-hidden="true" className="text-primary">
-                    *
-                  </span>
-                </Label>
-                <span
-                  id="details-hint"
-                  className="text-xs text-muted-foreground"
-                >
-                  Include weight, eggless preference, message on cake, or guest
-                  count.
-                </span>
-                <Textarea
-                  id="details"
-                  required
-                  enterKeyHint="done"
-                  aria-invalid={errors.details ? "true" : "false"}
-                  aria-describedby={
-                    errors.details
-                      ? "details-hint details-error"
-                      : "details-hint"
-                  }
-                  {...register("details")}
-                />
-                {errors.details && (
-                  <p
-                    id="details-error"
-                    className="text-xs font-medium text-[#b91c1c]"
+            <fieldset className="flex flex-col gap-2.5">
+              <legend className="text-sm font-semibold text-[#1e1916]">
+                Preferred seating <span aria-hidden="true" className="text-[#4a1410]">*</span>
+              </legend>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {SEATING_OPTIONS.map((opt) => (
+                  <label
+                    key={opt.value}
+                    className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#d8cebd] bg-[#f3efe6] p-3.5 transition-colors has-[:checked]:border-[#4a1410] has-[:checked]:bg-[#4a1410]/6"
                   >
-                    Error: {errors.details.message}
+                    <input
+                      type="radio"
+                      value={opt.value}
+                      {...register("seating")}
+                      className="mt-1 h-4 w-4 accent-[#4a1410]"
+                    />
+                    <span>
+                      <span className="block text-sm font-semibold text-[#1e1916]">
+                        {opt.label}
+                      </span>
+                      <span className="block text-xs text-[#5f5148]">{opt.hint}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="full-name">
+                  Full Name <span aria-hidden="true" className="text-[#4a1410]">*</span>
+                </Label>
+                <Input
+                  id="full-name"
+                  autoComplete="name"
+                  enterKeyHint="next"
+                  required
+                  aria-invalid={errors.fullName ? "true" : "false"}
+                  aria-describedby={errors.fullName ? "full-name-error" : undefined}
+                  {...register("fullName")}
+                />
+                {errors.fullName && (
+                  <p id="full-name-error" className="text-xs font-medium text-[#b91c1c]">
+                    Error: {errors.fullName.message}
                   </p>
                 )}
               </div>
 
-              <Button type="submit" size="lg" disabled={isSubmitting}>
-                {isSubmitting ? "Sending request..." : "Send Booking Request"}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="phone">
+                  Phone Number <span aria-hidden="true" className="text-[#4a1410]">*</span>
+                </Label>
+                <span id="phone-hint" className="text-xs text-[#5f5148]">
+                  Example: +91 98765 43210
+                </span>
+                <Input
+                  id="phone"
+                  type="text"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  enterKeyHint="next"
+                  required
+                  aria-invalid={errors.phone ? "true" : "false"}
+                  aria-describedby={errors.phone ? "phone-hint phone-error" : "phone-hint"}
+                  {...register("phone")}
+                />
+                {errors.phone && (
+                  <p id="phone-error" className="text-xs font-medium text-[#b91c1c]">
+                    Error: {errors.phone.message}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="email">Email (optional)</Label>
+                <span id="email-hint" className="text-xs text-[#5f5148]">
+                  Format: you@example.com
+                </span>
+                <Input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="next"
+                  aria-invalid={errors.email ? "true" : "false"}
+                  aria-describedby={errors.email ? "email-hint email-error" : "email-hint"}
+                  {...register("email")}
+                />
+                {errors.email && (
+                  <p id="email-error" className="text-xs font-medium text-[#b91c1c]">
+                    Error: {errors.email.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="preferred-date">
+                  Preferred Date <span aria-hidden="true" className="text-[#4a1410]">*</span>
+                </Label>
+                <span id="date-hint" className="text-xs text-[#5f5148]">
+                  Choose your dining date
+                </span>
+                <Input
+                  id="preferred-date"
+                  type="date"
+                  required
+                  aria-invalid={errors.preferredDate ? "true" : "false"}
+                  aria-describedby={errors.preferredDate ? "date-hint date-error" : "date-hint"}
+                  {...register("preferredDate")}
+                />
+                {errors.preferredDate && (
+                  <p id="date-error" className="text-xs font-medium text-[#b91c1c]">
+                    Error: {errors.preferredDate.message}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="notes">Guest Count &amp; Dietary Notes</Label>
+              <Textarea
+                id="notes"
+                enterKeyHint="done"
+                placeholder="e.g., 2 guests at 8:00 PM, celebrating an anniversary..."
+                {...register("notes")}
+              />
+            </div>
+
+            <Button type="submit" size="lg" disabled={isSubmitting}>
+              {isSubmitting ? "Confirming request..." : "Request Reservation"}
+            </Button>
+          </form>
+        </div>
       </div>
     </section>
   );

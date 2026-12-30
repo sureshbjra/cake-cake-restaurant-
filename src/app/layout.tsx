@@ -6,7 +6,7 @@ import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -16,9 +16,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Cake & Cake Restaurant | Artisan Patisserie & All-Day Dining",
+  title: "ROSSO | Italian Restaurant & Fine Dining",
   description:
-    "Handcrafted celebration cakes, flaky French pastries, specialty coffee, and gourmet all-day dining. Explore our interactive 3D signature cake showcase and book your table or custom cake online.",
+    "Love at first twirl. Hand-rolled Italian pasta, wood-fired classics, fine wines, and intimate evening dining crafted in deep oxblood and warm ivory.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <a
           href="#main-content"
-          className="visually-hidden fixed top-3 left-3 z-50 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-lg"
+          className="visually-hidden fixed top-3 left-3 z-50 rounded-full bg-[#4a1410] px-5 py-2.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#f3efe6] shadow-lg"
         >
           Skip to main content
         </a>

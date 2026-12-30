@@ -1,15 +1,13 @@
-# Cake & Cake Restaurant
+# ROSSO — Luxury Italian Restaurant
 
-Modern, interactive 3D website for **Cake & Cake Restaurant** built with **Next.js 16 (App Router, TypeScript, React 19)**, **Tailwind CSS v4**, and **Shadcn UI** architecture.
+Editorial fine-dining website inspired by deep oxblood burgundy (`#4A1410` – `#3A0D0A`) and warm ivory (`#F3EFE6`), built with **Next.js 16 (App Router, TypeScript, React 19)**, **Tailwind CSS v4**, **GSAP (`ScrollTrigger`)**, **Lenis**, **Framer Motion**, **React Hook Form**, and **Zod**.
 
-## Tech Stack
+## Sections
 
-- **Framework:** Next.js 16, React 19, TypeScript
-- **Styling & UI:** Tailwind CSS v4, Shadcn UI (`components.json`, `cva`, `clsx`, `tailwind-merge`), Lucide React
-- **3D Showcase:** Three.js, React Three Fiber (v9+), `@react-three/drei`
-- **Motion & Scroll:** GSAP (`@gsap/react`, `ScrollTrigger`), Lenis smooth scrolling, Framer Motion
-- **Forms & Validation:** React Hook Form, Zod, `@hookform/resolvers`
-- **State Management:** Zustand (syncs 3D cake flavours and Order Box drawer)
+- **Section 01 (`#hero`):** Deep burgundy full-bleed hero with rotated `SECTION 01` rail, stacked `Playfair Display` display headline (`LOVE AT FIRST TWIRL.`), cream pill CTA (`EXPLORE THE MENU →`), seamless twirled-spaghetti studio photograph, and horizontal slide indicator dots with Pause/Play control.
+- **Section 02 (`#signature`):** Smooth scroll transition into warm cream (`#F3EFE6`) with centered serif statement, scroll-parallax matte ceramic truffle tagliatelle bowl, and highlight strip.
+- **Section 03 (`#menu`):** Editorial fine-dining menu with animated category underline tabs and live search overlay triggered from the header Search pill.
+- **Section 04 (`#reserve`):** Accessible table reservation form (`react-hook-form` + `zod`) with seating radio options and live status confirmation.
 
 ## Getting Started
 
@@ -18,18 +16,6 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Static Export (GitHub Pages)
 
-## Production Build
-
-```bash
-npm run build
-npm start
-```
-
-## Notes
-
-- All `<Canvas>` components run inside `'use client'` modules and are lazy-loaded via `next/dynamic ({ ssr: false })`.
-- `transpilePackages` in `next.config.ts` includes `three`, `@react-three/fiber`, and `@react-three/drei`.
-- Motion respects `prefers-reduced-motion` and includes an explicit pause/play control for the 3D rotation.
-- Update the sample address, phone number, menu items, and connect the reservation form to your backend / email API inside `src/data/bakery-data.ts` and `src/components/order-form-section.tsx`.
+Automated deployment runs via `.github/workflows/deploy.yml` on every push to `main`.
