@@ -1,46 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f0e1;
-  --foreground: #2b1b17;
-  --burgundy: #5d1c12;
-  --burgundy-deep: #46130b;
-  --burgundy-night: #2c0905;
-  --cream: #f5f0e1;
-  --cream-soft: #eee8d5;
-  --card: #faf6eb;
-  --card-foreground: #2b1b17;
-  --primary: #5d1c12;
-  --primary-foreground: #f5f0e1;
-  --secondary: #e8e0cc;
-  --secondary-foreground: #2b1b17;
-  --muted: #ece5d2;
-  --muted-foreground: #5f4f47;
-  --accent: #d49b54;
-  --accent-foreground: #2b1b17;
-  --border: #d7ceba;
-  --ring: #b82a1e;
-  --radius: 0.75rem;
+  --background: #faf1e6;
+  --foreground: #241410;
+  --espresso: #26130e;
+  --espresso-soft: #2d1610;
+  --maroon: #4a0e14;
+  --maroon-rich: #6b121b;
+  --cream: #faf1e6;
+  --cream-card: #fbf5ec;
+  --sand: #e5d2be;
+  --gold: #f2a922;
+  --amber: #e88d2a;
+  --ink: #241410;
+  --ink-muted: #5a4239;
+  --border: #e5d2be;
+  --ring: #c97719;
+  --radius: 0.875rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-burgundy: var(--burgundy);
-  --color-burgundy-deep: var(--burgundy-deep);
-  --color-burgundy-night: var(--burgundy-night);
+  --color-espresso: var(--espresso);
+  --color-maroon: var(--maroon);
+  --color-maroon-rich: var(--maroon-rich);
   --color-cream: var(--cream);
-  --color-cream-soft: var(--cream-soft);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-sand: var(--sand);
+  --color-gold: var(--gold);
+  --color-amber: var(--amber);
+  --color-primary: var(--maroon);
+  --color-primary-foreground: var(--cream);
+  --color-accent: var(--gold);
+  --color-accent-foreground: var(--espresso);
   --color-border: var(--border);
   --color-ring: var(--ring);
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
@@ -69,11 +61,6 @@ body {
   outline-offset: 2px;
 }
 
-.section-rail {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -84,4 +71,69 @@ body {
   padding: 0 !important;
   border: 0 !important;
   white-space: nowrap !important;
+}
+
+dialog.mughlai-drawer {
+  margin-block: 0;
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+  max-height: 100dvh;
+  height: 100dvh;
+  width: min(100vw, 430px);
+  max-width: 100vw;
+  border: 0;
+  border-inline-start: 1px solid var(--sand);
+  background: var(--cream);
+  color: var(--ink);
+  padding: 0;
+  box-shadow: -24px 0 64px rgba(38, 19, 14, 0.28);
+}
+
+dialog.mughlai-drawer::backdrop,
+dialog.mughlai-modal::backdrop {
+  background: rgba(38, 19, 14, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+dialog.mughlai-modal {
+  margin: auto;
+  width: min(94vw, 560px);
+  max-height: 92dvh;
+  border: 1px solid var(--sand);
+  border-radius: 1.5rem;
+  background: var(--cream-card);
+  color: var(--ink);
+  padding: 0;
+  box-shadow: 0 32px 80px rgba(38, 19, 14, 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.mughlai-drawer[open] {
+    animation: drawer-slide 0.24s ease-out;
+  }
+  dialog.mughlai-modal[open] {
+    animation: modal-pop 0.22s ease-out;
+  }
+}
+
+@keyframes drawer-slide {
+  from {
+    opacity: 0;
+    translate: 28px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
 }

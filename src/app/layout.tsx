@@ -6,7 +6,8 @@ import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -16,9 +17,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "ROSSO | Italian Restaurant & Fine Dining",
+  title: "The Mughlai Room | Authentic Royal Indian Restaurant & Online Ordering",
   description:
-    "Love at first twirl. Hand-rolled Italian pasta, wood-fired classics, fine wines, and intimate evening dining crafted in deep oxblood and warm ivory.",
+    "Explore The Mughlai Room — slow-cooked royal biryanis, smoky seekh kebabs, velvety curries, heritage recipes, online ordering, and table reservations.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <a
           href="#main-content"
-          className="visually-hidden fixed top-3 left-3 z-50 rounded-full bg-[#4a1410] px-5 py-2.5 text-xs font-semibold tracking-[0.18em] uppercase text-[#f3efe6] shadow-lg"
+          className="visually-hidden fixed top-3 left-3 z-50 rounded-full bg-[#4a0e14] px-5 py-2.5 text-xs font-semibold text-[#faf1e6] shadow-lg"
         >
           Skip to main content
         </a>

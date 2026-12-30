@@ -1,13 +1,15 @@
-# ROSSO — Luxury Italian Restaurant
+# The Mughlai Room
 
-Editorial fine-dining website inspired by deep oxblood burgundy (`#4A1410` – `#3A0D0A`) and warm ivory (`#F3EFE6`), built with **Next.js 16 (App Router, TypeScript, React 19)**, **Tailwind CSS v4**, **GSAP (`ScrollTrigger`)**, **Lenis**, **Framer Motion**, **React Hook Form**, and **Zod**.
+Royal Mughlai / North Indian fine-dining and online food-ordering website built with **Next.js 16 (App Router, TypeScript, React 19)**, **Tailwind CSS v4**, **Framer Motion**, **Lenis**, **Zustand**, **React Hook Form**, and **Zod**.
 
-## Sections
+## Features
 
-- **Section 01 (`#hero`):** Deep burgundy full-bleed hero with rotated `SECTION 01` rail, stacked `Playfair Display` display headline (`LOVE AT FIRST TWIRL.`), cream pill CTA (`EXPLORE THE MENU →`), seamless twirled-spaghetti studio photograph, and horizontal slide indicator dots with Pause/Play control.
-- **Section 02 (`#signature`):** Smooth scroll transition into warm cream (`#F3EFE6`) with centered serif statement, scroll-parallax matte ceramic truffle tagliatelle bowl, and highlight strip.
-- **Section 03 (`#menu`):** Editorial fine-dining menu with animated category underline tabs and live search overlay triggered from the header Search pill.
-- **Section 04 (`#reserve`):** Accessible table reservation form (`react-hook-form` + `zod`) with seating radio options and live status confirmation.
+- **Hero Section:** Deep espresso & royal maroon hero with Mughal dome silhouettes, dual-tone serif headline, circular crimson platter photograph (`mughlai-hero.jpg`), and ornamental pointed Mughal arch divider.
+- **Browse by Category:** Interactive 8-category icon strip (`All Menu`, `Biryani`, `Kebabs`, `Curries`, `Breads`, `Starters`, `Desserts`, `Drinks`).
+- **Our Signature Dishes:** Maroon card carousel with tilted overlapping square food trays, circular scalloped cream price badges (`₹` + strikethrough), 5-star ratings, `- 1 +` quantity stepper, and saffron gold `Add to Cart` buttons synced to the native `<dialog>` Feast Cart Drawer.
+- **The Legacy of Mughlai Cuisine:** Hammered copper biryani handi showcase, heritage story, and vertical 3-pillar golden timeline.
+- **Customer Reviews:** Alternating maroon and warm parchment quote cards paired with studio food photography in a bento grid.
+- **Table Reservations:** Accessible native `<dialog>` reservation modal with seating radio options, `react-hook-form` + `zod` validation, and polite live-region confirmation.
 
 ## Getting Started
 
@@ -16,6 +18,6 @@ npm install
 npm run dev
 ```
 
-## Static Export (GitHub Pages)
+## GitHub Pages Deployment
 
-Automated deployment runs via `.github/workflows/deploy.yml` on every push to `main`.
+Pushes to `main` automatically build and deploy static output via `.github/workflows/deploy.yml`.
