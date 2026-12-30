@@ -12,3 +12,8 @@ export function formatINR(amount: number) {
     maximumFractionDigits: 0,
   }).format(amount);
 }
+
+export function withBasePath(path: string) {
+  const prefix = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  return `${prefix}${path}`;
+}

@@ -241,7 +241,7 @@ export function OrderFormSection() {
                         type="radio"
                         value={opt.value}
                         {...register("requestType")}
-                        className="mt-1 h-4 w-4 accent-[#b83354]"
+                        className="mt-1 h-4 w-4 accent-[#4a1410]"
                       />
                       <span>
                         <span className="block text-sm font-semibold text-foreground">

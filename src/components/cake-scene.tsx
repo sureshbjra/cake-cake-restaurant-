@@ -550,11 +550,11 @@ export default function CakeScene() {
 
       <ContactShadows
         position={[0, -1.66, 0]}
-        opacity={0.36}
-        scale={7}
-        blur={2.5}
+        opacity={0.55}
+        scale={7.2}
+        blur={2.8}
         far={4}
-        color="#3b2016"
+        color="#140302"
       />
       <OrbitControls
         enablePan={false}
