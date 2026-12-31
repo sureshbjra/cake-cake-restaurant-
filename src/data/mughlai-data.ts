@@ -56,7 +56,7 @@ export const MUGHLAI_DISHES: MughlaiDish[] = [
     originalPrice: 280,
     rating: 4.5,
     description: "Aromatic, soft, and flavourful basmati rice tempered with cumin.",
-    image: "/images/dish-jeera.jpg",
+    image: "/images/dish-jeera.webp",
     isVeg: true,
     isFeatured: true,
   },
@@ -69,7 +69,7 @@ export const MUGHLAI_DISHES: MughlaiDish[] = [
     originalPrice: 520,
     rating: 4.8,
     description: "Tender chicken simmered in a rich, velvety royal saffron gravy.",
-    image: "/images/dish-chicken.jpg",
+    image: "/images/dish-chicken.webp",
     isVeg: false,
     isFeatured: true,
   },
@@ -82,7 +82,7 @@ export const MUGHLAI_DISHES: MughlaiDish[] = [
     originalPrice: 440,
     rating: 4.6,
     description: "Soft seared paneer cubes in a slow-spiced emerald spinach gravy.",
-    image: "/images/dish-palak.jpg",
+    image: "/images/dish-palak.webp",
     isVeg: true,
     isFeatured: true,
   },
@@ -95,7 +95,7 @@ export const MUGHLAI_DISHES: MughlaiDish[] = [
     originalPrice: 580,
     rating: 4.9,
     description: "Slow-sealed copper handi biryani layered with saffron & mint.",
-    image: "/images/mughlai-handi.jpg",
+    image: "/images/mughlai-handi.webp",
     isVeg: false,
     isFeatured: true,
   },
@@ -108,7 +108,7 @@ export const MUGHLAI_DISHES: MughlaiDish[] = [
     originalPrice: 470,
     rating: 4.7,
     description: "Char-grilled smoky seekh kebabs served with red onion & lemon.",
-    image: "/images/review-kebabs.jpg",
+    image: "/images/review-kebabs.webp",
     isVeg: false,
     isFeatured: true,
   },
@@ -121,7 +121,7 @@ export const MUGHLAI_DISHES: MughlaiDish[] = [
     originalPrice: 120,
     rating: 4.5,
     description: "Tandoor-blistered leavened flatbread brushed with garlic ghee.",
-    image: "/images/dish-jeera.jpg",
+    image: "/images/dish-jeera.webp",
     isVeg: true,
   },
   {
@@ -133,7 +133,7 @@ export const MUGHLAI_DISHES: MughlaiDish[] = [
     originalPrice: 390,
     rating: 4.6,
     description: "Saffron-yogurt marinated skewers kissed by glowing charcoal embers.",
-    image: "/images/review-kebabs.jpg",
+    image: "/images/review-kebabs.webp",
     isVeg: true,
   },
   {
@@ -145,7 +145,7 @@ export const MUGHLAI_DISHES: MughlaiDish[] = [
     originalPrice: 240,
     rating: 4.8,
     description: "Chilled saffron-pistachio rice pudding finished with rose petals.",
-    image: "/images/mughlai-hero.jpg",
+    image: "/images/mughlai-hero.webp",
     isVeg: true,
   },
   {
@@ -157,7 +157,7 @@ export const MUGHLAI_DISHES: MughlaiDish[] = [
     originalPrice: 200,
     rating: 4.7,
     description: "Whipped sweet curd swirled with damask rose and crushed cardamom.",
-    image: "/images/mughlai-hero.jpg",
+    image: "/images/mughlai-hero.webp",
     isVeg: true,
   },
 ];
@@ -209,4 +209,30 @@ export const REVIEWS: ReviewEntry[] = [
     rating: 5,
     variant: "maroon",
   },
+];
+
+/**
+ * Restaurant contact details for the "Visit us" block in the footer.
+ * TODO(owner): fill these in with the real details. Any field left empty
+ * is simply not shown on the site, so nothing invented is ever displayed.
+ */
+export const RESTAURANT_INFO = {
+  address: "",
+  phone: "",
+  hours: "",
+  mapUrl: "",
+  instagramUrl: "",
+  facebookUrl: "",
+  youtubeUrl: "",
+};
+
+export const MARQUEE_WORDS = [
+  "Shahi Biryani",
+  "Nawab Kebabs",
+  "Mughlai Chicken",
+  "Butter Naan",
+  "Kesar Kheer",
+  "Royal Lassi",
+  "Palak Paneer",
+  "Slow Dum Cooking",
 ];

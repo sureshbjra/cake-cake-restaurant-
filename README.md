@@ -4,12 +4,17 @@ Royal Mughlai / North Indian fine-dining and online food-ordering website for **
 
 ## Features
 
-- **Hero Section:** Deep espresso & royal maroon hero with Mughal dome silhouettes, dual-tone serif headline, circular crimson platter photograph (`mughlai-hero.jpg`), and ornamental pointed Mughal arch divider.
-- **Browse by Category:** Interactive 8-category icon strip (`All Menu`, `Biryani`, `Kebabs`, `Curries`, `Breads`, `Starters`, `Desserts`, `Drinks`).
-- **Our Signature Dishes:** Maroon card carousel with tilted overlapping square food trays, circular scalloped cream price badges (`₹` + strikethrough), 5-star ratings, `- 1 +` quantity stepper, and saffron gold `Add to Cart` buttons synced to the native `<dialog>` Feast Cart Drawer.
-- **The Legacy of Mughlai Cuisine:** Hammered copper biryani handi showcase, heritage story, and vertical 3-pillar golden timeline.
-- **Customer Reviews:** Alternating maroon and warm parchment quote cards paired with studio food photography in a bento grid.
-- **Table Reservations:** Accessible native `<dialog>` reservation modal with seating radio options, `react-hook-form` + `zod` validation, and polite live-region confirmation.
+- **3D Hero:** A spinning 3D copper platter (React Three Fiber) carrying the hero photograph, with a gold rim, orbiting rings, floating spices and gold sparkles. It follows the mouse and tilts as you scroll. three.js loads lazily after first paint; the photo is shown instead for reduced motion, data saver or no WebGL.
+- **GSAP Scroll Animations:** Masked word-by-word headline reveals (SplitText), a pinned horizontal "Signature Dishes" journey on desktop (swipe row on mobile), scroll-velocity marquee bands, rotating mandalas, a 3D-turning biryani handi, a self-drawing heritage timeline, 3D flip-in review cards, zooming photos and a circle-reveal reservation band.
+- **Motion:** Framer Motion 3D tilt cards with glare, animated category pill, layout-animated menu filter, scroll progress bar, glass header that shrinks on scroll.
+- **Smooth scrolling:** Lenis driven by the GSAP ticker so ScrollTrigger stays in sync.
+- **Menu & Cart:** 8 categories, quantity steppers and an accessible native `<dialog>` cart drawer.
+- **Table Reservations:** Native `<dialog>` modal with `react-hook-form` + `zod` validation.
+- **Accessible & fast:** Respects `prefers-reduced-motion`, WebP images, lazy-loaded media.
+
+## Contact details
+
+Fill in `RESTAURANT_INFO` in `src/data/mughlai-data.ts` (address, phone, hours, map and social links). Empty fields are hidden on the site.
 
 ## Getting Started
 

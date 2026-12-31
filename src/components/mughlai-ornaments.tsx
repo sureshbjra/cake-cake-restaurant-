@@ -118,14 +118,23 @@ export function PalaceSilhouette() {
   );
 }
 
-export function MandalaWatermark({ side }: { side: "left" | "right" }) {
+export function MandalaWatermark({
+  side,
+  className,
+}: {
+  side: "left" | "right";
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 220 220"
       aria-hidden="true"
-      className={`pointer-events-none absolute h-56 w-56 opacity-[0.14] ${
-        side === "left" ? "-left-24 top-16" : "-right-24 top-52"
-      }`}
+      className={
+        className ??
+        `pointer-events-none absolute h-56 w-56 opacity-[0.14] ${
+          side === "left" ? "-left-24 top-16" : "-right-24 top-52"
+        }`
+      }
       fill="none"
       stroke="#c88d48"
       strokeWidth="1.2"
