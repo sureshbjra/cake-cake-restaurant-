@@ -1,28 +1,88 @@
-# Cake & Cake Restaurant
+# Cake & Cake: menu and online ordering
 
-Royal Mughlai / North Indian fine-dining and online food-ordering website for **Cake & Cake Restaurant**, built with **Next.js 16 (App Router, TypeScript, React 19)**, **Tailwind CSS v4**, **Framer Motion**, **Lenis**, **Zustand**, **React Hook Form**, and **Zod**.
+The website and ordering app for **Cake & Cake**, Opposite Pius Hospital, Nithiravilai (call or WhatsApp 72005 45098). Customers browse the full Juice Bar and Restaurant menu, fill a cart and place a pickup or delivery order. There is no online payment: the order lands in the owner's dashboard, the restaurant calls or WhatsApps to confirm, and the customer pays at the shop or on delivery.
 
-## Features
+Built with Next.js 16 (App Router, React 19, TypeScript), PostgreSQL (`pg`), Tailwind CSS v4, GSAP (ScrollTrigger, SplitText), Lenis, Framer Motion, Zustand and Zod.
 
-- **3D Hero:** A spinning 3D copper platter (React Three Fiber) carrying the hero photograph, with a gold rim, orbiting rings, floating spices and gold sparkles. It follows the mouse and tilts as you scroll. three.js loads lazily after first paint; the photo is shown instead for reduced motion, data saver or no WebGL.
-- **GSAP Scroll Animations:** Masked word-by-word headline reveals (SplitText), a pinned horizontal "Signature Dishes" journey on desktop (swipe row on mobile), scroll-velocity marquee bands, rotating mandalas, a 3D-turning biryani handi, a self-drawing heritage timeline, 3D flip-in review cards, zooming photos and a circle-reveal reservation band.
-- **Motion:** Framer Motion 3D tilt cards with glare, animated category pill, layout-animated menu filter, scroll progress bar, glass header that shrinks on scroll.
-- **Smooth scrolling:** Lenis driven by the GSAP ticker so ScrollTrigger stays in sync.
-- **Menu & Cart:** 8 categories, quantity steppers and an accessible native `<dialog>` cart drawer.
-- **Table Reservations:** Native `<dialog>` modal with `react-hook-form` + `zod` validation.
-- **Accessible & fast:** Respects `prefers-reduced-motion`, WebP images, lazy-loaded media.
+## What's in it
 
-## Contact details
+- **Home** (`/`): photo hero with a GSAP headline reveal and parallax, floating dish cards, the two kitchens (Juice Bar and Restaurant), favourites from the menu (pinned sideways scroll on desktop, swipe on phones), section tiles, how ordering works, the lucky draw band and the visit/contact footer.
+- **Menu** (`/menu`): every item from the database, with search, Veg / Non-veg / Egg filter, a Full menu / Restaurant / Juice Bar switch, sticky section chips that follow the scroll, size pickers (Half / Full and so on), quantity steppers, "Sold out today" items and an add-to-cart fly animation. The cart is kept on the phone (localStorage).
+- **Checkout** (`/checkout`) and **order tracking** (`/order/<code>`): the server works out every price from the database, checks sold-out items and the shop's settings, saves the order and shows a live status page with WhatsApp and call buttons.
+- **Lucky draw** (`/lucky-draw`).
+- **Owner dashboard** (`/admin`): live orders (refresh every 10 seconds, optional new-order sound, call / WhatsApp buttons, status steps, cancel, today's count and sales), the whole menu (inline price edits, sizes, sold out, home-page favourites, photos, add / edit / delete items, add / rename / hide / reorder sections) and settings (taking orders on or off, pickup, delivery, a notice on the order page, change password).
 
-Fill in `RESTAURANT_INFO` in `src/data/mughlai-data.ts` (address, phone, hours, map and social links). Empty fields are hidden on the site.
+Photos in `public/images/menu/` are listed with their sources and licences in `data/credits/`. Photos the owner uploads from the dashboard are resized to 1000×1000 WebP and stored in `UPLOAD_DIR`, served at `/media/<file>`.
 
-## Getting Started
+## Run locally
 
 ```bash
 npm install
+cp .env.example .env        # then fill in DATABASE_URL and SETUP_TOKEN
+npm run db:migrate          # creates the tables (safe to run again)
+npm run db:seed             # adds the menu; never overwrites prices you edited
 npm run dev
 ```
 
-## GitHub Pages Deployment
+Open `/admin/setup`, enter the `SETUP_TOKEN` and choose the owner's username and password. There is no default password; setup works only once, while no owner account exists.
 
-Pushes to `main` automatically build and deploy static output via `.github/workflows/deploy.yml`.
+## Run on VPS
+
+On the server (Node 20+, PostgreSQL 14+, nginx):
+
+1. Create the database and user (pick your own strong password):
+   ```bash
+   sudo -u postgres psql -c "CREATE USER cakeandcake WITH PASSWORD '<strong password>';"
+   sudo -u postgres psql -c "CREATE DATABASE cakeandcake OWNER cakeandcake;"
+   ```
+2. Get the code and build it:
+   ```bash
+   git clone -b ordering-system https://github.com/sureshbjra/cake-cake-restaurant-.git /var/www/cakeandcake/app
+   cd /var/www/cakeandcake/app
+   npm ci
+   ```
+3. Create `/var/www/cakeandcake/app/.env` (it's git-ignored; keep it `chmod 600`):
+   ```
+   DATABASE_URL=postgres://cakeandcake:<strong password>@127.0.0.1:5432/cakeandcake
+   SETUP_TOKEN=<long random string, e.g. from: openssl rand -hex 24>
+   UPLOAD_DIR=/var/www/cakeandcake/uploads
+   PORT=3103
+   ```
+4. Set up the database and build:
+   ```bash
+   npm run db:migrate && npm run db:seed && npm run build
+   mkdir -p /var/www/cakeandcake/uploads
+   ```
+5. Keep it running with pm2 (or a systemd service):
+   ```bash
+   pm2 start npm --name cakeandcake -- start
+   pm2 save
+   ```
+   `npm start` runs `next start -p $PORT` and reads `.env`.
+6. nginx, for `cakeandcake.sbdevtechnologies.com` (then add HTTPS with certbot; the login cookie is marked Secure in production, so the dashboard needs HTTPS):
+   ```nginx
+   server {
+     server_name cakeandcake.sbdevtechnologies.com;
+     client_max_body_size 6m;
+     location / {
+       proxy_pass http://127.0.0.1:3103;
+       proxy_set_header Host $host;
+       proxy_set_header X-Real-IP $remote_addr;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+       proxy_set_header X-Forwarded-Proto $scheme;
+     }
+   }
+   ```
+7. Open `https://cakeandcake.sbdevtechnologies.com/admin/setup` once to create the owner login.
+
+To update later: `git pull && npm ci && npm run db:migrate && npm run db:seed && npm run build && pm2 restart cakeandcake`.
+
+Back up the database (`pg_dump cakeandcake`) and the uploads folder regularly; those hold the orders, prices and uploaded photos.
+
+## Restaurant details
+
+Shop facts (name, address, phone, WhatsApp, and the still-empty hours, map and social links) live in `src/lib/site.ts`. Empty fields are hidden on the site.
+
+## GitHub Pages
+
+The `main` branch still deploys the older static site through `.github/workflows/deploy.yml`. This branch needs a Node server and a database, so it is not meant for GitHub Pages.
