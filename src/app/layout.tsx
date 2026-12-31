@@ -17,9 +17,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Cake & Cake | Authentic Royal Mughlai Restaurant & Online Ordering",
+  title: "Cake & Cake, Nithiravilai | Order Arabic Mandi, Biryani, Shakes & Juices Online",
   description:
-    "Explore Cake & Cake — slow-cooked royal biryanis, smoky seekh kebabs, velvety curries, heritage recipes, online ordering, and table reservations.",
+    "Cake & Cake restaurant and juice bar, opposite Pius Hospital, Nithiravilai. Order Arabic mandi, alfaham, biryani, shawarma, milk shakes, mojitos and fresh juices online. Call 72005 45098.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

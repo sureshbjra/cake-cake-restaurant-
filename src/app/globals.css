@@ -137,3 +137,23 @@ dialog.mughlai-modal {
     scale: 1;
   }
 }
+
+/* Form fields for checkout and the dashboard */
+@layer components {
+.input {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.9rem;
+  border: 1.5px solid var(--sand);
+  background: #fff;
+  padding: 0 1rem;
+  font-size: 1rem;
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 4px rgba(242, 169, 34, 0.25);
+}
+}

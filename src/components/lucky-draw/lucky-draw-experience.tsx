@@ -9,7 +9,7 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { ArrowLeft, ArrowRight, CalendarDays, Car, Gift, MapPin, Phone, Receipt, Sparkles, Trophy } from "lucide-react";
 import { MughalLogo } from "@/components/mughlai-ornaments";
-import { RESTAURANT_INFO } from "@/data/mughlai-data";
+import { SITE as RESTAURANT_INFO } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
