@@ -42,15 +42,14 @@ import {
   MughalArchDivider,
   MughalLogo,
   OrnamentalHeading,
-  PalaceSilhouette,
 } from "@/components/mughlai-ornaments";
-import { HeroVisual } from "@/components/motion/hero-visual";
 import { TiltCard } from "@/components/motion/tilt-card";
 import {
   LEGACY_PILLARS,
   MARQUEE_WORDS,
   MUGHLAI_CATEGORIES,
   MUGHLAI_DISHES,
+  HERO_IMAGE,
   RESTAURANT_INFO,
   REVIEWS,
   type MughlaiCategoryId,
@@ -168,7 +167,7 @@ function SignatureCard({ dish, index }: { dish: MughlaiDish; index: number }) {
           decoding="async"
           className="absolute inset-0 h-full w-full scale-[1.18] object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#2a0b0d]/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#4a0e14]" />
+        <div className="absolute inset-y-0 left-0 -right-px bg-gradient-to-t from-[#2a0b0d]/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#4a0e14]" />
         <span className="absolute top-5 left-5 rounded-full bg-[#26130e]/70 px-3 py-1 text-[10px] font-bold tracking-[0.22em] text-[#f2a922] uppercase backdrop-blur">
           Chef&apos;s pick
         </span>
@@ -288,7 +287,6 @@ function GalleryTile({ src, alt }: { src: string; alt: string }) {
 
 export function MughlaiExperience() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const heroProgress = useRef(0);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeCategory, setActiveCategory] = useState<MughlaiCategoryId>("all");
@@ -323,16 +321,6 @@ export function MughlaiExperience() {
         (ctx) => {
           const { motion: canAnimate, desktop } = ctx.conditions as { motion: boolean; desktop: boolean };
 
-          // Hero scroll progress feeds the 3D platter.
-          ScrollTrigger.create({
-            trigger: "[data-hero]",
-            start: "top top",
-            end: "bottom top",
-            onUpdate: (self) => {
-              heroProgress.current = self.progress;
-            },
-          });
-
           if (!canAnimate) return;
 
           /* Hero intro */
@@ -344,22 +332,27 @@ export function MughlaiExperience() {
               autoSplit: true,
               onSplit: (self) =>
                 gsap.from(self.words, {
-                  yPercent: 115,
-                  rotate: 4,
-                  duration: 1.1,
-                  ease: "power4.out",
-                  stagger: 0.07,
-                  delay: 0.15,
+                  yPercent: 105,
+                  duration: 1.2,
+                  ease: "power3.out",
+                  stagger: 0.08,
+                  delay: 0.45,
                 }),
             });
           }
-          gsap.from("[data-hero-fade]", { y: 28, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12, delay: 0.55 });
-          gsap.from("[data-hero-visual]", { scale: 0.85, opacity: 0, rotate: -8, duration: 1.4, ease: "expo.out", delay: 0.2 });
+          gsap.from("[data-hero-fade]", { y: 22, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.12, delay: 0.8 });
 
-          /* Hero exit on scroll */
+          /* Hero photo: soft fade in with a slow settle, then a gentle drift */
+          gsap.fromTo(
+            "[data-hero-photo-img]",
+            { scale: 1.16, opacity: 0 },
+            { scale: 1.04, opacity: 1, duration: 2.6, ease: "power2.out" }
+          );
+
+          /* Hero exit on scroll: photo drifts slower than the page, copy fades */
           const heroScrub = { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: true };
-          gsap.to("[data-hero-copy]", { yPercent: -30, opacity: 0.1, ease: "none", scrollTrigger: heroScrub });
-          gsap.to("[data-palace]", { yPercent: 40, ease: "none", scrollTrigger: { ...heroScrub } });
+          gsap.to("[data-hero-photo]", { yPercent: 18, ease: "none", scrollTrigger: heroScrub });
+          gsap.to("[data-hero-copy]", { yPercent: -18, opacity: 0.15, ease: "none", scrollTrigger: { ...heroScrub } });
 
           /* Section headlines: word-by-word masked reveal */
           gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
@@ -421,6 +414,18 @@ export function MughlaiExperience() {
             const track = document.querySelector<HTMLElement>("[data-h-track]");
             if (section && track) {
               const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+              // The pin lasts a little longer than the travel, so the last card
+              // settles in the centre before the page moves on.
+              const hold = () => window.innerHeight * 0.35;
+              ScrollTrigger.create({
+                trigger: section,
+                start: "top top",
+                end: () => `+=${distance() + hold()}`,
+                pin: true,
+                pinSpacing: true,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+              });
               const tween = gsap.to(track, {
                 x: () => -distance(),
                 ease: "none",
@@ -428,10 +433,7 @@ export function MughlaiExperience() {
                   trigger: section,
                   start: "top top",
                   end: () => `+=${distance()}`,
-                  pin: true,
-                  pinSpacing: true,
-                  scrub: 1,
-                  anticipatePin: 1,
+                  scrub: 0.6,
                   invalidateOnRefresh: true,
                 },
               });
@@ -677,28 +679,35 @@ export function MughlaiExperience() {
       </header>
 
       {/* ───── Hero ───── */}
-      <section
-        data-hero
-        className="relative overflow-hidden bg-[radial-gradient(circle_at_72%_45%,#7a1520_0%,#3f0d12_45%,#1d0e0a_100%)] text-[#faf1e6]"
-      >
+      <section data-hero className="relative overflow-hidden bg-[#1d0e0a] text-[#faf1e6]">
+        {/* Big dish photo: top of the screen on phones, right side on desktop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-          }}
-        />
-        <div data-palace aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <PalaceSilhouette />
+          className="pointer-events-none absolute inset-x-0 top-0 h-[58svh] overflow-hidden lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[64%]"
+        >
+          <div data-hero-photo className="absolute -inset-y-[10%] inset-x-0">
+            <img
+              data-hero-photo-img
+              src={withBasePath(HERO_IMAGE)}
+              alt=""
+              width={1920}
+              height={1166}
+              fetchPriority="high"
+              className="h-full w-full scale-[1.04] object-cover object-[62%_55%] lg:object-[55%_55%]"
+            />
+          </div>
+          {/* Fades into the page colour so the text stays easy to read */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1d0e0a]/55 via-transparent to-[#1d0e0a] lg:hidden" />
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-[#1d0e0a] via-[#1d0e0a]/35 to-transparent lg:block" />
+          <div className="absolute inset-0 hidden bg-gradient-to-t from-[#1d0e0a]/80 via-transparent to-[#1d0e0a]/40 lg:block" />
         </div>
 
         <main id="main-content" className="relative z-10">
-          <div className="mx-auto grid min-h-[100svh] max-w-7xl items-center gap-4 px-5 pt-28 pb-24 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pt-24">
-            <div data-hero-copy className="lg:col-span-5">
+          <div className="mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pt-[50svh] pb-24 sm:px-8 lg:justify-center lg:px-12 lg:pt-24">
+            <div data-hero-copy className="max-w-xl">
               <p
                 data-hero-fade
-                className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#f2a922]/35 bg-[#f2a922]/10 px-4 py-1.5 text-[11px] font-semibold tracking-[0.22em] text-[#f2a922] uppercase"
+                className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#f2a922]/35 bg-[#1d0e0a]/60 px-4 py-1.5 text-[11px] font-semibold tracking-[0.22em] text-[#f2a922] uppercase backdrop-blur"
               >
                 <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                 New at Cake &amp; Cake
@@ -707,7 +716,7 @@ export function MughlaiExperience() {
                 <span className="text-[#f2a922]">Arabic Mandi</span> <span className="text-white">Biryani</span>{" "}
                 <span className="text-white">Is Here.</span>
               </h1>
-              <p data-hero-fade className="mt-6 max-w-md text-base leading-relaxed text-[#f5eae0]/82 sm:text-lg">
+              <p data-hero-fade className="mt-6 max-w-md text-base leading-relaxed text-[#f5eae0]/85 sm:text-lg">
                 Our new Arabic Mandi Biryani is now on the table at Cake &amp; Cake, {RESTAURANT_INFO.town}. Call us to
                 order, or book a table and taste it fresh.
               </p>
@@ -737,10 +746,6 @@ export function MughlaiExperience() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
-            </div>
-
-            <div data-hero-visual className="lg:col-span-7">
-              <HeroVisual progressRef={heroProgress} />
             </div>
           </div>
 
@@ -845,7 +850,7 @@ export function MughlaiExperience() {
         </div>
 
         <div className="overflow-x-auto pb-6 [scrollbar-width:none] lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden">
-          <div data-h-track className="flex w-max snap-x snap-mandatory gap-6 px-5 sm:px-8 lg:gap-10 lg:px-12 lg:pr-[18vw]">
+          <div data-h-track className="flex w-max snap-x snap-mandatory gap-6 px-5 sm:px-8 lg:gap-10 lg:px-12 lg:pr-[calc((100vw-min(62vw,980px))/2)]">
             {FEATURED.map((dish, i) => (
               <SignatureCard key={dish.id} dish={dish} index={i} />
             ))}
