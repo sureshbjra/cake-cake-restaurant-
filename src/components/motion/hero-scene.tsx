@@ -5,6 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Sparkles, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { withBasePath } from "@/lib/utils";
+import { HERO_IMAGE } from "@/data/mughlai-data";
 
 const GOLD = "#f2a922";
 const COPPER = "#c87a3a";
@@ -42,7 +43,7 @@ function Platter({
   const group = useRef<THREE.Group>(null);
   const plate = useRef<THREE.Group>(null);
   const intro = useRef(0);
-  const texture = useTexture(withBasePath("/images/mughlai-hero.webp"), (loaded) => {
+  const texture = useTexture(withBasePath(HERO_IMAGE), (loaded) => {
     for (const t of Array.isArray(loaded) ? loaded : [loaded]) {
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = 8;

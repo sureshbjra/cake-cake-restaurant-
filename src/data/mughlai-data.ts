@@ -239,3 +239,10 @@ export const MARQUEE_WORDS = [
   "Palak Paneer",
   "Slow Dum Cooking",
 ];
+
+/**
+ * The photo on the home page's 3D banner platter. Replace this one file
+ * (a square image, 1024×1024 works well) with the restaurant's own photo.
+ * Current photo: Adobe Stock #1148423580, free licence.
+ */
+export const HERO_IMAGE = "/images/hero-dish.webp";

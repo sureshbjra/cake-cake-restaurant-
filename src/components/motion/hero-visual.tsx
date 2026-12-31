@@ -3,6 +3,7 @@
 import { Component, useCallback, useEffect, useState, type ReactNode, type RefObject } from "react";
 import dynamic from "next/dynamic";
 import { withBasePath } from "@/lib/utils";
+import { HERO_IMAGE } from "@/data/mughlai-data";
 
 // three.js is only downloaded in the browser, after the page is interactive.
 const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false });
@@ -85,8 +86,8 @@ export function HeroVisual({ progressRef }: { progressRef: RefObject<number> }) 
         }`}
       >
         <img
-          src={withBasePath("/images/mughlai-hero.webp")}
-          alt="Overhead royal Mughlai platter with a copper biryani handi, saffron curry, seekh kebabs and pistachio kheer"
+          src={withBasePath(HERO_IMAGE)}
+          alt="Arabic Mandi Biryani: a whole roast chicken on a tray of spiced rice"
           width={1024}
           height={1024}
           fetchPriority="high"
