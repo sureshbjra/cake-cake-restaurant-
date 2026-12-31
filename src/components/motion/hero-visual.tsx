@@ -43,6 +43,10 @@ class SceneBoundary extends Component<{ children: ReactNode; onError: () => void
 export function HeroVisual({ progressRef }: { progressRef: RefObject<number> }) {
   const [status, setStatus] = useState<Status>("waiting");
   const [debug, setDebug] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [touch, setTouch] = useState(false);
+  const [hintGone, setHintGone] = useState(false);
+  const onInteract = useCallback(() => setHintGone(true), []);
   const onReady = useCallback(() => setStatus("ready"), []);
   const onError = useCallback(() => setStatus("error"), []);
   const enabled = status === "loading" || status === "ready";
@@ -55,6 +59,8 @@ export function HeroVisual({ progressRef }: { progressRef: RefObject<number> }) 
     };
     const start = () => {
       setDebug(new URLSearchParams(window.location.search).has("debug3d"));
+      setCompact(window.matchMedia("(max-width: 767px), (pointer: coarse)").matches);
+      setTouch(window.matchMedia("(pointer: coarse)").matches);
       setStatus(check3D());
     };
     if (w.requestIdleCallback) {
@@ -75,7 +81,7 @@ export function HeroVisual({ progressRef }: { progressRef: RefObject<number> }) 
       <div
         data-hero-photo
         className={`absolute inset-[11%] rounded-full border-[5px] border-[#d49b54]/45 bg-[#4a0e14] p-2 shadow-[0_32px_90px_rgba(0,0,0,0.6)] transition-[opacity,transform] duration-700 ${
-          ready ? "scale-90 opacity-0" : "opacity-100"
+          ready ? "opacity-0" : "opacity-100"
         }`}
       >
         <img
@@ -89,14 +95,24 @@ export function HeroVisual({ progressRef }: { progressRef: RefObject<number> }) 
       </div>
       {enabled && (
         <div
-          className={`absolute -inset-[6%] transition-opacity duration-700 ${
+          className={`absolute inset-0 transition-opacity duration-700 ${
             ready ? "opacity-100" : "opacity-0"
           }`}
         >
           <SceneBoundary onError={onError}>
-            <HeroScene progressRef={progressRef} onReady={onReady} />
+            <HeroScene progressRef={progressRef} onReady={onReady} compact={compact} onInteract={onInteract} />
           </SceneBoundary>
         </div>
+      )}
+      {ready && touch && (
+        <p
+          aria-hidden="true"
+          className={`pointer-events-none absolute bottom-[3%] left-1/2 -translate-x-1/2 rounded-full border border-[#f2a922]/30 bg-[#1d0e0a]/60 px-3 py-1 text-[11px] font-medium tracking-wide text-[#f2a922] backdrop-blur-sm transition-opacity duration-700 ${
+            hintGone ? "opacity-0" : "animate-pulse opacity-100"
+          }`}
+        >
+          Swipe to spin the platter
+        </p>
       )}
       {debug && (
         <p className="absolute bottom-0 left-0 rounded bg-black/70 px-2 py-1 text-xs text-white">3D status: {status}</p>
