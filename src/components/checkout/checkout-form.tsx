@@ -204,7 +204,7 @@ export function CheckoutForm({ settings }: { settings: ShopSettings }) {
       <aside data-co className="h-fit rounded-3xl bg-[#26130e] p-5 text-[#faf1e6] lg:sticky lg:top-24">
         <div className="flex items-baseline justify-between">
           <h2 className="font-serif text-2xl font-bold">Your order</h2>
-          <span className="text-sm text-[#faf1e6]/60">{cartCount(list)} items</span>
+          <span className="text-sm text-[#faf1e6]/60">{cartCount(list)} {cartCount(list) === 1 ? "item" : "items"}</span>
         </div>
         <ul className="mt-4 flex max-h-[50vh] flex-col gap-3 overflow-y-auto pr-1" data-lenis-prevent>
           {list.map((l) => (

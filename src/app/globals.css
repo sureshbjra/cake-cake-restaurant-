@@ -157,3 +157,10 @@ dialog.mughlai-modal {
   box-shadow: 0 0 0 4px rgba(242, 169, 34, 0.25);
 }
 }
+
+/* Hide the browser's own clear button on search boxes; the menu has its own */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}

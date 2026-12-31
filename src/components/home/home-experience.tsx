@@ -339,7 +339,7 @@ export function HomeExperience({ data }: { data: HomeData }) {
             {data.tiles.map((t) => (
               <Link key={t.slug} href={`/menu#${t.slug}`} data-pop className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#26130e] shadow-[0_14px_36px_rgba(38,19,14,.15)]">
                 <MenuImage src={t.image} alt={t.name} className="absolute inset-0 h-full w-full" imgClassName="transition duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1d0e0a]/95 via-[#1d0e0a]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1d0e0a] via-[#1d0e0a]/55 via-45% to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4 text-[#faf1e6] sm:p-5">
                   <p className="text-[10px] font-bold tracking-[0.2em] text-[#f2a922] uppercase">{t.group === "juice-bar" ? "Juice bar" : "Restaurant"}</p>
                   <h3 className="mt-1 font-serif text-xl leading-tight font-bold sm:text-2xl">{t.name}</h3>

@@ -18,6 +18,8 @@ import { AddToCart } from "@/components/site/add-to-cart";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type DietFilter = "all" | "veg" | "nonveg" | "egg";
+const GROUP_ORDER: MenuGroup[] = ["restaurant", "juice-bar"];
+
 const DIET_FILTERS: { id: DietFilter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "veg", label: "Veg" },
@@ -45,7 +47,9 @@ export function MenuExperience({
   const [q, setQ] = useState("");
   const [diet, setDiet] = useState<DietFilter>("all");
   const [group, setGroup] = useState<"all" | MenuGroup>("all");
-  const [active, setActive] = useState(categories[0]?.slug ?? "");
+  const [active, setActive] = useState(
+    () => (categories.find((c) => c.group === GROUP_ORDER[0]) ?? categories[0])?.slug ?? ""
+  );
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -59,11 +63,12 @@ export function MenuExperience({
             (!needle || i.name.toLowerCase().includes(needle) || c.name.toLowerCase().includes(needle) || i.description.toLowerCase().includes(needle))
         ),
       }))
-      .filter((c) => c.items.length > 0);
+      .filter((c) => c.items.length > 0)
+      .sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
   }, [categories, q, diet, group]);
 
   const total = filtered.reduce((n, c) => n + c.items.length, 0);
-  const groups: MenuGroup[] = ["restaurant", "juice-bar"];
+  const groups = GROUP_ORDER;
 
   useSiteMotion(root, [q, diet, group]);
 
@@ -160,6 +165,7 @@ export function MenuExperience({
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 type="search"
+                enterKeyHint="search"
                 placeholder="Search mandi, shawarma, mango…"
                 className="h-13 w-full rounded-full bg-[#faf1e6] pr-11 pl-12 text-base text-[#241410] placeholder:text-[#5a4239]/60 focus:outline-none focus:ring-4 focus:ring-[#f2a922]/40"
               />
@@ -178,7 +184,7 @@ export function MenuExperience({
                   aria-checked={diet === f.id}
                   onClick={() => setDiet(f.id)}
                   className={cn(
-                    "flex-1 rounded-full px-4 py-2 text-sm font-semibold transition sm:flex-none",
+                    "flex-1 rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap transition sm:flex-none sm:px-4",
                     diet === f.id ? "bg-[#f2a922] text-[#26130e]" : "text-[#faf1e6]/80 hover:text-white"
                   )}
                 >
@@ -235,7 +241,7 @@ export function MenuExperience({
                       <h3 id={`h-${c.slug}`} data-split className="font-serif text-3xl font-bold text-[#241410]">{c.name}</h3>
                       {c.description && <p data-reveal className="mt-1 text-[#5a4239]">{c.description}</p>}
                     </div>
-                    <span className="shrink-0 text-sm text-[#5a4239]">{c.items.length} items</span>
+                    <span className="shrink-0 text-sm text-[#5a4239]">{c.items.length} {c.items.length === 1 ? "item" : "items"}</span>
                   </div>
                   <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                     {c.items.map((i) => (

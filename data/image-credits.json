@@ -1,0 +1,865 @@
+{
+ "source": "Adobe Stock, free licences on the owner's Adobe account (photos, not AI-generated). Files: public/images/menu/<slug>.webp",
+ "images": [
+  {
+   "slug": "almond-shake",
+   "adobeStockId": "121705056",
+   "title": "Almond milk in a glass with almond nuts on a wooden table."
+  },
+  {
+   "slug": "anjeer-fig-dry-fruit-mix",
+   "adobeStockId": "361024461",
+   "title": "Dried Figs or Anjeer fruit from India is a healthy nutritional food"
+  },
+  {
+   "slug": "apple-juice",
+   "adobeStockId": "277589795",
+   "title": "an apple and a glass of apple juice"
+  },
+  {
+   "slug": "apple-milk-shake",
+   "adobeStockId": "533740436",
+   "title": "Apple pie smoothie in a mason jar with walnuts and cinnamon."
+  },
+  {
+   "slug": "avocado-butter-fruit-juice",
+   "adobeStockId": "1124245553",
+   "title": "Refreshing avocado milkshake with ice, perfect for hot days."
+  },
+  {
+   "slug": "badam-milk-shake",
+   "adobeStockId": "444317156",
+   "title": "Badam milk or Almond milk prepared with almonds, saffron and milk"
+  },
+  {
+   "slug": "badam-sharjah-shake",
+   "adobeStockId": "485927958",
+   "title": "Almond organic milk in drinking glass close-up on the table with almonds."
+  },
+  {
+   "slug": "beef-biryani",
+   "adobeStockId": "515488444",
+   "title": "Indian spicy Beef Biryani with raita and gulab jamun Served in a dish side view on grey background"
+  },
+  {
+   "slug": "beef-bucket-biryani",
+   "adobeStockId": "466421933",
+   "title": "Mutton Biryani"
+  },
+  {
+   "slug": "beef-chaps",
+   "adobeStockId": "527666901",
+   "title": "Kala Bhuna beaf meat with onion, pepper and salad served in a dish isolated on wooden table top view of indian and bangladesh food"
+  },
+  {
+   "slug": "beef-chilly",
+   "adobeStockId": "244313376",
+   "title": "Delicious Chinese cuisine, sizzling beef"
+  },
+  {
+   "slug": "beef-curry",
+   "adobeStockId": "393747473",
+   "title": "Spicy Sri Lankan beef curry, Goan style beef vindaloo , Traditional Indian Lamb or beef curry ."
+  },
+  {
+   "slug": "beef-fried-rice",
+   "adobeStockId": "98244293",
+   "title": "Chinese fried rice with pork"
+  },
+  {
+   "slug": "beef-ginger",
+   "adobeStockId": "285221595",
+   "title": "Stir-fried beef with green pepper (青椒牛肉絲)"
+  },
+  {
+   "slug": "beef-kothu-parotta",
+   "adobeStockId": "371642530",
+   "title": "Kothu Parotta a popular South Indian street food in Kerala India made with shredded Porotta, Indian layered bread and egg, meat or vegetables."
+  },
+  {
+   "slug": "beef-manchurian",
+   "adobeStockId": "408007879",
+   "title": "Asian meatballs with sweet and sour sauce in a pan"
+  },
+  {
+   "slug": "beef-masala",
+   "adobeStockId": "402745004",
+   "title": "Food Concept Homemade Beef masala curry with masala spices ingredients with copy space"
+  },
+  {
+   "slug": "beef-noodles",
+   "adobeStockId": "568059592",
+   "title": "Udon stir fry noodles with beef meat and vegetables in a plate on white wooden background."
+  },
+  {
+   "slug": "beef-pepper",
+   "adobeStockId": "757928096",
+   "title": "stir fried black pepper pork or beef fillet is very delicious spicy local traditional food in thailand"
+  },
+  {
+   "slug": "beef-roast",
+   "adobeStockId": "381911032",
+   "title": "Spicy hot meat curry from Kerala India."
+  },
+  {
+   "slug": "black-currant-milk-shake",
+   "adobeStockId": "659030929",
+   "title": "Blueberry Juice smoothies drink in a glass drink purple colorful fruit juice milkshake blend beverage healthy high protein the taste yummy in glass on white wood background."
+  },
+  {
+   "slug": "blue-berry-milk-shake",
+   "adobeStockId": "214734082",
+   "title": "blueberry smoothie"
+  },
+  {
+   "slug": "blue-berry-mojito",
+   "adobeStockId": "351548542",
+   "title": "Fresh blueberry summer mojito cocktail."
+  },
+  {
+   "slug": "blue-curacao-mojito",
+   "adobeStockId": "266496548",
+   "title": "Blue lagoon cocktail"
+  },
+  {
+   "slug": "butter-chicken",
+   "adobeStockId": "486460283",
+   "title": "Indian butter chicken in black bowl on black background"
+  },
+  {
+   "slug": "butter-fruit-avocado-milk-shake",
+   "adobeStockId": "1124245553",
+   "title": "Refreshing avocado milkshake with ice, perfect for hot days."
+  },
+  {
+   "slug": "butter-scotch-milk-shake",
+   "adobeStockId": "522522866",
+   "title": "Caramel milk smoothie with cream in cup."
+  },
+  {
+   "slug": "butter-scotch-scoop",
+   "adobeStockId": "534828953",
+   "title": "Delicious caramel ice cream dessert with caramel syrup"
+  },
+  {
+   "slug": "butter-scotch-sharjah-shake",
+   "adobeStockId": "416762952",
+   "title": "Banana and caramel milkshake garnished whipped cream and popcorn on dark brown background."
+  },
+  {
+   "slug": "cashew-shake",
+   "adobeStockId": "352479985",
+   "title": "Jar of tasty cashew milk on table"
+  },
+  {
+   "slug": "chicken-65",
+   "adobeStockId": "356635715",
+   "title": "Spicy Fried Chicken with Curry Leaves Indian Style, Indian Food,  Indian Cuisine, Chicken 65 Photography"
+  },
+  {
+   "slug": "chicken-65-biryani",
+   "adobeStockId": "1143333804",
+   "title": "Biryani Rice served with fried chicken on a plate"
+  },
+  {
+   "slug": "chicken-65-bucket-biryani",
+   "adobeStockId": "1143333804",
+   "title": "Biryani Rice served with fried chicken on a plate"
+  },
+  {
+   "slug": "chicken-chaps",
+   "adobeStockId": "632079225",
+   "title": "Chicken 65 Chicken Dry fry Chicken dishes"
+  },
+  {
+   "slug": "chicken-chilly",
+   "adobeStockId": "476350544",
+   "title": "Chilli Chicken Dry"
+  },
+  {
+   "slug": "chicken-curry",
+   "adobeStockId": "201344130",
+   "title": "Curry with chicken and onions."
+  },
+  {
+   "slug": "chicken-dum-biryani",
+   "adobeStockId": "285094780",
+   "title": "Traditional Indian Chicken Dum Biryani with Raita Horizontal Photo"
+  },
+  {
+   "slug": "chicken-dum-bucket-biryani",
+   "adobeStockId": "285094780",
+   "title": "Traditional Indian Chicken Dum Biryani with Raita Horizontal Photo"
+  },
+  {
+   "slug": "chicken-fried-rice",
+   "adobeStockId": "329060030",
+   "title": "Fried rice with chicken and vegetables on black plate"
+  },
+  {
+   "slug": "chicken-fry",
+   "adobeStockId": "437532855",
+   "title": "Indian Chicken fry"
+  },
+  {
+   "slug": "chicken-garlic",
+   "adobeStockId": "500266499",
+   "title": "Homemade Asian Honey Garlic Chicken Wings"
+  },
+  {
+   "slug": "chicken-ginger",
+   "adobeStockId": "965057141",
+   "title": "Stir fryed chicken slices with pineapple, paprika, chives, garlic, ginger, soy sauce and sesame seeds."
+  },
+  {
+   "slug": "chicken-kothu-parotta",
+   "adobeStockId": "371642530",
+   "title": "Kothu Parotta a popular South Indian street food in Kerala India made with shredded Porotta, Indian layered bread and egg, meat or vegetables."
+  },
+  {
+   "slug": "chicken-manchurian",
+   "adobeStockId": "513376224",
+   "title": "delicious chicken manchurian is ready to serve."
+  },
+  {
+   "slug": "chicken-masala",
+   "adobeStockId": "667961213",
+   "title": "Chicken masala curry top view"
+  },
+  {
+   "slug": "chicken-noodles",
+   "adobeStockId": "471385663",
+   "title": "Chicken Hakka noodles or Schezwan or Szechwan noodles"
+  },
+  {
+   "slug": "chicken-pepper",
+   "adobeStockId": "519645774",
+   "title": "Sukha mutton or chicken, dry spicy Murgh or goat meat served in a plate or bowl"
+  },
+  {
+   "slug": "chicken-roast",
+   "adobeStockId": "313357030",
+   "title": "Fried chicken Kebab or Kabab, Chicken Tikka Masala in copper Kadai on dark black background Bangalore Hyderabad South India."
+  },
+  {
+   "slug": "chiku-sapota-milk-shake",
+   "adobeStockId": "287175957",
+   "title": "Banana blended chocolate yogurt smoothies milk high protein drinks brown put a glass on a wooden background."
+  },
+  {
+   "slug": "chilli-parotta",
+   "adobeStockId": "649212338",
+   "title": "kerala parotta or layered paratha fried in oil served in dish isolated on food table top view of middle east spices"
+  },
+  {
+   "slug": "chocolate-milk-shake",
+   "adobeStockId": "176774679",
+   "title": "Glass with chocolate protein shake on table"
+  },
+  {
+   "slug": "chocolate-scoop",
+   "adobeStockId": "357418965",
+   "title": "Balls of chocolate ice cream sprinkled with chocolate chip crumbs in a ceramic bowl"
+  },
+  {
+   "slug": "chocolate-sharjah-shake",
+   "adobeStockId": "256212776",
+   "title": "A vertical image of a chocolate milkshake with whipped cream, caramel, chocolate on top on blackbackground."
+  },
+  {
+   "slug": "clear-soup",
+   "adobeStockId": "296755124",
+   "title": "bowl of vegetable broth and spices"
+  },
+  {
+   "slug": "dates-shake",
+   "adobeStockId": "280509530",
+   "title": "Almond and oat milk variety sweetened with dates and added cocoa"
+  },
+  {
+   "slug": "dragon-beef",
+   "adobeStockId": "300541451",
+   "title": "Asian teriyaki beef with green onions and sesame seeds in beautiful bowl, gray background."
+  },
+  {
+   "slug": "dragon-chicken",
+   "adobeStockId": "1414208778",
+   "title": "Indian cuisine - spicy Chicken 65"
+  },
+  {
+   "slug": "dragon-fruit-juice",
+   "adobeStockId": "104122625",
+   "title": "Red dragon fruit, mango and chia seeds smoothie"
+  },
+  {
+   "slug": "dragon-fruit-milk-shake",
+   "adobeStockId": "104122625",
+   "title": "Red dragon fruit, mango and chia seeds smoothie"
+  },
+  {
+   "slug": "dragon-soup",
+   "adobeStockId": "588927831",
+   "title": "Curry soup Thai Food Tom Yum curry, Hot and sour spicy red soup  curry lemon lime galangal red chili on table food,  soup on soup bowl with thai herb and spices"
+  },
+  {
+   "slug": "egg-biryani",
+   "adobeStockId": "466422377",
+   "title": "Anda biryani or egg biryani served in handi or plate"
+  },
+  {
+   "slug": "egg-bucket-biryani",
+   "adobeStockId": "466422377",
+   "title": "Anda biryani or egg biryani served in handi or plate"
+  },
+  {
+   "slug": "egg-curry",
+   "adobeStockId": "545041210",
+   "title": "Egg Curry, Egg Bhuna, Anda Curry"
+  },
+  {
+   "slug": "egg-fried-rice",
+   "adobeStockId": "414302806",
+   "title": "Egg fried rice (チャーハン)"
+  },
+  {
+   "slug": "egg-kothu-parotta",
+   "adobeStockId": "371642530",
+   "title": "Kothu Parotta a popular South Indian street food in Kerala India made with shredded Porotta, Indian layered bread and egg, meat or vegetables."
+  },
+  {
+   "slug": "egg-masala",
+   "adobeStockId": "362631089",
+   "title": "Egg roast or masala,reddish dish arranged in awhite bowl with white background"
+  },
+  {
+   "slug": "egg-noodles",
+   "adobeStockId": "615405202",
+   "title": "Fried noodles with sunny sides egg topping with tiles background"
+  },
+  {
+   "slug": "falooda",
+   "adobeStockId": "269720969",
+   "title": "Falooda / Faluda is a popular Indian dessert - Strawberry and Mango flavoured which has Ice cream, noodles, sweet basil seeds and nuts, selective focus"
+  },
+  {
+   "slug": "foreign-butter-scotch-sharjah-shake",
+   "adobeStockId": "296842940",
+   "title": "caramel frappuccino with wipped cream on marble table"
+  },
+  {
+   "slug": "foreign-chocolate-milk-shake",
+   "adobeStockId": "256212776",
+   "title": "A vertical image of a chocolate milkshake with whipped cream, caramel, chocolate on top on blackbackground."
+  },
+  {
+   "slug": "foreign-dates-shake",
+   "adobeStockId": "487210334",
+   "title": "Chocolate peanut butter banana smoothie in a glass on a blue wooden table."
+  },
+  {
+   "slug": "foreign-dry-fruit-mix-fig-nuts",
+   "adobeStockId": "258478986",
+   "title": "Dried fruits and nut mix in a pink bowl on white wooden background, top view."
+  },
+  {
+   "slug": "foreign-fruit-salad",
+   "adobeStockId": "461163841",
+   "title": "Mixed Fruit Ice cream or Falooda"
+  },
+  {
+   "slug": "foreign-ice-cream",
+   "adobeStockId": "303284877",
+   "title": "Ice Cream Chocolate Sundae with Whip Cream and Cherry on Top"
+  },
+  {
+   "slug": "foreign-ice-cream-with-lime",
+   "adobeStockId": "439000149",
+   "title": "Cream soda with ice cream (クリームソーダ アイスクリーム 飲み物 白背景)"
+  },
+  {
+   "slug": "foreign-special-falooda",
+   "adobeStockId": "366798978",
+   "title": "Amazing Colourful falooda an Indian dessert felicitous coupling of silky vermicelli noodles with ice cream"
+  },
+  {
+   "slug": "foreign-special-mojito",
+   "adobeStockId": "424701220",
+   "title": "Board with glasses of mojito cocktail and ingredients on gray textured table"
+  },
+  {
+   "slug": "french-fries-fillet-shawarma",
+   "adobeStockId": "463553143",
+   "title": "Chicken gyros with vegetables, french fries and tzatziki sauce on plate."
+  },
+  {
+   "slug": "ginger-lime",
+   "adobeStockId": "809064050",
+   "title": "Refreshing ginger, lime, lemon and mint lemonade in transparent glass"
+  },
+  {
+   "slug": "grape-juice",
+   "adobeStockId": "457948285",
+   "title": "Red grape juice in a glass with fresh grape, Healthy drink, Still Life"
+  },
+  {
+   "slug": "green-apple-mojito",
+   "adobeStockId": "102247272",
+   "title": "Green apple fruit alcohol cocktail isolated"
+  },
+  {
+   "slug": "green-peas-masala",
+   "adobeStockId": "205466138",
+   "title": "Indian Cuisine Mattar Paneer is a Vegetarian North Indian Dish Consisting of Peas And Paneer in a Tomato Based Sauce, Spiced with Garam Masala."
+  },
+  {
+   "slug": "grilled-chicken",
+   "adobeStockId": "485084643",
+   "title": "Hot roasted chicken leg on grill grate with fire."
+  },
+  {
+   "slug": "grilled-mandi",
+   "adobeStockId": "477106693",
+   "title": "Bukhari and Zorbian rice with grilled chicken,"
+  },
+  {
+   "slug": "guava-juice",
+   "adobeStockId": "342711323",
+   "title": "guava juice is served on a wooden background"
+  },
+  {
+   "slug": "guava-milk-shake",
+   "adobeStockId": "342711323",
+   "title": "guava juice is served on a wooden background"
+  },
+  {
+   "slug": "hide-and-seek-milk-shake",
+   "adobeStockId": "351733255",
+   "title": "milkshake with blended chocolate cookies and whipped cream"
+  },
+  {
+   "slug": "honey-alfaham",
+   "adobeStockId": "441465845",
+   "title": "Grilled chicken thighs and drumsticks with honey glaze"
+  },
+  {
+   "slug": "honey-mandi",
+   "adobeStockId": "248377293",
+   "title": "Chicken Mandi with dates."
+  },
+  {
+   "slug": "hot-and-sour-soup",
+   "adobeStockId": "1771431622",
+   "title": "Delicious Hot and Sour Soup served in a bowl."
+  },
+  {
+   "slug": "ice-cream-with-lime",
+   "adobeStockId": "706865571",
+   "title": "Cream soda with ice cream (美味しくて可愛いクリームソーダ)"
+  },
+  {
+   "slug": "kanthari-alfaham",
+   "adobeStockId": "207562464",
+   "title": "Spicy Grilled Jerk Chicken on the barbecue"
+  },
+  {
+   "slug": "kanthari-mandi",
+   "adobeStockId": "759265133",
+   "title": "Chicken kabsa, meal in Saudi Arabia"
+  },
+  {
+   "slug": "kitkat-milk-shake",
+   "adobeStockId": "953999082",
+   "title": "Chocolate KitKat Milkshake topped with whipped cream, chocolate sauce, and a KitKat bar served in glass isolated on background side view of dessert drink"
+  },
+  {
+   "slug": "kiwi-juice",
+   "adobeStockId": "161549515",
+   "title": "Kiwi smoothie with fresh fruits"
+  },
+  {
+   "slug": "kiwi-milk-shake",
+   "adobeStockId": "138225970",
+   "title": "kiwi smoothie"
+  },
+  {
+   "slug": "kiwi-mojito",
+   "adobeStockId": "433129690",
+   "title": "Kiwi margaritas cocktail in a glass with mint leaves"
+  },
+  {
+   "slug": "kizhi-parotta",
+   "adobeStockId": "426398504",
+   "title": "Kerala parotta with chicken gravy in a South Indian dish"
+  },
+  {
+   "slug": "kolunthiya-biryani",
+   "adobeStockId": "362618356",
+   "title": "Restaurant style Spicy Chicken Biryani in wooden bowl with Raita and salan, Popular Indian or Pakistani Food"
+  },
+  {
+   "slug": "kolunthiya-bucket-biryani",
+   "adobeStockId": "362618356",
+   "title": "Restaurant style Spicy Chicken Biryani in wooden bowl with Raita and salan, Popular Indian or Pakistani Food"
+  },
+  {
+   "slug": "lebani-alfaham",
+   "adobeStockId": "716061475",
+   "title": "Half of smoked chicken with barbecue sauce served with salad and sauce"
+  },
+  {
+   "slug": "lebani-mandi",
+   "adobeStockId": "528768682",
+   "title": "Arabian Kabsa Chicken rice with lemon slice served in dish top view of middle east food"
+  },
+  {
+   "slug": "lemon-and-mint-mojito",
+   "adobeStockId": "411640353",
+   "title": "Mojito or virgin mojito long rum drink with fresh mint, lime juice, cane sugar and soda"
+  },
+  {
+   "slug": "lemon-juice",
+   "adobeStockId": "416233597",
+   "title": "Lemon juice - A glass of Iced lemon soda with honey and topped with sliced lemon and mint leave."
+  },
+  {
+   "slug": "lime-soda",
+   "adobeStockId": "493989657",
+   "title": "lime Lemon soda drink with ice"
+  },
+  {
+   "slug": "litchi-milk-shake",
+   "adobeStockId": "2219213956",
+   "title": "Still Life of Two Glasses of Lychee Basil Seed Drink"
+  },
+  {
+   "slug": "litchi-mojito",
+   "adobeStockId": "320313565",
+   "title": "litchi frutto e succo"
+  },
+  {
+   "slug": "manchow-soup",
+   "adobeStockId": "591116388",
+   "title": "Spicy Chicken Soup in a soup Bowl with Scallion and Fried Noodles"
+  },
+  {
+   "slug": "mango-milk-shake",
+   "adobeStockId": "256036737",
+   "title": "Refreshing mango and yogurt smoothie in glasses with straw (Selective Focus, Focus one third into the first drink)"
+  },
+  {
+   "slug": "mango-scoop",
+   "adobeStockId": "440111954",
+   "title": "Bowl of mango ice cream scoop"
+  },
+  {
+   "slug": "mango-sharjah-shake",
+   "adobeStockId": "256036737",
+   "title": "Refreshing mango and yogurt smoothie in glasses with straw (Selective Focus, Focus one third into the first drink)"
+  },
+  {
+   "slug": "mint-lime",
+   "adobeStockId": "433413800",
+   "title": "Refreshing lemonade with lime mint and ice."
+  },
+  {
+   "slug": "mixed-fried-rice",
+   "adobeStockId": "1165445588",
+   "title": "Vietnamese fried rice with prawn and squid Kom Ran"
+  },
+  {
+   "slug": "mixed-fruit-salad",
+   "adobeStockId": "359594509",
+   "title": "Bowl of healthy fresh fruit salad"
+  },
+  {
+   "slug": "mixed-noodles",
+   "adobeStockId": "263755446",
+   "title": "Manchurian Hakka / Schezwan noodles, popular indochinese food served in a bowl."
+  },
+  {
+   "slug": "mushroom-masala",
+   "adobeStockId": "517390055",
+   "title": "Mushroom and Pea Curry with Roasted Garlic, Indian food served in a bowl"
+  },
+  {
+   "slug": "musk-melon-milk-shake",
+   "adobeStockId": "276758349",
+   "title": "The juice of melon with mint in a glass jar on the table.Hami melon"
+  },
+  {
+   "slug": "muskmelon-juice",
+   "adobeStockId": "276758349",
+   "title": "The juice of melon with mint in a glass jar on the table.Hami melon"
+  },
+  {
+   "slug": "normal-alfaham",
+   "adobeStockId": "1162048428",
+   "title": "Alfahm grill fried chicken majboos rice in a white ceramic plate in a dark background"
+  },
+  {
+   "slug": "normal-alfaham-mandi",
+   "adobeStockId": "389795941",
+   "title": "Arabic chicken Manthi or mandi cooked meat, Basmati rice with Masala, spice."
+  },
+  {
+   "slug": "normal-fruit-salad",
+   "adobeStockId": "435665172",
+   "title": "bowl of fresh fruit salad"
+  },
+  {
+   "slug": "normal-shawarma-roll",
+   "adobeStockId": "539968689",
+   "title": "shawarma with chicken on white background"
+  },
+  {
+   "slug": "omelette",
+   "adobeStockId": "330351922",
+   "title": "Egg omelette homemade"
+  },
+  {
+   "slug": "orange-juice",
+   "adobeStockId": "299464500",
+   "title": "Glass of fresh orange juice,ripe orange fruit and slices on natural ."
+  },
+  {
+   "slug": "orange-mojito",
+   "adobeStockId": "434366419",
+   "title": "Two summer cold mojito cocktails with orange and lime slices on blue and beige background."
+  },
+  {
+   "slug": "oreo-milk-shake",
+   "adobeStockId": "448660947",
+   "title": "Chocolate milkshake with pieces of chocolate chip cookies."
+  },
+  {
+   "slug": "paal-parotta",
+   "adobeStockId": "403732310",
+   "title": "Porotta/Paratha/Parotta"
+  },
+  {
+   "slug": "paneer-butter-masala",
+   "adobeStockId": "338366121",
+   "title": "Paneer Makhani or Shahi Paneer  , indian food"
+  },
+  {
+   "slug": "papaya-juice",
+   "adobeStockId": "189978367",
+   "title": "Fresh papaya smoothie juice in glass on wooden background"
+  },
+  {
+   "slug": "papaya-milk-shake",
+   "adobeStockId": "189978367",
+   "title": "Fresh papaya smoothie juice in glass on wooden background"
+  },
+  {
+   "slug": "parotta",
+   "adobeStockId": "440594191",
+   "title": "Kerala paratha / porotta / roti /Malabar parotta / barotta is a layered flatbread made from maida flour ,South Indian, Kerala food, Tamil Nadu india,Sri Lankan."
+  },
+  {
+   "slug": "parotta-shawarma",
+   "adobeStockId": "549085582",
+   "title": "Chicken black pepper paratha roll kathi shawarma wrap with dipping sauce isolated on background side view of indian fastfood"
+  },
+  {
+   "slug": "passion-fruit-mojito",
+   "adobeStockId": "437015911",
+   "title": "Closeup glass of Mojito with passion fruit ( maracuya ) lime and green leaf mint isolated on black background."
+  },
+  {
+   "slug": "peri-peri-alfaham",
+   "adobeStockId": "473146252",
+   "title": "Overhead  shot of Piri Piri Chicken on white plate"
+  },
+  {
+   "slug": "peri-peri-mandi",
+   "adobeStockId": "726144239",
+   "title": "Chicken Mandi biryani rice with fried onion and cashew nuts served in dish isolated on table top view of arabic food"
+  },
+  {
+   "slug": "pineapple-juice",
+   "adobeStockId": "231299112",
+   "title": "glass of splashing pineapple juice"
+  },
+  {
+   "slug": "pineapple-mojito",
+   "adobeStockId": "678308391",
+   "title": "Variety of pineapple and lime cocktails or mocktails, mai tai, refreshing drinks idea"
+  },
+  {
+   "slug": "pista-milk-shake",
+   "adobeStockId": "497465442",
+   "title": "Pistachio milk in the glass on the concrete gray background"
+  },
+  {
+   "slug": "pista-scoop",
+   "adobeStockId": "225822860",
+   "title": "pistachio ice cream and mint"
+  },
+  {
+   "slug": "pista-sharjah-shake",
+   "adobeStockId": "497465442",
+   "title": "Pistachio milk in the glass on the concrete gray background"
+  },
+  {
+   "slug": "plate-parotta-shawarma",
+   "adobeStockId": "1528811667",
+   "title": "Egg chicken roll is a popular street food made with a flaky paratha, spiced chicken, egg layer, onions, and sauces, wrapped and served hot."
+  },
+  {
+   "slug": "plate-shawarma",
+   "adobeStockId": "676780822",
+   "title": "Arabic shawarma meal"
+  },
+  {
+   "slug": "pomegranate-juice",
+   "adobeStockId": "180908203",
+   "title": "Pomegranate juice with ice in the glass on the rustic wooden background"
+  },
+  {
+   "slug": "pomegranate-milk-shake",
+   "adobeStockId": "188598373",
+   "title": "Pomegranate smoothie in a glass jar"
+  },
+  {
+   "slug": "romali-cheese-plate-shawarma",
+   "adobeStockId": "1251825606",
+   "title": "Lavash doner kebab ( soslu kasarli zurna doner durum )  or shawarma sliced in plate isolated."
+  },
+  {
+   "slug": "romali-cheese-shawarma-roll",
+   "adobeStockId": "247375121",
+   "title": "Shawarma sandwich - fresh roll of thin lavash or pita bread filled with grilled meat, mushrooms, cheese, cabbage, carrots, sauce, green."
+  },
+  {
+   "slug": "romali-french-fry-shawarma-roll",
+   "adobeStockId": "368373248",
+   "title": "gyro wrap on wooden cutting board"
+  },
+  {
+   "slug": "romali-plate-shawarma",
+   "adobeStockId": "790437563",
+   "title": "Lavash doner kebab ( zurna et tavuk doner durum )  or shawarma sliced in plate isolated."
+  },
+  {
+   "slug": "romali-shawarma-roll",
+   "adobeStockId": "526705317",
+   "title": "Wrap Doner Kebab."
+  },
+  {
+   "slug": "rose-milk-shake",
+   "adobeStockId": "469504159",
+   "title": "Thai style iced pink milk.Cold sweet drink Red Grenadien Sugar Syrup mix with milk and iced cube in glass"
+  },
+  {
+   "slug": "royal-falooda",
+   "adobeStockId": "637469922",
+   "title": "Royal rainbow colour faluda, favourite Indian dessert served with various flavour ice cream and dry fruits , nuts and fresh fruits."
+  },
+  {
+   "slug": "sapota-chiku-juice",
+   "adobeStockId": "522522866",
+   "title": "Caramel milk smoothie with cream in cup."
+  },
+  {
+   "slug": "schezwan-fried-rice",
+   "adobeStockId": "471386309",
+   "title": "Schezwan or Szechuan paneer fried rice"
+  },
+  {
+   "slug": "schezwan-noodles",
+   "adobeStockId": "471386161",
+   "title": "Schezwan Noodles or Szechwan vegetable Hakka Noodles"
+  },
+  {
+   "slug": "sharjah-shake",
+   "adobeStockId": "127840447",
+   "title": "Milk shake with banana on wooden background"
+  },
+  {
+   "slug": "spicy-fillet-shawarma",
+   "adobeStockId": "665074461",
+   "title": "Tortilla wrap with fried chicken"
+  },
+  {
+   "slug": "spicy-shawarma-roll",
+   "adobeStockId": "520810658",
+   "title": "Chicken Tikka shawarma Wrap served in a cutting board on grey background side view of fastfood"
+  },
+  {
+   "slug": "strawberry-mojito",
+   "adobeStockId": "310726608",
+   "title": "Strawberry Mojito with Lime Slice"
+  },
+  {
+   "slug": "strawberry-scoop",
+   "adobeStockId": "325674684",
+   "title": "strawberry ice cream scoops with fresh strawberries"
+  },
+  {
+   "slug": "strawberry-sharjah-shake",
+   "adobeStockId": "313593958",
+   "title": "Glass of fresh strawberry milkshake, smoothie and fresh strawberries on pink, white and wooden background."
+  },
+  {
+   "slug": "sweet-corn-soup",
+   "adobeStockId": "536280552",
+   "title": "Chinese corn and chicken soup- healthy food style"
+  },
+  {
+   "slug": "tender-coconut-milk-shake",
+   "adobeStockId": "297445083",
+   "title": "Coconut smoothies white fruit juice milkshake blend beverage healthy high protein the taste yummy In glass drink episode morning on a wooden"
+  },
+  {
+   "slug": "tomato-fry",
+   "adobeStockId": "287305383",
+   "title": "Tomato/tamatar chutney or sauce, served in a bowl."
+  },
+  {
+   "slug": "vanilla-milk-shake",
+   "adobeStockId": "118131265",
+   "title": "Glass of vanilla milkshake with whipped cream on pink background"
+  },
+  {
+   "slug": "vanilla-scoop",
+   "adobeStockId": "243648378",
+   "title": "Bowl with tasty vanilla ice-cream on table, closeup"
+  },
+  {
+   "slug": "vanilla-sharjah-shake",
+   "adobeStockId": "118131265",
+   "title": "Glass of vanilla milkshake with whipped cream on pink background"
+  },
+  {
+   "slug": "veg-biryani",
+   "adobeStockId": "667962981",
+   "title": "Top view of veg biryani with paneer and cashew in it, spicy indian pulao"
+  },
+  {
+   "slug": "veg-fried-rice",
+   "adobeStockId": "478769493",
+   "title": "Asian Vegetable and Mushroom Fried Rice in a Bowl on White Background Top Down Photo"
+  },
+  {
+   "slug": "veg-noodles",
+   "adobeStockId": "710517713",
+   "title": "Tasty Vegetable hakka noodles in white plate and isolated background."
+  },
+  {
+   "slug": "virgin-mojito",
+   "adobeStockId": "153262358",
+   "title": "Freshly made without alcoholic mojito cocktail"
+  },
+  {
+   "slug": "water-melon-mojito",
+   "adobeStockId": "85567649",
+   "title": "Watermelon Mojito"
+  },
+  {
+   "slug": "wheat-parotta",
+   "adobeStockId": "381548858",
+   "title": "Indian flat bread Kerala porotta, Malabar porotta, paratha layered bread made of whole wheat flour or Maida, India."
+  }
+ ]
+}
