@@ -92,7 +92,7 @@ export function CakeExperience() {
           .to("[data-c-clip-cream]", { attr: { height: 400 }, duration: 1.4, ease: "power1.out" }, 0.5)
           .to("[data-c-cherry]", { y: 0, rotate: 0, duration: 1, ease: "bounce.out" }, 1.4)
           .to("[data-c-title-wrap]", { y: small ? -30 : -60, opacity: 0.25, duration: 1 }, 1.2)
-          .fromTo("[data-c-line2]", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 1.9)
+          .fromTo("[data-c-line2]", { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 1.9)
           .to("[data-c-card]", { scale: 1.04, duration: 1.2 }, 1.4)
           .to("[data-c-glow]", { scale: 1.35, opacity: 0.9, duration: 2 }, 0);
 

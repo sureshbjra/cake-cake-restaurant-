@@ -194,7 +194,7 @@ export function RestaurantExperience() {
           .to("[data-r-lid]", { yPercent: -160, xPercent: 70, rotate: 32, opacity: 0, duration: 0.8 }, 1.4)
           .fromTo("[data-r-bowl]", { scale: 0.94 }, { scale: 1.04, duration: 2 }, 0.3)
           .to("[data-r-title-wrap]", { y: small ? -30 : -60, opacity: 0.25, duration: 1 }, 1.1)
-          .fromTo("[data-r-line2]", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 1.7);
+          .fromTo("[data-r-line2]", { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 1.7);
 
         /* 2. Every grain: rice, spice, fried onion and mint fall onto the plate. */
         const fall = gsap.timeline({
@@ -307,7 +307,7 @@ export function RestaurantExperience() {
                 {/* Copper rim */}
                 <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,#f0a36b,#b5602c_45%,#6e3315_80%,#3b1a0b)] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)]" />
                 <div data-r-bowl className="absolute inset-[5%] overflow-hidden rounded-full">
-                  <Photo src={BIRYANI_PHOTOS.hero} alt="Kolunthiya Biryani, seen from above" eager className="h-full w-full" imgClassName="scale-[1.18]" />
+                  <Photo src={BIRYANI_PHOTOS.hero} alt="Kolunthiya Biryani, seen from above" eager className="h-full w-full" imgClassName="origin-[62%_52%] scale-[1.55]" />
                 </div>
                 {/* Dough seal around the lid */}
                 <div
