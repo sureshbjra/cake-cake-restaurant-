@@ -1,0 +1,2157 @@
+[
+ {
+  "slug": "milk-shakes",
+  "name": "Milk Shakes",
+  "group": "juice-bar",
+  "description": "Thick, chilled and blended to order.",
+  "items": [
+   {
+    "name": "Chocolate Milk Shake",
+    "description": "Thick, chilled chocolate milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 80,
+    "options": [],
+    "image": "/images/menu/chocolate-milk-shake.webp",
+    "slug": "chocolate-milk-shake"
+   },
+   {
+    "name": "Foreign Chocolate Milk Shake",
+    "description": "Thick, chilled foreign chocolate milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/foreign-chocolate-milk-shake.webp",
+    "slug": "foreign-chocolate-milk-shake"
+   },
+   {
+    "name": "Apple Milk Shake",
+    "description": "Thick, chilled apple milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/apple-milk-shake.webp",
+    "slug": "apple-milk-shake"
+   },
+   {
+    "name": "Chiku (Sapota) Milk Shake",
+    "description": "Thick, chilled chiku milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 80,
+    "options": [],
+    "image": "/images/menu/chiku-sapota-milk-shake.webp",
+    "slug": "chiku-sapota-milk-shake"
+   },
+   {
+    "name": "Butter Fruit (Avocado) Milk Shake",
+    "description": "Thick, chilled butter fruit milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/butter-fruit-avocado-milk-shake.webp",
+    "slug": "butter-fruit-avocado-milk-shake"
+   },
+   {
+    "name": "Papaya Milk Shake",
+    "description": "Thick, chilled papaya milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 70,
+    "options": [],
+    "image": "/images/menu/papaya-milk-shake.webp",
+    "slug": "papaya-milk-shake"
+   },
+   {
+    "name": "Musk Melon Milk Shake",
+    "description": "Thick, chilled musk melon milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/musk-melon-milk-shake.webp",
+    "slug": "musk-melon-milk-shake"
+   },
+   {
+    "name": "Kiwi Milk Shake",
+    "description": "Thick, chilled kiwi milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/kiwi-milk-shake.webp",
+    "slug": "kiwi-milk-shake"
+   },
+   {
+    "name": "Guava Milk Shake",
+    "description": "Thick, chilled guava milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 70,
+    "options": [],
+    "image": "/images/menu/guava-milk-shake.webp",
+    "slug": "guava-milk-shake"
+   },
+   {
+    "name": "Oreo Milk Shake",
+    "description": "Thick, chilled oreo milk shake.",
+    "diet": "veg",
+    "featured": true,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/oreo-milk-shake.webp",
+    "slug": "oreo-milk-shake"
+   },
+   {
+    "name": "KitKat Milk Shake",
+    "description": "Thick, chilled kitkat milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/kitkat-milk-shake.webp",
+    "slug": "kitkat-milk-shake"
+   },
+   {
+    "name": "Hide and Seek Milk Shake",
+    "description": "Thick, chilled hide and seek milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/hide-and-seek-milk-shake.webp",
+    "slug": "hide-and-seek-milk-shake"
+   },
+   {
+    "name": "Pomegranate Milk Shake",
+    "description": "Thick, chilled pomegranate milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 110,
+    "options": [],
+    "image": "/images/menu/pomegranate-milk-shake.webp",
+    "slug": "pomegranate-milk-shake"
+   },
+   {
+    "name": "Pista Milk Shake",
+    "description": "Thick, chilled pista milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/pista-milk-shake.webp",
+    "slug": "pista-milk-shake"
+   },
+   {
+    "name": "Dragon Fruit Milk Shake",
+    "description": "Thick, chilled dragon fruit milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 110,
+    "options": [],
+    "image": "/images/menu/dragon-fruit-milk-shake.webp",
+    "slug": "dragon-fruit-milk-shake"
+   },
+   {
+    "name": "Badam Milk Shake",
+    "description": "Thick, chilled badam milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/badam-milk-shake.webp",
+    "slug": "badam-milk-shake"
+   },
+   {
+    "name": "Butter Scotch Milk Shake",
+    "description": "Thick, chilled butter scotch milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 80,
+    "options": [],
+    "image": "/images/menu/butter-scotch-milk-shake.webp",
+    "slug": "butter-scotch-milk-shake"
+   },
+   {
+    "name": "Vanilla Milk Shake",
+    "description": "Thick, chilled vanilla milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 80,
+    "options": [],
+    "image": "/images/menu/vanilla-milk-shake.webp",
+    "slug": "vanilla-milk-shake"
+   },
+   {
+    "name": "Litchi Milk Shake",
+    "description": "Thick, chilled litchi milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/litchi-milk-shake.webp",
+    "slug": "litchi-milk-shake"
+   },
+   {
+    "name": "Black Currant Milk Shake",
+    "description": "Thick, chilled black currant milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/black-currant-milk-shake.webp",
+    "slug": "black-currant-milk-shake"
+   },
+   {
+    "name": "Blue Berry Milk Shake",
+    "description": "Thick, chilled blue berry milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/blue-berry-milk-shake.webp",
+    "slug": "blue-berry-milk-shake"
+   },
+   {
+    "name": "Tender Coconut Milk Shake",
+    "description": "Thick, chilled tender coconut milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/tender-coconut-milk-shake.webp",
+    "slug": "tender-coconut-milk-shake"
+   },
+   {
+    "name": "Rose Milk Shake",
+    "description": "Thick, chilled rose milk milk shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 80,
+    "options": [],
+    "image": "/images/menu/rose-milk-shake.webp",
+    "slug": "rose-milk-shake"
+   },
+   {
+    "name": "Mango Milk Shake",
+    "description": "Thick, chilled mango milk shake.",
+    "diet": "veg",
+    "featured": true,
+    "price": 80,
+    "options": [],
+    "image": "/images/menu/mango-milk-shake.webp",
+    "slug": "mango-milk-shake"
+   }
+  ]
+ },
+ {
+  "slug": "mojito",
+  "name": "Mojito",
+  "group": "juice-bar",
+  "description": "Fizzy, minty and ice cold.",
+  "items": [
+   {
+    "name": "Pineapple Mojito",
+    "description": "Sparkling pineapple mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/pineapple-mojito.webp",
+    "slug": "pineapple-mojito"
+   },
+   {
+    "name": "Orange Mojito",
+    "description": "Sparkling orange mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/orange-mojito.webp",
+    "slug": "orange-mojito"
+   },
+   {
+    "name": "Strawberry Mojito",
+    "description": "Sparkling strawberry mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/strawberry-mojito.webp",
+    "slug": "strawberry-mojito"
+   },
+   {
+    "name": "Green Apple Mojito",
+    "description": "Sparkling green apple mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/green-apple-mojito.webp",
+    "slug": "green-apple-mojito"
+   },
+   {
+    "name": "Blue Berry Mojito",
+    "description": "Sparkling blue berry mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/blue-berry-mojito.webp",
+    "slug": "blue-berry-mojito"
+   },
+   {
+    "name": "Kiwi Mojito",
+    "description": "Sparkling kiwi mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/kiwi-mojito.webp",
+    "slug": "kiwi-mojito"
+   },
+   {
+    "name": "Water Melon Mojito",
+    "description": "Sparkling water melon mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/water-melon-mojito.webp",
+    "slug": "water-melon-mojito"
+   },
+   {
+    "name": "Passion Fruit Mojito",
+    "description": "Sparkling passion fruit mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/passion-fruit-mojito.webp",
+    "slug": "passion-fruit-mojito"
+   },
+   {
+    "name": "Lemon and Mint Mojito",
+    "description": "Sparkling lemon and mint mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/lemon-and-mint-mojito.webp",
+    "slug": "lemon-and-mint-mojito"
+   },
+   {
+    "name": "Blue Curacao Mojito",
+    "description": "Sparkling blue curacao mojito over ice.",
+    "diet": "veg",
+    "featured": true,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/blue-curacao-mojito.webp",
+    "slug": "blue-curacao-mojito"
+   },
+   {
+    "name": "Virgin Mojito",
+    "description": "Sparkling virgin mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/virgin-mojito.webp",
+    "slug": "virgin-mojito"
+   },
+   {
+    "name": "Foreign Special Mojito",
+    "description": "Sparkling foreign special mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/foreign-special-mojito.webp",
+    "slug": "foreign-special-mojito"
+   },
+   {
+    "name": "Litchi Mojito",
+    "description": "Sparkling litchi mojito over ice.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/litchi-mojito.webp",
+    "slug": "litchi-mojito"
+   }
+  ]
+ },
+ {
+  "slug": "fresh-juices",
+  "name": "Fresh Juices",
+  "group": "juice-bar",
+  "description": "Fresh fruit, pressed and served chilled.",
+  "items": [
+   {
+    "name": "Lemon Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 30,
+    "options": [],
+    "image": "/images/menu/lemon-juice.webp",
+    "slug": "lemon-juice"
+   },
+   {
+    "name": "Mint Lime",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 40,
+    "options": [],
+    "image": "/images/menu/mint-lime.webp",
+    "slug": "mint-lime"
+   },
+   {
+    "name": "Ginger Lime",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 40,
+    "options": [],
+    "image": "/images/menu/ginger-lime.webp",
+    "slug": "ginger-lime"
+   },
+   {
+    "name": "Ice Cream with Lime",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 60,
+    "options": [],
+    "image": "/images/menu/ice-cream-with-lime.webp",
+    "slug": "ice-cream-with-lime"
+   },
+   {
+    "name": "Foreign Ice Cream with Lime",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/foreign-ice-cream-with-lime.webp",
+    "slug": "foreign-ice-cream-with-lime"
+   },
+   {
+    "name": "Lime Soda",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 30,
+    "options": [],
+    "image": "/images/menu/lime-soda.webp",
+    "slug": "lime-soda"
+   },
+   {
+    "name": "Grape Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 70,
+    "options": [],
+    "image": "/images/menu/grape-juice.webp",
+    "slug": "grape-juice"
+   },
+   {
+    "name": "Pineapple Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 70,
+    "options": [],
+    "image": "/images/menu/pineapple-juice.webp",
+    "slug": "pineapple-juice"
+   },
+   {
+    "name": "Pomegranate Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": true,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/pomegranate-juice.webp",
+    "slug": "pomegranate-juice"
+   },
+   {
+    "name": "Apple Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/apple-juice.webp",
+    "slug": "apple-juice"
+   },
+   {
+    "name": "Orange Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 80,
+    "options": [],
+    "image": "/images/menu/orange-juice.webp",
+    "slug": "orange-juice"
+   },
+   {
+    "name": "Kiwi Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/kiwi-juice.webp",
+    "slug": "kiwi-juice"
+   },
+   {
+    "name": "Dragon Fruit Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/dragon-fruit-juice.webp",
+    "slug": "dragon-fruit-juice"
+   },
+   {
+    "name": "Papaya Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 50,
+    "options": [],
+    "image": "/images/menu/papaya-juice.webp",
+    "slug": "papaya-juice"
+   },
+   {
+    "name": "Avocado (Butter Fruit) Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/avocado-butter-fruit-juice.webp",
+    "slug": "avocado-butter-fruit-juice"
+   },
+   {
+    "name": "Guava Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 50,
+    "options": [],
+    "image": "/images/menu/guava-juice.webp",
+    "slug": "guava-juice"
+   },
+   {
+    "name": "Sapota (Chiku) Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 50,
+    "options": [],
+    "image": "/images/menu/sapota-chiku-juice.webp",
+    "slug": "sapota-chiku-juice"
+   },
+   {
+    "name": "Muskmelon Juice",
+    "description": "Freshly made, served chilled.",
+    "diet": "veg",
+    "featured": false,
+    "price": 70,
+    "options": [],
+    "image": "/images/menu/muskmelon-juice.webp",
+    "slug": "muskmelon-juice"
+   }
+  ]
+ },
+ {
+  "slug": "sharjah-shake",
+  "name": "Sharjah Shake",
+  "group": "juice-bar",
+  "description": "The Kerala favourite.",
+  "items": [
+   {
+    "name": "Sharjah Shake",
+    "description": "Kerala-style Sharjah shake.",
+    "diet": "veg",
+    "featured": true,
+    "price": 60,
+    "options": [],
+    "image": "/images/menu/sharjah-shake.webp",
+    "slug": "sharjah-shake"
+   },
+   {
+    "name": "Vanilla Sharjah Shake",
+    "description": "Sharjah shake with vanilla.",
+    "diet": "veg",
+    "featured": false,
+    "price": 80,
+    "options": [],
+    "image": "/images/menu/vanilla-sharjah-shake.webp",
+    "slug": "vanilla-sharjah-shake"
+   },
+   {
+    "name": "Chocolate Sharjah Shake",
+    "description": "Sharjah shake with chocolate.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/chocolate-sharjah-shake.webp",
+    "slug": "chocolate-sharjah-shake"
+   },
+   {
+    "name": "Butter Scotch Sharjah Shake",
+    "description": "Sharjah shake with butter scotch.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/butter-scotch-sharjah-shake.webp",
+    "slug": "butter-scotch-sharjah-shake"
+   },
+   {
+    "name": "Foreign Butter Scotch Sharjah Shake",
+    "description": "Sharjah shake with foreign butter scotch.",
+    "diet": "veg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/foreign-butter-scotch-sharjah-shake.webp",
+    "slug": "foreign-butter-scotch-sharjah-shake"
+   },
+   {
+    "name": "Strawberry Sharjah Shake",
+    "description": "Sharjah shake with strawberry.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/strawberry-sharjah-shake.webp",
+    "slug": "strawberry-sharjah-shake"
+   },
+   {
+    "name": "Pista Sharjah Shake",
+    "description": "Sharjah shake with pista.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/pista-sharjah-shake.webp",
+    "slug": "pista-sharjah-shake"
+   },
+   {
+    "name": "Mango Sharjah Shake",
+    "description": "Sharjah shake with mango.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/mango-sharjah-shake.webp",
+    "slug": "mango-sharjah-shake"
+   },
+   {
+    "name": "Badam Sharjah Shake",
+    "description": "Sharjah shake with badam.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/badam-sharjah-shake.webp",
+    "slug": "badam-sharjah-shake"
+   }
+  ]
+ },
+ {
+  "slug": "falooda",
+  "name": "Falooda",
+  "group": "juice-bar",
+  "description": "",
+  "items": [
+   {
+    "name": "Royal Falooda",
+    "description": "Layered falooda with ice cream.",
+    "diet": "veg",
+    "featured": true,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/royal-falooda.webp",
+    "slug": "royal-falooda"
+   },
+   {
+    "name": "Falooda",
+    "description": "Classic layered falooda.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/falooda.webp",
+    "slug": "falooda"
+   },
+   {
+    "name": "Foreign Special Falooda",
+    "description": "Our special falooda.",
+    "diet": "veg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/foreign-special-falooda.webp",
+    "slug": "foreign-special-falooda"
+   }
+  ]
+ },
+ {
+  "slug": "dry-fruit-shakes",
+  "name": "Dry Fruit Shakes",
+  "group": "juice-bar",
+  "description": "",
+  "items": [
+   {
+    "name": "Dates Shake",
+    "description": "Shake blended with dates.",
+    "diet": "veg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/dates-shake.webp",
+    "slug": "dates-shake"
+   },
+   {
+    "name": "Almond Shake",
+    "description": "Shake blended with almonds.",
+    "diet": "veg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/almond-shake.webp",
+    "slug": "almond-shake"
+   },
+   {
+    "name": "Cashew Shake",
+    "description": "Shake blended with cashews.",
+    "diet": "veg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/cashew-shake.webp",
+    "slug": "cashew-shake"
+   },
+   {
+    "name": "Foreign Dates Shake",
+    "description": "Our special dates shake.",
+    "diet": "veg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/foreign-dates-shake.webp",
+    "slug": "foreign-dates-shake"
+   }
+  ]
+ },
+ {
+  "slug": "fruit-salads",
+  "name": "Fruit Salads",
+  "group": "juice-bar",
+  "description": "",
+  "items": [
+   {
+    "name": "Normal Fruit Salad",
+    "description": "Fresh cut fruit.",
+    "diet": "veg",
+    "featured": false,
+    "price": 60,
+    "options": [],
+    "image": "/images/menu/normal-fruit-salad.webp",
+    "slug": "normal-fruit-salad"
+   },
+   {
+    "name": "Mixed Fruit Salad",
+    "description": "A bowl of mixed fresh fruit.",
+    "diet": "veg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/mixed-fruit-salad.webp",
+    "slug": "mixed-fruit-salad"
+   },
+   {
+    "name": "Foreign Fruit Salad",
+    "description": "Our special fruit salad.",
+    "diet": "veg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/foreign-fruit-salad.webp",
+    "slug": "foreign-fruit-salad"
+   }
+  ]
+ },
+ {
+  "slug": "ice-cream-scoops",
+  "name": "Ice Cream Scoops",
+  "group": "juice-bar",
+  "description": "",
+  "items": [
+   {
+    "name": "Pista Scoop",
+    "description": "A scoop of pista ice cream.",
+    "diet": "veg",
+    "featured": false,
+    "price": 25,
+    "options": [],
+    "image": "/images/menu/pista-scoop.webp",
+    "slug": "pista-scoop"
+   },
+   {
+    "name": "Butter Scotch Scoop",
+    "description": "A scoop of butter scotch ice cream.",
+    "diet": "veg",
+    "featured": false,
+    "price": 25,
+    "options": [],
+    "image": "/images/menu/butter-scotch-scoop.webp",
+    "slug": "butter-scotch-scoop"
+   },
+   {
+    "name": "Strawberry Scoop",
+    "description": "A scoop of strawberry ice cream.",
+    "diet": "veg",
+    "featured": false,
+    "price": 25,
+    "options": [],
+    "image": "/images/menu/strawberry-scoop.webp",
+    "slug": "strawberry-scoop"
+   },
+   {
+    "name": "Vanilla Scoop",
+    "description": "A scoop of vanilla ice cream.",
+    "diet": "veg",
+    "featured": false,
+    "price": 25,
+    "options": [],
+    "image": "/images/menu/vanilla-scoop.webp",
+    "slug": "vanilla-scoop"
+   },
+   {
+    "name": "Chocolate Scoop",
+    "description": "A scoop of chocolate ice cream.",
+    "diet": "veg",
+    "featured": false,
+    "price": 25,
+    "options": [],
+    "image": "/images/menu/chocolate-scoop.webp",
+    "slug": "chocolate-scoop"
+   },
+   {
+    "name": "Mango Scoop",
+    "description": "A scoop of mango ice cream.",
+    "diet": "veg",
+    "featured": false,
+    "price": 25,
+    "options": [],
+    "image": "/images/menu/mango-scoop.webp",
+    "slug": "mango-scoop"
+   },
+   {
+    "name": "Foreign Ice Cream",
+    "description": "Our special ice cream.",
+    "diet": "veg",
+    "featured": false,
+    "price": 50,
+    "options": [],
+    "image": "/images/menu/foreign-ice-cream.webp",
+    "slug": "foreign-ice-cream"
+   }
+  ]
+ },
+ {
+  "slug": "dry-fruit-mix",
+  "name": "Dry Fruit Mix",
+  "group": "juice-bar",
+  "description": "Cake and Cake special.",
+  "items": [
+   {
+    "name": "Anjeer (Fig) Dry Fruit Mix",
+    "description": "Cake and Cake special with figs.",
+    "diet": "veg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/anjeer-fig-dry-fruit-mix.webp",
+    "slug": "anjeer-fig-dry-fruit-mix"
+   },
+   {
+    "name": "Foreign Dry Fruit Mix (Fig + Nuts)",
+    "description": "Cake and Cake special with figs and nuts.",
+    "diet": "veg",
+    "featured": true,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/foreign-dry-fruit-mix-fig-nuts.webp",
+    "slug": "foreign-dry-fruit-mix-fig-nuts"
+   }
+  ]
+ },
+ {
+  "slug": "biryani",
+  "name": "Biryani",
+  "group": "restaurant",
+  "description": "",
+  "items": [
+   {
+    "name": "Kolunthiya Biryani",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/kolunthiya-biryani.webp",
+    "slug": "kolunthiya-biryani"
+   },
+   {
+    "name": "Chicken Dum Biryani",
+    "description": "Chicken biryani cooked on dum.",
+    "diet": "nonveg",
+    "featured": true,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/chicken-dum-biryani.webp",
+    "slug": "chicken-dum-biryani"
+   },
+   {
+    "name": "Beef Biryani",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/beef-biryani.webp",
+    "slug": "beef-biryani"
+   },
+   {
+    "name": "Egg Biryani",
+    "description": "",
+    "diet": "egg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/egg-biryani.webp",
+    "slug": "egg-biryani"
+   },
+   {
+    "name": "Chicken 65 Biryani",
+    "description": "Biryani topped with chicken 65.",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/chicken-65-biryani.webp",
+    "slug": "chicken-65-biryani"
+   },
+   {
+    "name": "Veg Biryani",
+    "description": "",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/veg-biryani.webp",
+    "slug": "veg-biryani"
+   }
+  ]
+ },
+ {
+  "slug": "bucket-biryani",
+  "name": "Bucket Biryani",
+  "group": "restaurant",
+  "description": "Big buckets to share.",
+  "items": [
+   {
+    "name": "Kolunthiya Bucket Biryani",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Half",
+      "price": 420
+     },
+     {
+      "label": "Full",
+      "price": 840
+     }
+    ],
+    "price": 420,
+    "image": "/images/menu/kolunthiya-bucket-biryani.webp",
+    "slug": "kolunthiya-bucket-biryani"
+   },
+   {
+    "name": "Chicken Dum Bucket Biryani",
+    "description": "",
+    "diet": "nonveg",
+    "featured": true,
+    "options": [
+     {
+      "label": "Half",
+      "price": 480
+     },
+     {
+      "label": "Full",
+      "price": 799
+     }
+    ],
+    "price": 480,
+    "image": "/images/menu/chicken-dum-bucket-biryani.webp",
+    "slug": "chicken-dum-bucket-biryani"
+   },
+   {
+    "name": "Beef Bucket Biryani",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Half",
+      "price": 420
+     },
+     {
+      "label": "Full",
+      "price": 840
+     }
+    ],
+    "price": 420,
+    "image": "/images/menu/beef-bucket-biryani.webp",
+    "slug": "beef-bucket-biryani"
+   },
+   {
+    "name": "Egg Bucket Biryani",
+    "description": "",
+    "diet": "egg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Half",
+      "price": 350
+     },
+     {
+      "label": "Full",
+      "price": 650
+     }
+    ],
+    "price": 350,
+    "image": "/images/menu/egg-bucket-biryani.webp",
+    "slug": "egg-bucket-biryani"
+   },
+   {
+    "name": "Chicken 65 Bucket Biryani",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Half",
+      "price": 420
+     },
+     {
+      "label": "Full",
+      "price": 840
+     }
+    ],
+    "price": 420,
+    "image": "/images/menu/chicken-65-bucket-biryani.webp",
+    "slug": "chicken-65-bucket-biryani"
+   }
+  ]
+ },
+ {
+  "slug": "fried-rice",
+  "name": "Fried Rice",
+  "group": "restaurant",
+  "description": "",
+  "items": [
+   {
+    "name": "Chicken Fried Rice",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/chicken-fried-rice.webp",
+    "slug": "chicken-fried-rice"
+   },
+   {
+    "name": "Veg Fried Rice",
+    "description": "",
+    "diet": "veg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/veg-fried-rice.webp",
+    "slug": "veg-fried-rice"
+   },
+   {
+    "name": "Egg Fried Rice",
+    "description": "",
+    "diet": "egg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/egg-fried-rice.webp",
+    "slug": "egg-fried-rice"
+   },
+   {
+    "name": "Beef Fried Rice",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/beef-fried-rice.webp",
+    "slug": "beef-fried-rice"
+   },
+   {
+    "name": "Mixed Fried Rice",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/mixed-fried-rice.webp",
+    "slug": "mixed-fried-rice"
+   },
+   {
+    "name": "Schezwan Fried Rice",
+    "description": "Spicy.",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 200,
+    "options": [],
+    "image": "/images/menu/schezwan-fried-rice.webp",
+    "slug": "schezwan-fried-rice"
+   }
+  ]
+ },
+ {
+  "slug": "noodles",
+  "name": "Noodles",
+  "group": "restaurant",
+  "description": "",
+  "items": [
+   {
+    "name": "Chicken Noodles",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/chicken-noodles.webp",
+    "slug": "chicken-noodles"
+   },
+   {
+    "name": "Veg Noodles",
+    "description": "",
+    "diet": "veg",
+    "featured": false,
+    "price": 110,
+    "options": [],
+    "image": "/images/menu/veg-noodles.webp",
+    "slug": "veg-noodles"
+   },
+   {
+    "name": "Egg Noodles",
+    "description": "",
+    "diet": "egg",
+    "featured": false,
+    "price": 130,
+    "options": [],
+    "image": "/images/menu/egg-noodles.webp",
+    "slug": "egg-noodles"
+   },
+   {
+    "name": "Beef Noodles",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/beef-noodles.webp",
+    "slug": "beef-noodles"
+   },
+   {
+    "name": "Mixed Noodles",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/mixed-noodles.webp",
+    "slug": "mixed-noodles"
+   },
+   {
+    "name": "Schezwan Noodles",
+    "description": "Spicy.",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 200,
+    "options": [],
+    "image": "/images/menu/schezwan-noodles.webp",
+    "slug": "schezwan-noodles"
+   }
+  ]
+ },
+ {
+  "slug": "chicken",
+  "name": "Chicken",
+  "group": "restaurant",
+  "description": "",
+  "items": [
+   {
+    "name": "Chicken Curry",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 140,
+    "options": [],
+    "image": "/images/menu/chicken-curry.webp",
+    "slug": "chicken-curry"
+   },
+   {
+    "name": "Chicken Masala",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/chicken-masala.webp",
+    "slug": "chicken-masala"
+   },
+   {
+    "name": "Chicken Roast",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/chicken-roast.webp",
+    "slug": "chicken-roast"
+   },
+   {
+    "name": "Chicken Fry",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/chicken-fry.webp",
+    "slug": "chicken-fry"
+   },
+   {
+    "name": "Chicken 65",
+    "description": "",
+    "diet": "nonveg",
+    "featured": true,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/chicken-65.webp",
+    "slug": "chicken-65"
+   },
+   {
+    "name": "Butter Chicken",
+    "description": "",
+    "diet": "nonveg",
+    "featured": true,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/butter-chicken.webp",
+    "slug": "butter-chicken"
+   },
+   {
+    "name": "Chicken Chilly",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/chicken-chilly.webp",
+    "slug": "chicken-chilly"
+   },
+   {
+    "name": "Chicken Ginger",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/chicken-ginger.webp",
+    "slug": "chicken-ginger"
+   },
+   {
+    "name": "Chicken Pepper",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/chicken-pepper.webp",
+    "slug": "chicken-pepper"
+   },
+   {
+    "name": "Chicken Garlic",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/chicken-garlic.webp",
+    "slug": "chicken-garlic"
+   },
+   {
+    "name": "Chicken Manchurian",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/chicken-manchurian.webp",
+    "slug": "chicken-manchurian"
+   },
+   {
+    "name": "Chicken Chaps",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/chicken-chaps.webp",
+    "slug": "chicken-chaps"
+   },
+   {
+    "name": "Dragon Chicken",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/dragon-chicken.webp",
+    "slug": "dragon-chicken"
+   }
+  ]
+ },
+ {
+  "slug": "beef",
+  "name": "Beef",
+  "group": "restaurant",
+  "description": "",
+  "items": [
+   {
+    "name": "Beef Curry",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 140,
+    "options": [],
+    "image": "/images/menu/beef-curry.webp",
+    "slug": "beef-curry"
+   },
+   {
+    "name": "Beef Roast",
+    "description": "",
+    "diet": "nonveg",
+    "featured": true,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/beef-roast.webp",
+    "slug": "beef-roast"
+   },
+   {
+    "name": "Beef Chaps",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/beef-chaps.webp",
+    "slug": "beef-chaps"
+   },
+   {
+    "name": "Beef Masala",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/beef-masala.webp",
+    "slug": "beef-masala"
+   },
+   {
+    "name": "Dragon Beef",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 170,
+    "options": [],
+    "image": "/images/menu/dragon-beef.webp",
+    "slug": "dragon-beef"
+   },
+   {
+    "name": "Beef Chilly",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/beef-chilly.webp",
+    "slug": "beef-chilly"
+   },
+   {
+    "name": "Beef Ginger",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/beef-ginger.webp",
+    "slug": "beef-ginger"
+   },
+   {
+    "name": "Beef Manchurian",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/beef-manchurian.webp",
+    "slug": "beef-manchurian"
+   },
+   {
+    "name": "Beef Pepper",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/beef-pepper.webp",
+    "slug": "beef-pepper"
+   }
+  ]
+ },
+ {
+  "slug": "shawarma",
+  "name": "Shawarma",
+  "group": "restaurant",
+  "description": "",
+  "items": [
+   {
+    "name": "Normal Shawarma Roll",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/normal-shawarma-roll.webp",
+    "slug": "normal-shawarma-roll"
+   },
+   {
+    "name": "Spicy Shawarma Roll",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/spicy-shawarma-roll.webp",
+    "slug": "spicy-shawarma-roll"
+   },
+   {
+    "name": "Romali Shawarma Roll",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/romali-shawarma-roll.webp",
+    "slug": "romali-shawarma-roll"
+   },
+   {
+    "name": "Romali Cheese Shawarma Roll",
+    "description": "",
+    "diet": "nonveg",
+    "featured": true,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/romali-cheese-shawarma-roll.webp",
+    "slug": "romali-cheese-shawarma-roll"
+   },
+   {
+    "name": "Romali French Fry Shawarma Roll",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/romali-french-fry-shawarma-roll.webp",
+    "slug": "romali-french-fry-shawarma-roll"
+   },
+   {
+    "name": "Plate Shawarma",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 140,
+    "options": [],
+    "image": "/images/menu/plate-shawarma.webp",
+    "slug": "plate-shawarma"
+   },
+   {
+    "name": "Romali Plate Shawarma",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/romali-plate-shawarma.webp",
+    "slug": "romali-plate-shawarma"
+   },
+   {
+    "name": "Romali Cheese Plate Shawarma",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/romali-cheese-plate-shawarma.webp",
+    "slug": "romali-cheese-plate-shawarma"
+   },
+   {
+    "name": "French Fries Fillet Shawarma",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/french-fries-fillet-shawarma.webp",
+    "slug": "french-fries-fillet-shawarma"
+   },
+   {
+    "name": "Spicy Fillet Shawarma",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/spicy-fillet-shawarma.webp",
+    "slug": "spicy-fillet-shawarma"
+   },
+   {
+    "name": "Parotta Shawarma",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 100,
+    "options": [],
+    "image": "/images/menu/parotta-shawarma.webp",
+    "slug": "parotta-shawarma"
+   },
+   {
+    "name": "Plate Parotta Shawarma",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/plate-parotta-shawarma.webp",
+    "slug": "plate-parotta-shawarma"
+   }
+  ]
+ },
+ {
+  "slug": "grilled-alfaham",
+  "name": "Grilled & Alfaham",
+  "group": "restaurant",
+  "description": "",
+  "items": [
+   {
+    "name": "Grilled Chicken",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Half",
+      "price": 280
+     },
+     {
+      "label": "Full",
+      "price": 480
+     }
+    ],
+    "price": 280,
+    "image": "/images/menu/grilled-chicken.webp",
+    "note": "Menu lists 480 and 280 without sizes; shown as Full and Half until confirmed.",
+    "slug": "grilled-chicken"
+   },
+   {
+    "name": "Normal Alfaham",
+    "description": "Arabic-style grilled chicken.",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Quarter",
+      "price": 180
+     },
+     {
+      "label": "Half",
+      "price": 280
+     },
+     {
+      "label": "Full",
+      "price": 490
+     }
+    ],
+    "price": 180,
+    "image": "/images/menu/normal-alfaham.webp",
+    "slug": "normal-alfaham"
+   },
+   {
+    "name": "Peri Peri Alfaham",
+    "description": "Arabic-style grilled chicken.",
+    "diet": "nonveg",
+    "featured": true,
+    "options": [
+     {
+      "label": "Quarter",
+      "price": 190
+     },
+     {
+      "label": "Half",
+      "price": 290
+     },
+     {
+      "label": "Full",
+      "price": 500
+     }
+    ],
+    "price": 190,
+    "image": "/images/menu/peri-peri-alfaham.webp",
+    "slug": "peri-peri-alfaham"
+   },
+   {
+    "name": "Honey Alfaham",
+    "description": "Arabic-style grilled chicken.",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Quarter",
+      "price": 190
+     },
+     {
+      "label": "Half",
+      "price": 290
+     },
+     {
+      "label": "Full",
+      "price": 500
+     }
+    ],
+    "price": 190,
+    "image": "/images/menu/honey-alfaham.webp",
+    "slug": "honey-alfaham"
+   },
+   {
+    "name": "Kanthari Alfaham",
+    "description": "Arabic-style grilled chicken.",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Quarter",
+      "price": 190
+     },
+     {
+      "label": "Half",
+      "price": 290
+     },
+     {
+      "label": "Full",
+      "price": 500
+     }
+    ],
+    "price": 190,
+    "image": "/images/menu/kanthari-alfaham.webp",
+    "slug": "kanthari-alfaham"
+   },
+   {
+    "name": "Lebani Alfaham",
+    "description": "Arabic-style grilled chicken.",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Quarter",
+      "price": 190
+     },
+     {
+      "label": "Half",
+      "price": 290
+     },
+     {
+      "label": "Full",
+      "price": 500
+     }
+    ],
+    "price": 190,
+    "image": "/images/menu/lebani-alfaham.webp",
+    "slug": "lebani-alfaham"
+   }
+  ]
+ },
+ {
+  "slug": "mandi",
+  "name": "Mandi",
+  "group": "restaurant",
+  "description": "Arabic Mandi Biryani, the house favourite.",
+  "items": [
+   {
+    "name": "Grilled Mandi",
+    "description": "Arabic mandi rice with grilled chicken.",
+    "diet": "nonveg",
+    "featured": true,
+    "options": [
+     {
+      "label": "Half",
+      "price": 400
+     },
+     {
+      "label": "Full",
+      "price": 700
+     }
+    ],
+    "price": 400,
+    "image": "/images/menu/grilled-mandi.webp",
+    "slug": "grilled-mandi"
+   },
+   {
+    "name": "Normal Alfaham Mandi",
+    "description": "Arabic mandi rice with alfaham chicken.",
+    "diet": "nonveg",
+    "featured": true,
+    "options": [
+     {
+      "label": "Quarter",
+      "price": 250
+     },
+     {
+      "label": "Half",
+      "price": 400
+     },
+     {
+      "label": "Full",
+      "price": 700
+     }
+    ],
+    "price": 250,
+    "image": "/images/menu/normal-alfaham-mandi.webp",
+    "slug": "normal-alfaham-mandi"
+   },
+   {
+    "name": "Peri Peri Mandi",
+    "description": "Arabic mandi rice with alfaham chicken.",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Quarter",
+      "price": 280
+     },
+     {
+      "label": "Half",
+      "price": 450
+     },
+     {
+      "label": "Full",
+      "price": 750
+     }
+    ],
+    "price": 280,
+    "image": "/images/menu/peri-peri-mandi.webp",
+    "slug": "peri-peri-mandi"
+   },
+   {
+    "name": "Honey Mandi",
+    "description": "Arabic mandi rice with alfaham chicken.",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Quarter",
+      "price": 280
+     },
+     {
+      "label": "Half",
+      "price": 450
+     },
+     {
+      "label": "Full",
+      "price": 750
+     }
+    ],
+    "price": 280,
+    "image": "/images/menu/honey-mandi.webp",
+    "slug": "honey-mandi"
+   },
+   {
+    "name": "Kanthari Mandi",
+    "description": "Arabic mandi rice with alfaham chicken.",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Quarter",
+      "price": 280
+     },
+     {
+      "label": "Half",
+      "price": 450
+     },
+     {
+      "label": "Full",
+      "price": 750
+     }
+    ],
+    "price": 280,
+    "image": "/images/menu/kanthari-mandi.webp",
+    "slug": "kanthari-mandi"
+   },
+   {
+    "name": "Lebani Mandi",
+    "description": "Arabic mandi rice with alfaham chicken.",
+    "diet": "nonveg",
+    "featured": false,
+    "options": [
+     {
+      "label": "Quarter",
+      "price": 280
+     },
+     {
+      "label": "Half",
+      "price": 450
+     },
+     {
+      "label": "Full",
+      "price": 750
+     }
+    ],
+    "price": 280,
+    "image": "/images/menu/lebani-mandi.webp",
+    "slug": "lebani-mandi"
+   }
+  ]
+ },
+ {
+  "slug": "soup",
+  "name": "Soup",
+  "group": "restaurant",
+  "description": "",
+  "items": [
+   {
+    "name": "Sweet Corn Soup",
+    "description": "",
+    "diet": "mixed",
+    "featured": false,
+    "options": [
+     {
+      "label": "Veg",
+      "price": 60
+     },
+     {
+      "label": "Egg",
+      "price": 80
+     },
+     {
+      "label": "Chicken",
+      "price": 100
+     }
+    ],
+    "price": 60,
+    "image": "/images/menu/sweet-corn-soup.webp",
+    "slug": "sweet-corn-soup"
+   },
+   {
+    "name": "Clear Soup",
+    "description": "",
+    "diet": "mixed",
+    "featured": false,
+    "options": [
+     {
+      "label": "Veg",
+      "price": 60
+     },
+     {
+      "label": "Egg",
+      "price": 80
+     },
+     {
+      "label": "Chicken",
+      "price": 100
+     }
+    ],
+    "price": 60,
+    "image": "/images/menu/clear-soup.webp",
+    "slug": "clear-soup"
+   },
+   {
+    "name": "Hot and Sour Soup",
+    "description": "",
+    "diet": "mixed",
+    "featured": false,
+    "options": [
+     {
+      "label": "Veg",
+      "price": 70
+     },
+     {
+      "label": "Egg",
+      "price": 90
+     },
+     {
+      "label": "Chicken",
+      "price": 110
+     }
+    ],
+    "price": 70,
+    "image": "/images/menu/hot-and-sour-soup.webp",
+    "slug": "hot-and-sour-soup"
+   },
+   {
+    "name": "Manchow Soup",
+    "description": "",
+    "diet": "mixed",
+    "featured": false,
+    "options": [
+     {
+      "label": "Veg",
+      "price": 70
+     },
+     {
+      "label": "Egg",
+      "price": 90
+     },
+     {
+      "label": "Chicken",
+      "price": 110
+     }
+    ],
+    "price": 70,
+    "image": "/images/menu/manchow-soup.webp",
+    "slug": "manchow-soup"
+   },
+   {
+    "name": "Dragon Soup",
+    "description": "",
+    "diet": "mixed",
+    "featured": false,
+    "options": [
+     {
+      "label": "Veg",
+      "price": 75
+     },
+     {
+      "label": "Egg",
+      "price": 95
+     },
+     {
+      "label": "Chicken",
+      "price": 115
+     }
+    ],
+    "price": 75,
+    "image": "/images/menu/dragon-soup.webp",
+    "slug": "dragon-soup"
+   }
+  ]
+ },
+ {
+  "slug": "veg",
+  "name": "Veg",
+  "group": "restaurant",
+  "description": "",
+  "items": [
+   {
+    "name": "Tomato Fry",
+    "description": "",
+    "diet": "veg",
+    "featured": false,
+    "price": 50,
+    "options": [],
+    "image": "/images/menu/tomato-fry.webp",
+    "slug": "tomato-fry"
+   },
+   {
+    "name": "Green Peas Masala",
+    "description": "",
+    "diet": "veg",
+    "featured": false,
+    "price": 70,
+    "options": [],
+    "image": "/images/menu/green-peas-masala.webp",
+    "slug": "green-peas-masala"
+   },
+   {
+    "name": "Mushroom Masala",
+    "description": "",
+    "diet": "veg",
+    "featured": false,
+    "price": 120,
+    "options": [],
+    "image": "/images/menu/mushroom-masala.webp",
+    "slug": "mushroom-masala"
+   },
+   {
+    "name": "Paneer Butter Masala",
+    "description": "",
+    "diet": "veg",
+    "featured": true,
+    "price": 150,
+    "options": [],
+    "image": "/images/menu/paneer-butter-masala.webp",
+    "slug": "paneer-butter-masala"
+   }
+  ]
+ },
+ {
+  "slug": "egg",
+  "name": "Egg",
+  "group": "restaurant",
+  "description": "",
+  "items": [
+   {
+    "name": "Egg Curry",
+    "description": "",
+    "diet": "egg",
+    "featured": false,
+    "price": 70,
+    "options": [],
+    "image": "/images/menu/egg-curry.webp",
+    "slug": "egg-curry"
+   },
+   {
+    "name": "Egg Masala",
+    "description": "",
+    "diet": "egg",
+    "featured": false,
+    "price": 90,
+    "options": [],
+    "image": "/images/menu/egg-masala.webp",
+    "slug": "egg-masala"
+   },
+   {
+    "name": "Omelette",
+    "description": "",
+    "diet": "egg",
+    "featured": false,
+    "price": 40,
+    "options": [],
+    "image": "/images/menu/omelette.webp",
+    "slug": "omelette"
+   }
+  ]
+ },
+ {
+  "slug": "parotta",
+  "name": "Parotta",
+  "group": "restaurant",
+  "description": "",
+  "items": [
+   {
+    "name": "Parotta",
+    "description": "",
+    "diet": "veg",
+    "featured": false,
+    "price": 12,
+    "options": [],
+    "image": "/images/menu/parotta.webp",
+    "slug": "parotta"
+   },
+   {
+    "name": "Wheat Parotta",
+    "description": "",
+    "diet": "veg",
+    "featured": false,
+    "price": 15,
+    "options": [],
+    "image": "/images/menu/wheat-parotta.webp",
+    "slug": "wheat-parotta"
+   },
+   {
+    "name": "Paal Parotta",
+    "description": "",
+    "diet": "veg",
+    "featured": false,
+    "price": 190,
+    "options": [],
+    "image": "/images/menu/paal-parotta.webp",
+    "slug": "paal-parotta"
+   },
+   {
+    "name": "Kizhi Parotta",
+    "description": "",
+    "diet": "mixed",
+    "featured": false,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/kizhi-parotta.webp",
+    "slug": "kizhi-parotta"
+   },
+   {
+    "name": "Chilli Parotta",
+    "description": "",
+    "diet": "veg",
+    "featured": false,
+    "price": 190,
+    "options": [],
+    "image": "/images/menu/chilli-parotta.webp",
+    "slug": "chilli-parotta"
+   },
+   {
+    "name": "Egg Kothu Parotta",
+    "description": "",
+    "diet": "egg",
+    "featured": false,
+    "price": 130,
+    "options": [],
+    "image": "/images/menu/egg-kothu-parotta.webp",
+    "slug": "egg-kothu-parotta"
+   },
+   {
+    "name": "Chicken Kothu Parotta",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 160,
+    "options": [],
+    "image": "/images/menu/chicken-kothu-parotta.webp",
+    "slug": "chicken-kothu-parotta"
+   },
+   {
+    "name": "Beef Kothu Parotta",
+    "description": "",
+    "diet": "nonveg",
+    "featured": false,
+    "price": 180,
+    "options": [],
+    "image": "/images/menu/beef-kothu-parotta.webp",
+    "slug": "beef-kothu-parotta"
+   }
+  ]
+ }
+]

@@ -1,19 +1,15 @@
 import type { NextConfig } from "next";
 
-const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
-const basePath = isGitHubPages ? "/cake-cake-restaurant-" : "";
-
+// This branch runs as a Node.js server (next start) on the VPS, with a
+// PostgreSQL database behind it. The GitHub Pages static export lives on main.
 const nextConfig: NextConfig = {
-  output: "export",
-  trailingSlash: true,
-  basePath,
-  assetPrefix: isGitHubPages ? `${basePath}/` : "",
   env: {
-    NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_BASE_PATH: "",
   },
   images: {
     unoptimized: true,
   },
+  poweredByHeader: false,
   turbopack: {
     rules: {
       "*.css": {
