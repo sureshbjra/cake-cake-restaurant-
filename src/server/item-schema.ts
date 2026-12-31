@@ -2,15 +2,15 @@ import { z } from "zod";
 
 export const optionSchema = z.object({
   label: z.string().trim().min(1).max(30),
-  price: z.number().int().min(0).max(100000),
+  price: z.number({ error: "Enter a price" }).int("Use whole rupees").min(0, "Price can't be below ₹0").max(100000, "That price looks too high"),
 });
 
 export const itemFields = {
   categoryId: z.number().int().positive(),
-  name: z.string().trim().min(2).max(80),
+  name: z.string().trim().min(2, "Name is too short").max(80),
   description: z.string().trim().max(300),
   diet: z.enum(["veg", "egg", "nonveg", "mixed"]),
-  price: z.number().int().min(0).max(100000),
+  price: z.number({ error: "Enter a price" }).int("Use whole rupees").min(0, "Price can't be below ₹0").max(100000, "That price looks too high"),
   options: z.array(optionSchema).max(8),
   image: z
     .string()

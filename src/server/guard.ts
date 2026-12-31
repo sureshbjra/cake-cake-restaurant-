@@ -32,7 +32,11 @@ export function clientIp(req: NextRequest | Request): string {
 /** Rejects cross-site requests to mutating endpoints. */
 export function sameOrigin(req: NextRequest | Request): boolean {
   const origin = req.headers.get("origin");
-  if (!origin) return true; // same-origin fetch from older browsers / curl
+  if (!origin) {
+    // Every current browser sends Origin on POST/PATCH/DELETE. Without it, only
+    // accept a request the browser itself marks as same-origin.
+    return req.headers.get("sec-fetch-site") === "same-origin";
+  }
   const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
   try {
     return new URL(origin).host === host;

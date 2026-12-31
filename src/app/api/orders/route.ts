@@ -14,7 +14,7 @@ const schema = z.object({
   orderType: z.enum(["pickup", "delivery"]),
   address: z.string().trim().max(400).default(""),
   notes: z.string().trim().max(400).default(""),
-  website: z.string().max(0).optional(), // honeypot: real people leave it empty
+  website: z.string().max(200).optional(), // honeypot: real people leave it empty
   lines: z
     .array(
       z.object({
