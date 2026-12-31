@@ -541,7 +541,7 @@ export function MughlaiExperience() {
       key: "phone",
       icon: Phone,
       value: RESTAURANT_INFO.phone,
-      href: RESTAURANT_INFO.phone ? `tel:${RESTAURANT_INFO.phone.replace(/\s+/g, "")}` : undefined,
+      href: RESTAURANT_INFO.phone ? RESTAURANT_INFO.phoneHref : undefined,
     },
     { key: "hours", icon: Clock, value: RESTAURANT_INFO.hours, href: undefined },
   ].filter((c) => c.value);
@@ -699,25 +699,25 @@ export function MughlaiExperience() {
                 className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#f2a922]/35 bg-[#f2a922]/10 px-4 py-1.5 text-[11px] font-semibold tracking-[0.22em] text-[#f2a922] uppercase"
               >
                 <Crown className="h-3.5 w-3.5" aria-hidden="true" />
-                Royal Mughlai Kitchen
+                New at Cake &amp; Cake
               </p>
               <h1 data-hero-title tabIndex={-1} className="font-serif text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.5rem]">
-                <span className="text-white">Authentic</span> <span className="text-[#f2a922]">Mughlai Flavours</span>{" "}
-                <span className="text-white">Start Here.</span>
+                <span className="text-[#f2a922]">Arabic Mandi</span> <span className="text-white">Biryani</span>{" "}
+                <span className="text-white">Is Here.</span>
               </h1>
               <p data-hero-fade className="mt-6 max-w-md text-base leading-relaxed text-[#f5eae0]/82 sm:text-lg">
-                From rich dum biryanis to royal curries, experience the timeless taste of Mughlai cuisine delivered hot or
-                plated in our dining room.
+                Our new Arabic Mandi Biryani is now on the table at Cake &amp; Cake, {RESTAURANT_INFO.address}. Call us to
+                order, or book a table and taste it fresh.
               </p>
               <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-3">
                 <motion.a
-                  href="#menu"
+                  href={RESTAURANT_INFO.phoneHref}
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
-                  className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#f2a922] px-8 text-sm font-bold text-[#26130e] shadow-[0_12px_36px_rgba(242,169,34,0.4)] transition-colors hover:bg-[#ffbb3d]"
+                  className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#f2a922] px-7 text-sm font-bold text-[#26130e] shadow-[0_12px_36px_rgba(242,169,34,0.4)] transition-colors hover:bg-[#ffbb3d]"
                 >
-                  Explore Menu
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  Call to Order {RESTAURANT_INFO.phone}
                 </motion.a>
                 <button
                   type="button"
@@ -727,6 +727,13 @@ export function MughlaiExperience() {
                   <CalendarDays className="h-4 w-4" aria-hidden="true" />
                   Book a Table
                 </button>
+                <a
+                  href="#menu"
+                  className="inline-flex min-h-12 items-center gap-1.5 px-2 text-sm font-semibold text-[#faf1e6]/80 underline-offset-4 transition-colors hover:text-[#f2a922] hover:underline"
+                >
+                  Explore Menu
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
             </div>
 

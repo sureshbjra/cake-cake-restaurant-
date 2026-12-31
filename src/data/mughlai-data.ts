@@ -217,8 +217,9 @@ export const REVIEWS: ReviewEntry[] = [
  * is simply not shown on the site, so nothing invented is ever displayed.
  */
 export const RESTAURANT_INFO = {
-  address: "",
-  phone: "",
+  address: "Nithiravilai",
+  phone: "72005 45098",
+  phoneHref: "tel:+917200545098",
   hours: "",
   mapUrl: "",
   instagramUrl: "",
@@ -227,6 +228,7 @@ export const RESTAURANT_INFO = {
 };
 
 export const MARQUEE_WORDS = [
+  "Arabic Mandi Biryani",
   "Shahi Biryani",
   "Nawab Kebabs",
   "Mughlai Chicken",
