@@ -427,6 +427,7 @@ export function MughlaiExperience() {
                   start: "top top",
                   end: () => `+=${distance()}`,
                   pin: true,
+                  pinSpacing: true,
                   scrub: 1,
                   anticipatePin: 1,
                   invalidateOnRefresh: true,
