@@ -29,6 +29,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    // Phones resize the viewport when the address bar hides; don't recalculate
+    // every scroll animation for that, it causes jumps.
+    ScrollTrigger.config({ ignoreMobileResize: true });
     if (isAdmin) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
