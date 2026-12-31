@@ -217,7 +217,8 @@ export const REVIEWS: ReviewEntry[] = [
  * is simply not shown on the site, so nothing invented is ever displayed.
  */
 export const RESTAURANT_INFO = {
-  address: "Nithiravilai",
+  address: "Opposite Pius Hospital, Nithiravilai",
+  town: "Nithiravilai",
   phone: "72005 45098",
   phoneHref: "tel:+917200545098",
   hours: "",

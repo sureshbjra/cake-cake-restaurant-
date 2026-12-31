@@ -706,7 +706,7 @@ export function MughlaiExperience() {
                 <span className="text-white">Is Here.</span>
               </h1>
               <p data-hero-fade className="mt-6 max-w-md text-base leading-relaxed text-[#f5eae0]/82 sm:text-lg">
-                Our new Arabic Mandi Biryani is now on the table at Cake &amp; Cake, {RESTAURANT_INFO.address}. Call us to
+                Our new Arabic Mandi Biryani is now on the table at Cake &amp; Cake, {RESTAURANT_INFO.town}. Call us to
                 order, or book a table and taste it fresh.
               </p>
               <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-3">
