@@ -242,7 +242,7 @@ function Ticket3D() {
           </span>
         </span>
       </motion.button>
-      <span className="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 text-[11px] font-semibold tracking-[0.2em] whitespace-nowrap text-[#faf1e6]/55 uppercase">
+      <span className="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 text-[11px] font-semibold tracking-[0.2em] whitespace-nowrap text-[#faf1e6]/80 uppercase">
         Tap the ticket to turn it
       </span>
     </div>
@@ -327,8 +327,7 @@ export function LuckyDrawExperience() {
             scrollTrigger: { trigger: "[data-ld-hero]", start: "top top", end: "bottom top", scrub: 0.6 },
           });
           gsap.to("[data-ld-copy]", {
-            yPercent: -25,
-            opacity: 0.15,
+            yPercent: -12,
             ease: "none",
             scrollTrigger: { trigger: "[data-ld-hero]", start: "top top", end: "bottom top", scrub: 0.6 },
           });

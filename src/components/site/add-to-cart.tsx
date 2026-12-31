@@ -32,7 +32,7 @@ export function AddToCart({
   if (!item.available) {
     return (
       <div className={cn("flex items-center justify-between gap-3", className)}>
-        <span className={cn("font-semibold", dark ? "text-[#faf1e6]/50" : "text-[#5a4239]/60")}>{formatINR(item.price)}</span>
+        <span className={cn("font-semibold", dark ? "text-[#faf1e6]/75" : "text-[#5a4239]/60")}>{formatINR(item.price)}</span>
         <span className="rounded-full bg-[#5a4239]/15 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#5a4239] uppercase">
           Sold out today
         </span>

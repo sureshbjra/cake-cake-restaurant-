@@ -79,7 +79,8 @@ export function HomeExperience({ data }: { data: HomeData }) {
           /* Hero on scroll: plate rises & turns, copy lifts away */
           const heroScrub = { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: true };
           gsap.to("[data-hero-plate-wrap]", { yPercent: 22, rotate: 25, scale: 0.9, ease: "none", scrollTrigger: heroScrub });
-          gsap.to("[data-hero-copy]", { yPercent: -25, opacity: 0, ease: "none", scrollTrigger: { ...heroScrub } });
+          // Copy only lifts a little on wide screens; it never fades, so it stays readable.
+          if (desktop) gsap.to("[data-hero-copy]", { yPercent: -10, ease: "none", scrollTrigger: { ...heroScrub } });
 
           /* Two kitchens: panels open like doors */
           gsap.utils.toArray<HTMLElement>("[data-door]").forEach((el, i) => {
@@ -175,7 +176,7 @@ export function HomeExperience({ data }: { data: HomeData }) {
             <h1 data-hero-title className="mt-6 font-serif text-[2.75rem] leading-[1.02] font-bold tracking-tight sm:text-6xl lg:text-7xl">
               Arabic Mandi, Biryani <span className="text-[#f2a922] italic">&amp;</span> Fresh Shakes
             </h1>
-            <p data-hero-fade className="mt-5 max-w-xl text-lg text-[#faf1e6]/75">
+            <p data-hero-fade className="mt-5 max-w-xl text-lg text-[#faf1e6]/90">
               {SITE.tagline}. Order online in a minute, then pick it up or have it delivered. Pay when you get your food.
             </p>
             <div data-hero-fade className="mt-8 flex flex-wrap gap-3">
@@ -186,18 +187,18 @@ export function HomeExperience({ data }: { data: HomeData }) {
                 <ShoppingBag className="h-5 w-5" aria-hidden /> Order online
                 <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" aria-hidden />
               </Link>
-              <a href={SITE.phoneHref} className="inline-flex min-h-14 items-center gap-2 rounded-full border border-[#faf1e6]/30 px-6 font-semibold hover:border-[#f2a922] hover:text-[#f2a922]">
+              <a href={SITE.phoneHref} className="inline-flex min-h-14 items-center gap-2 rounded-full border border-[#faf1e6]/50 bg-white/5 px-6 font-semibold text-[#faf1e6] hover:border-[#f2a922] hover:text-[#f2a922]">
                 <Phone className="h-5 w-5" aria-hidden /> Call {SITE.phone}
               </a>
             </div>
             <dl data-hero-fade className="mt-10 flex gap-8 text-sm">
               <div>
-                <dt className="text-[#faf1e6]/55">Restaurant</dt>
-                <dd className="font-serif text-3xl font-bold text-[#f2a922]">{data.groupCounts.restaurant}<span className="text-base text-[#faf1e6]/60"> dishes</span></dd>
+                <dt className="text-[#faf1e6]/80">Restaurant</dt>
+                <dd className="font-serif text-3xl font-bold text-[#f2a922]">{data.groupCounts.restaurant}<span className="text-base text-[#faf1e6]/80"> dishes</span></dd>
               </div>
               <div>
-                <dt className="text-[#faf1e6]/55">Juice bar</dt>
-                <dd className="font-serif text-3xl font-bold text-[#f2a922]">{data.groupCounts["juice-bar"]}<span className="text-base text-[#faf1e6]/60"> drinks &amp; desserts</span></dd>
+                <dt className="text-[#faf1e6]/80">Juice bar</dt>
+                <dd className="font-serif text-3xl font-bold text-[#f2a922]">{data.groupCounts["juice-bar"]}<span className="text-base text-[#faf1e6]/80"> drinks &amp; desserts</span></dd>
               </div>
             </dl>
           </div>
@@ -316,7 +317,7 @@ export function HomeExperience({ data }: { data: HomeData }) {
                           <DietMark diet={f.diet} className="mt-1" />
                           <h3 className="font-serif text-2xl leading-tight font-bold">{f.name}</h3>
                         </div>
-                        {f.description && <p className="text-sm text-[#faf1e6]/65">{f.description}</p>}
+                        {f.description && <p className="text-sm text-[#faf1e6]/80">{f.description}</p>}
                         <AddToCart item={f} dark className="mt-auto" />
                       </div>
                     </div>

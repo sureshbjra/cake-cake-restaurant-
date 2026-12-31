@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div>
           <MughalLogo light />
           <p className="mt-5 font-serif text-2xl text-[#f2a922] italic">{SITE.tagline}</p>
-          <p className="mt-2 text-sm tracking-[0.3em] text-[#faf1e6]/60 uppercase">{SITE.motto}</p>
+          <p className="mt-2 text-sm tracking-[0.3em] text-[#faf1e6]/80 uppercase">{SITE.motto}</p>
         </div>
         <div className="flex flex-col gap-4">
           <h2 className="text-xs font-bold tracking-[0.3em] text-[#f2a922] uppercase">Visit us</h2>
@@ -47,7 +47,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <p className="mx-auto mt-14 max-w-7xl px-5 text-xs text-[#faf1e6]/40 sm:px-8">
+      <p className="mx-auto mt-14 max-w-7xl px-5 text-xs text-[#faf1e6]/65 sm:px-8">
         © {new Date().getFullYear()} Cake &amp; Cake, Nithiravilai. Prices in Indian rupees.
       </p>
     </footer>

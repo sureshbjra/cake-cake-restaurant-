@@ -151,7 +151,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
             <a href={SITE.phoneHref} className="flex items-center justify-center gap-2 rounded-full bg-[#f2a922] py-4 font-bold text-[#26130e]">
               <Phone className="h-5 w-5" /> Call {SITE.phone}
             </a>
-            <p className="text-center text-sm text-[#faf1e6]/60">{SITE.address}</p>
+            <p className="text-center text-sm text-[#faf1e6]/80">{SITE.address}</p>
           </div>
         </div>
       )}
