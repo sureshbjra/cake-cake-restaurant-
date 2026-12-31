@@ -466,7 +466,7 @@ export function LuckyDrawExperience() {
         />
         <main
           id="main-content"
-          className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-5 pt-28 pb-[270px] sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pb-[300px] xl:pb-[260px]"
+          className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-5 pt-[310px] pb-24 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pt-28 lg:pb-[300px] xl:pb-[260px]"
         >
           <div data-ld-copy className="lg:col-span-6">
             <p

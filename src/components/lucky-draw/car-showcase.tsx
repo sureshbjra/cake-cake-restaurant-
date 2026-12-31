@@ -6,6 +6,9 @@ import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 
 gsap.registerPlugin(MotionPathPlugin);
 
+/** Final showroom angle of the car, in degrees (180 = nose straight down). */
+const POSE = 155;
+
 /**
  * Background scene for the lucky draw header: a road draws itself, a car
  * drives in along it, turning left and right, then parks on a glowing
@@ -46,15 +49,16 @@ export function CarShowcase() {
       car.current!.style.width = `${carLen * 0.5}px`;
       car.current!.style.height = `${carLen}px`;
 
-      // Where the car parks: under the copy on phones, between the columns on desktop.
-      const end = mobile ? { x: w * 0.5, y: h - 120 } : { x: w * 0.5, y: h - 150 };
+      // Where the car parks: at the top of the screen on phones (the copy sits
+      // under it), between the columns near the bottom on desktop.
+      const vh = Math.min(h, window.innerHeight || h);
+      const end = mobile ? { x: w * 0.5, y: 190 } : { x: w * 0.5, y: h - 150 };
       const points = mobile
         ? [
-            { x: -80, y: h * 0.18 },
-            { x: w * 0.75, y: h * 0.26 },
-            { x: w * 0.2, y: h * 0.45 },
-            { x: w * 0.82, y: h * 0.66 },
-            { x: w * 0.3, y: h * 0.8 },
+            { x: -80, y: vh * 0.7 },
+            { x: w * 0.78, y: vh * 0.6 },
+            { x: w * 0.22, y: vh * 0.47 },
+            { x: w * 0.8, y: vh * 0.34 },
             end,
           ]
         : [
@@ -75,7 +79,7 @@ export function CarShowcase() {
 
       if (reduce) {
         gsap.set([road.current, roadEdge.current], { strokeDasharray: "none", strokeDashoffset: 0 });
-        gsap.set(car.current, { left: end.x, top: end.y, xPercent: -50, yPercent: -50, rotation: -28, opacity: 1 });
+        gsap.set(car.current, { left: end.x, top: end.y, xPercent: -50, yPercent: -50, rotation: POSE, opacity: 1 });
         gsap.set(pad.current, { opacity: 1, scale: 1 });
         gsap.set("[data-car-beam]", { opacity: 1 });
         return;
@@ -107,7 +111,15 @@ export function CarShowcase() {
         .to("[data-car-beam]", { opacity: 1, duration: 0.8 }, "<")
         // Showroom spin on the turntable, ending in a three-quarter pose.
         .to(car.current, { rotation: "+=360", duration: 2.4, ease: "power2.inOut" })
-        .to(car.current, { rotation: "-=28", duration: 0.9, ease: "power3.out" })
+        // Settle in the same pose every time: nose towards the viewer, turned a little.
+        .to(car.current, {
+          rotation: () => {
+            const r = Number(gsap.getProperty(car.current!, "rotation"));
+            return POSE + 360 * Math.round((r - POSE) / 360);
+          },
+          duration: 0.9,
+          ease: "power3.out",
+        })
         .to("[data-car-lights]", { opacity: 1, duration: 0.12, yoyo: true, repeat: 3 })
         .to("[data-car-lights]", { opacity: 0.9, duration: 0.3 });
 
