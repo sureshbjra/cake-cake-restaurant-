@@ -350,7 +350,7 @@ export function MughlaiExperience() {
           );
 
           /* Hero exit on scroll: photo drifts slower than the page, copy fades */
-          const heroScrub = { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: true };
+          const heroScrub = { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: 0.5 };
           gsap.to("[data-hero-photo]", { yPercent: 18, ease: "none", scrollTrigger: heroScrub });
           gsap.to("[data-hero-copy]", { yPercent: -18, opacity: 0.15, ease: "none", scrollTrigger: { ...heroScrub } });
 
@@ -463,7 +463,7 @@ export function MughlaiExperience() {
               gsap.to("[data-h-progress]", {
                 scaleX: 1,
                 ease: "none",
-                scrollTrigger: { trigger: section, start: "top top", end: () => `+=${distance()}`, scrub: true },
+                scrollTrigger: { trigger: section, start: "top top", end: () => `+=${distance()}`, scrub: 0.5 },
               });
             }
           }
@@ -484,7 +484,7 @@ export function MughlaiExperience() {
             scaleY: 0,
             transformOrigin: "top center",
             ease: "none",
-            scrollTrigger: { trigger: "[data-timeline]", start: "top 80%", end: "bottom 55%", scrub: true },
+            scrollTrigger: { trigger: "[data-timeline]", start: "top 80%", end: "bottom 55%", scrub: 0.5 },
           });
           gsap.from("[data-pillar]", {
             x: 40,
@@ -511,7 +511,7 @@ export function MughlaiExperience() {
             gsap.fromTo(
               img,
               { scale: 1.25 },
-              { scale: 1, ease: "none", scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: true } }
+              { scale: 1, ease: "none", scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: 0.5 } }
             );
           });
 
@@ -522,14 +522,14 @@ export function MughlaiExperience() {
             {
               clipPath: "circle(75% at 50% 50%)",
               ease: "none",
-              scrollTrigger: { trigger: "[data-cta]", start: "top bottom", end: "center center", scrub: true },
+              scrollTrigger: { trigger: "[data-cta]", start: "top bottom", end: "center center", scrub: 0.5 },
             }
           );
           gsap.from("[data-cta-title]", {
             scale: 0.82,
             opacity: 0.3,
             ease: "none",
-            scrollTrigger: { trigger: "[data-cta]", start: "top 90%", end: "center center", scrub: true },
+            scrollTrigger: { trigger: "[data-cta]", start: "top 90%", end: "center center", scrub: 0.5 },
           });
         }
       );

@@ -9,6 +9,7 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { ArrowLeft, ArrowRight, CalendarDays, Car, Gift, MapPin, Phone, Receipt, Sparkles, Trophy } from "lucide-react";
 import { MughalLogo } from "@/components/mughlai-ornaments";
+import { CarShowcase } from "@/components/lucky-draw/car-showcase";
 import { RESTAURANT_INFO } from "@/data/mughlai-data";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
@@ -323,13 +324,13 @@ export function LuckyDrawExperience() {
             y: 120,
             scale: 0.86,
             ease: "none",
-            scrollTrigger: { trigger: "[data-ld-hero]", start: "top top", end: "bottom top", scrub: true },
+            scrollTrigger: { trigger: "[data-ld-hero]", start: "top top", end: "bottom top", scrub: 0.6 },
           });
           gsap.to("[data-ld-copy]", {
             yPercent: -25,
             opacity: 0.15,
             ease: "none",
-            scrollTrigger: { trigger: "[data-ld-hero]", start: "top top", end: "bottom top", scrub: true },
+            scrollTrigger: { trigger: "[data-ld-hero]", start: "top top", end: "bottom top", scrub: 0.6 },
           });
 
           // Marquee rows run with the scroll.
@@ -364,7 +365,7 @@ export function LuckyDrawExperience() {
               scaleY: 1,
               ease: "none",
               transformOrigin: "50% 0%",
-              scrollTrigger: { trigger: "[data-ld-steps]", start: "top 70%", end: "bottom 60%", scrub: true },
+              scrollTrigger: { trigger: "[data-ld-steps]", start: "top 70%", end: "bottom 60%", scrub: 0.6 },
             }
           );
 
@@ -457,6 +458,7 @@ export function LuckyDrawExperience() {
         className="relative overflow-hidden bg-[radial-gradient(circle_at_70%_40%,#7a1520_0%,#3f0d12_45%,#1d0e0a_100%)]"
       >
         <Confetti />
+        <CarShowcase />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-1/2 h-[120vmax] w-[120vmax] -translate-x-1/2 -translate-y-1/2 animate-[spin_60s_linear_infinite] opacity-[0.08]"
@@ -464,7 +466,7 @@ export function LuckyDrawExperience() {
         />
         <main
           id="main-content"
-          className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl items-center gap-14 px-5 pt-28 pb-24 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12"
+          className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-5 pt-28 pb-[270px] sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pb-[300px] xl:pb-[260px]"
         >
           <div data-ld-copy className="lg:col-span-6">
             <p
