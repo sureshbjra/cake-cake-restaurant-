@@ -15,6 +15,7 @@ import { useGSAP } from "@gsap/react";
 import {
   ArrowRight,
   CalendarDays,
+  Car,
   ChefHat,
   Clock,
   Coffee,
@@ -64,6 +65,7 @@ const NAV_LINKS = [
   { href: "#top", label: "Home" },
   { href: "#signature", label: "Signature" },
   { href: "#menu", label: "Menu" },
+  { href: withBasePath("/lucky-draw/"), label: "Lucky Draw" },
   { href: "#story", label: "Our Story" },
   { href: "#gallery", label: "Reviews" },
   { href: "#contact", label: "Contact" },
@@ -791,6 +793,32 @@ export function MughlaiExperience() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ───── Lucky draw band ───── */}
+      <section aria-label="Lucky draw" className="bg-[#faf1e6] px-5 pb-6 sm:px-8 lg:px-12">
+        <motion.a
+          href={withBasePath("/lucky-draw/")}
+          whileHover={{ scale: 1.015 }}
+          whileTap={{ scale: 0.98 }}
+          className="group relative mx-auto flex max-w-7xl flex-col gap-5 overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#4a0e14_0%,#7a1520_55%,#3f0d12_100%)] p-7 text-[#faf1e6] shadow-[0_24px_60px_rgba(74,14,20,0.35)] sm:flex-row sm:items-center sm:justify-between sm:p-9"
+        >
+          <span aria-hidden="true" className="pointer-events-none absolute -top-1/2 -left-1/4 h-[200%] w-1/3 rotate-12 bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 group-hover:translate-x-[320%]" />
+          <span className="flex items-center gap-5">
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#f2a922] text-[#26130e]">
+              <Car className="h-8 w-8" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block text-xs font-bold tracking-[0.28em] text-[#f2a922] uppercase">Bumper prize lucky draw</span>
+              <span className="mt-1 block font-serif text-2xl font-bold sm:text-3xl">Win a car this January</span>
+              <span className="mt-1 block text-sm text-[#f5eae0]/80">Bills over ₹3,000 enter the draw on 17 January 2027.</span>
+            </span>
+          </span>
+          <span className="inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full bg-[#f2a922] px-6 text-sm font-bold text-[#26130e] sm:self-auto">
+            See the lucky draw
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          </span>
+        </motion.a>
       </section>
 
       {/* ───── Signature dishes ───── */}
