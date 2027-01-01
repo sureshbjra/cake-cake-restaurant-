@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ChevronRight, Phone, Search, X } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, LayoutGrid, Phone, Search, X } from "lucide-react";
 import type { Diet, MenuCategory, MenuGroup, MenuItem } from "@/lib/types";
 import { GROUP_LABELS } from "@/lib/types";
 import { SITE } from "@/lib/site";
@@ -38,16 +38,23 @@ export function MenuExperience({
   categories,
   acceptingOrders,
   notice,
+  initialSection = null,
+  initialGroup = "all",
 }: {
   categories: MenuCategory[];
   acceptingOrders: boolean;
   notice: string;
+  initialSection?: string | null;
+  initialGroup?: "all" | MenuGroup;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const chipBar = useRef<HTMLDivElement>(null);
+  const listTop = useRef<HTMLDivElement>(null);
   const [q, setQ] = useState("");
   const [diet, setDiet] = useState<DietFilter>("all");
-  const [group, setGroup] = useState<"all" | MenuGroup>("all");
+  const [group, setGroup] = useState<"all" | MenuGroup>(initialGroup);
+  /* One section open on its own (?section=slug), or null for the full list */
+  const [section, setSection] = useState<string | null>(initialSection);
   const [active, setActive] = useState(
     () => (categories.find((c) => c.group === GROUP_ORDER[0]) ?? categories[0])?.slug ?? ""
   );
@@ -67,6 +74,63 @@ export function MenuExperience({
       .filter((c) => c.items.length > 0)
       .sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
   }, [categories, q, diet, group]);
+
+  /* A search always looks through everything; otherwise an open section shows alone */
+  const sectionOpen = !!section && !q.trim();
+  const shown = useMemo(() => (sectionOpen ? filtered.filter((c) => c.slug === section) : filtered), [filtered, section, sectionOpen]);
+  const openCat = sectionOpen ? categories.find((c) => c.slug === section) : undefined;
+  const chipCats = useMemo(
+    () => categories.filter((c) => group === "all" || c.group === group).sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group)),
+    [categories, group]
+  );
+  const openIndex = openCat ? chipCats.findIndex((c) => c.slug === openCat.slug) : -1;
+  const prevCat = openIndex > 0 ? chipCats[openIndex - 1] : undefined;
+  const nextCat = openIndex >= 0 && openIndex < chipCats.length - 1 ? chipCats[openIndex + 1] : undefined;
+
+  const toList = useCallback((smooth = true) => {
+    window.requestAnimationFrame(() => {
+      if (!listTop.current) return;
+      if (smooth) scrollToEl(listTop.current, -128);
+      else {
+        const y = listTop.current.getBoundingClientRect().top + window.scrollY - 128;
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
+        if (lenis) lenis.scrollTo(y, { immediate: true });
+        else window.scrollTo(0, y);
+      }
+    });
+  }, []);
+
+  const openSection = useCallback(
+    (slug: string | null) => {
+      setSection(slug);
+      setQ("");
+      const url = new URL(window.location.href);
+      if (slug) url.searchParams.set("section", slug);
+      else url.searchParams.delete("section");
+      url.searchParams.delete("dish");
+      url.hash = "";
+      window.history.pushState(null, "", url);
+      toList();
+    },
+    [toList]
+  );
+
+  /* Phone back button moves between sections and the full list */
+  useEffect(() => {
+    const onPop = () => {
+      const slug = new URLSearchParams(window.location.search).get("section");
+      setSection(slug && categories.some((c) => c.slug === slug) ? slug : null);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [categories]);
+
+  /* Landing on an open section: bring its dishes on screen */
+  useEffect(() => {
+    if (!initialSection) return;
+    const t = window.setTimeout(() => toList(), 450);
+    return () => window.clearTimeout(t);
+  }, [initialSection, toList]);
 
   /* Product details sheet: ?dish=slug keeps a shareable link to the open dish */
   const [detail, setDetail] = useState<MenuItem | null>(null);
@@ -99,14 +163,15 @@ export function MenuExperience({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const total = filtered.reduce((n, c) => n + c.items.length, 0);
+  const total = shown.reduce((n, c) => n + c.items.length, 0);
   const groups = GROUP_ORDER;
 
-  useSiteMotion(root, [q, diet, group]);
+  useSiteMotion(root, [q, diet, group, section]);
 
   /* Highlight the chip of the section on screen */
   useGSAP(
     () => {
+      if (sectionOpen) return;
       const triggers = filtered.map((c) =>
         ScrollTrigger.create({
           trigger: `#${c.slug}`,
@@ -117,36 +182,37 @@ export function MenuExperience({
       );
       return () => triggers.forEach((t) => t.kill());
     },
-    { scope: root, dependencies: [filtered], revertOnUpdate: true }
+    { scope: root, dependencies: [filtered, sectionOpen], revertOnUpdate: true }
   );
 
   /* Keep the active chip in view */
   useEffect(() => {
     const bar = chipBar.current;
-    const chip = bar?.querySelector<HTMLElement>(`[data-chip="${active}"]`);
+    const chip = bar?.querySelector<HTMLElement>(`[data-chip="${sectionOpen ? section : active}"]`);
     if (bar && chip) bar.scrollTo({ left: chip.offsetLeft - bar.clientWidth / 2 + chip.clientWidth / 2, behavior: "smooth" });
-  }, [active]);
+  }, [active, section, sectionOpen]);
 
-  /* Jump to #section or #item-… from links on the home page */
+  /* Older links: #section opens that section, #restaurant / #juice-bar pick the kitchen, #item-… opens the dish */
   useEffect(() => {
     const hash = decodeURIComponent(window.location.hash.slice(1));
     if (!hash) return;
     const t = window.setTimeout(() => {
-      const el = document.getElementById(hash);
-      if (el) {
-        scrollToEl(el, -140);
-        if (hash.startsWith("item-")) {
-          gsap.fromTo(el, { boxShadow: "0 0 0 0 rgba(242,169,34,0.9)" }, { boxShadow: "0 0 0 14px rgba(242,169,34,0)", duration: 1.4, repeat: 2, delay: 0.9 });
-        }
+      if (hash === "restaurant" || hash === "juice-bar") {
+        setGroup(hash);
+        toList();
+        return;
       }
-    }, 350);
+      if (hash.startsWith("item-")) {
+        const found = categories.flatMap((c) => c.items).find((i) => `item-${i.slug}` === hash);
+        if (found) openDetail(found);
+        return;
+      }
+      if (categories.some((c) => c.slug === hash)) openSection(hash);
+    }, 300);
     return () => window.clearTimeout(t);
+    // Only on first load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const go = (slug: string) => {
-    const el = document.getElementById(slug);
-    if (el) scrollToEl(el, -130);
-  };
 
   return (
     <div ref={root} className="bg-[#faf1e6]">
@@ -178,6 +244,14 @@ export function MenuExperience({
                 aria-checked={group === g}
                 onClick={() => {
                   setGroup(g);
+                  setSection(null);
+                  const url = new URL(window.location.href);
+                  url.searchParams.delete("section");
+                  url.searchParams.delete("dish");
+                  if (g === "all") url.searchParams.delete("kitchen");
+                  else url.searchParams.set("kitchen", g);
+                  url.hash = "";
+                  window.history.replaceState(null, "", url);
                   window.requestAnimationFrame(() => root.current && scrollToEl(root.current, 0));
                 }}
                 className={cn(
@@ -231,46 +305,74 @@ export function MenuExperience({
       {/* Sticky section chips */}
       <div className="sticky top-[60px] z-30 border-b border-[#e5d2be] bg-[#faf1e6]/92 backdrop-blur-xl">
         <div ref={chipBar} className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] sm:px-8" data-lenis-prevent>
-          {filtered.map((c) => (
-            <button
-              key={c.slug}
-              type="button"
-              data-chip={c.slug}
-              onClick={() => go(c.slug)}
-              className={cn(
-                "shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all",
-                active === c.slug ? "bg-[#4a0e14] text-[#faf1e6] shadow-[0_6px_18px_rgba(74,14,20,.3)]" : "bg-white text-[#5a4239] hover:text-[#4a0e14]"
-              )}
-            >
-              {c.name}
-            </button>
-          ))}
+          <button
+            type="button"
+            data-chip="__all"
+            onClick={() => openSection(null)}
+            aria-pressed={!sectionOpen}
+            className={cn(
+              "inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all",
+              !sectionOpen ? "bg-[#f2a922] text-[#26130e] shadow-[0_6px_18px_rgba(242,169,34,.35)]" : "bg-white text-[#5a4239] hover:text-[#4a0e14]"
+            )}
+          >
+            <LayoutGrid className="h-4 w-4" aria-hidden /> All
+          </button>
+          {chipCats.map((c) => {
+            const on = sectionOpen ? section === c.slug : active === c.slug;
+            return (
+              <button
+                key={c.slug}
+                type="button"
+                data-chip={c.slug}
+                aria-pressed={sectionOpen && section === c.slug}
+                onClick={() => openSection(c.slug)}
+                className={cn(
+                  "shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all",
+                  on ? "bg-[#4a0e14] text-[#faf1e6] shadow-[0_6px_18px_rgba(74,14,20,.3)]" : "bg-white text-[#5a4239] hover:text-[#4a0e14]"
+                )}
+              >
+                {c.name}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 pt-6 pb-24 sm:px-8">
+      <div ref={listTop} className="mx-auto max-w-7xl px-4 pt-6 pb-24 sm:px-8">
+        {openCat && (
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => openSection(null)}
+              className="inline-flex items-center gap-2 rounded-full border border-[#4a0e14]/25 bg-white px-4 py-2.5 text-sm font-bold text-[#4a0e14] shadow-sm transition hover:bg-[#4a0e14] hover:text-[#faf1e6]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden /> All sections
+            </button>
+            <span className="text-xs font-bold tracking-[0.2em] text-[#c97719] uppercase">{GROUP_LABELS[openCat.group]}</span>
+          </div>
+        )}
         {total === 0 && (
           <div className="py-24 text-center">
             <p className="font-serif text-3xl text-[#241410]">Nothing matches that.</p>
-            <button type="button" onClick={() => { setQ(""); setDiet("all"); setGroup("all"); }} className="mt-4 rounded-full bg-[#4a0e14] px-6 py-3 font-semibold text-[#faf1e6]">
+            <button type="button" onClick={() => { setQ(""); setDiet("all"); setGroup("all"); setSection(null); }} className="mt-4 rounded-full bg-[#4a0e14] px-6 py-3 font-semibold text-[#faf1e6]">
               Show the full menu
             </button>
           </div>
         )}
         {groups.map((g) => {
-          const cats = filtered.filter((c) => c.group === g);
+          const cats = shown.filter((c) => c.group === g);
           if (!cats.length) return null;
           return (
             <div key={g} id={g} className="scroll-mt-32">
-              <div className="mt-10 mb-2 flex items-center gap-4">
+              <div className={cn("mt-10 mb-2 flex items-center gap-4", sectionOpen && "sr-only")}>
                 <h2 data-split className="font-serif text-4xl font-bold text-[#4a0e14] sm:text-5xl">{GROUP_LABELS[g]}</h2>
                 <span className="h-px flex-1 bg-gradient-to-r from-[#c97719] to-transparent" aria-hidden />
               </div>
               {cats.map((c) => (
-                <section key={c.slug} id={c.slug} aria-labelledby={`h-${c.slug}`} className="scroll-mt-32 pt-8">
+                <section key={c.slug} id={c.slug} aria-labelledby={`h-${c.slug}`} className={cn("scroll-mt-32", sectionOpen ? "pt-3" : "pt-8")}>
                   <div className="mb-5 flex items-end justify-between gap-4">
                     <div>
-                      <h3 id={`h-${c.slug}`} data-split className="font-serif text-3xl font-bold text-[#241410]">{c.name}</h3>
+                      <h3 id={`h-${c.slug}`} data-split className={cn("font-serif font-bold text-[#241410]", sectionOpen ? "text-4xl sm:text-5xl" : "text-3xl")}>{c.name}</h3>
                       {c.description && <p data-reveal className="mt-1 text-[#5a4239]">{c.description}</p>}
                     </div>
                     <span className="shrink-0 text-sm text-[#5a4239]">{c.items.length} {c.items.length === 1 ? "item" : "items"}</span>
@@ -287,6 +389,28 @@ export function MenuExperience({
             </div>
           );
         })}
+
+        {openCat && (
+          <nav aria-label="More sections" className="mt-10 grid gap-3 sm:grid-cols-3">
+            {prevCat ? (
+              <button type="button" onClick={() => openSection(prevCat.slug)} className="flex items-center gap-2 rounded-2xl bg-white px-4 py-4 text-left font-semibold text-[#4a0e14] shadow-sm">
+                <ChevronLeft className="h-5 w-5 shrink-0" aria-hidden />
+                <span className="truncate">{prevCat.name}</span>
+              </button>
+            ) : (
+              <span className="hidden sm:block" />
+            )}
+            <button type="button" onClick={() => openSection(null)} className="order-first inline-flex items-center justify-center gap-2 rounded-2xl bg-[#4a0e14] px-4 py-4 font-bold text-[#faf1e6] sm:order-none">
+              <LayoutGrid className="h-5 w-5" aria-hidden /> Full menu
+            </button>
+            {nextCat && (
+              <button type="button" onClick={() => openSection(nextCat.slug)} className="flex items-center justify-end gap-2 rounded-2xl bg-white px-4 py-4 text-right font-semibold text-[#4a0e14] shadow-sm">
+                <span className="truncate">Next: {nextCat.name}</span>
+                <ChevronRight className="h-5 w-5 shrink-0" aria-hidden />
+              </button>
+            )}
+          </nav>
+        )}
 
         <div className="mt-16 rounded-[2rem] bg-[#26130e] px-6 py-10 text-center text-[#faf1e6]">
           <p className="font-serif text-3xl font-bold">Prefer to order by phone?</p>

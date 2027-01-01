@@ -13,7 +13,7 @@ import { cartCount, useCart, useHydrated } from "@/store/cart";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
-  { href: "/menu#juice-bar", label: "Juice Bar" },
+  { href: "/menu?kitchen=juice-bar", label: "Juice Bar" },
   { href: "/lucky-draw", label: "Lucky Draw" },
   { href: "/#visit", label: "Visit us" },
 ];

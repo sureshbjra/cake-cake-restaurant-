@@ -11,12 +11,23 @@ export const metadata: Metadata = {
     "Full menu with prices: Arabic mandi, alfaham, biryani, shawarma, parotta, Chinese, milk shakes, mojitos, fresh juices, falooda and more. Order online.",
 };
 
-export default async function MenuPage() {
+export default async function MenuPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await connection();
-  const [menu, settings] = await Promise.all([getMenu(), getSettings()]);
+  const [menu, settings, sp] = await Promise.all([getMenu(), getSettings(), searchParams]);
+  const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+  const section = menu.some((c) => c.slug === one(sp.section)) ? one(sp.section) : null;
+  const kitchen = one(sp.kitchen);
+  const group = kitchen === "restaurant" || kitchen === "juice-bar" ? kitchen : "all";
   return (
     <PublicShell>
-      <MenuExperience categories={menu} acceptingOrders={settings.acceptingOrders} notice={settings.orderNotice} />
+      <MenuExperience
+        key={`${section ?? ""}|${group}`}
+        categories={menu}
+        acceptingOrders={settings.acceptingOrders}
+        notice={settings.orderNotice}
+        initialSection={section}
+        initialGroup={group}
+      />
     </PublicShell>
   );
 }

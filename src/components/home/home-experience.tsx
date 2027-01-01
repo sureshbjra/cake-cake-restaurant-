@@ -225,7 +225,7 @@ export function HomeExperience({ data }: { data: HomeData }) {
             {orbit.map((f, i) => (
               <Link
                 key={f.id}
-                href={`/menu#item-${f.slug}`}
+                href={`/menu?dish=${f.slug}`}
                 data-orbit
                 className="absolute flex items-center gap-2 rounded-2xl border border-white/15 bg-[#26130e]/80 p-1.5 pr-3 shadow-[0_18px_40px_rgba(0,0,0,.45)] backdrop-blur-md"
                 style={[{ left: "-4%", top: "12%" }, { right: "-6%", top: "46%" }, { left: "6%", bottom: "2%" }][i]}
@@ -261,8 +261,8 @@ export function HomeExperience({ data }: { data: HomeData }) {
           </h2>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {([
-              { group: "restaurant" as const, title: "Restaurant", text: "Mandi, alfaham, biryani, shawarma, parotta and Chinese favourites.", image: HERO_IMAGE, icon: UtensilsCrossed, href: "/menu#restaurant" },
-              { group: "juice-bar" as const, title: "Juice Bar", text: "Milk shakes, mojitos, fresh juices, Sharjah shakes, falooda and ice cream.", image: data.juiceImage, icon: CupSoda, href: "/menu#juice-bar" },
+              { group: "restaurant" as const, title: "Restaurant", text: "Mandi, alfaham, biryani, shawarma, parotta and Chinese favourites.", image: HERO_IMAGE, icon: UtensilsCrossed, href: "/menu?kitchen=restaurant" },
+              { group: "juice-bar" as const, title: "Juice Bar", text: "Milk shakes, mojitos, fresh juices, Sharjah shakes, falooda and ice cream.", image: data.juiceImage, icon: CupSoda, href: "/menu?kitchen=juice-bar" },
             ]).map((k) => (
               <Link key={k.group} href={k.href} data-door className="group relative block aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[5/4]">
                 <div data-zoom className="absolute inset-0">
@@ -338,7 +338,7 @@ export function HomeExperience({ data }: { data: HomeData }) {
           </h2>
           <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
             {data.tiles.map((t) => (
-              <Link key={t.slug} href={`/menu#${t.slug}`} data-pop className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#26130e] shadow-[0_14px_36px_rgba(38,19,14,.15)]">
+              <Link key={t.slug} href={`/menu?section=${t.slug}`} data-pop className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#26130e] shadow-[0_14px_36px_rgba(38,19,14,.15)]">
                 <MenuImage src={t.image} alt={t.name} className="absolute inset-0 h-full w-full" imgClassName="transition duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1d0e0a] via-[#1d0e0a]/55 via-45% to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4 text-[#faf1e6] sm:p-5">
