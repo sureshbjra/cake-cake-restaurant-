@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Phone, Search, X } from "lucide-react";
+import { ChevronRight, Phone, Search, X } from "lucide-react";
 import type { Diet, MenuCategory, MenuGroup, MenuItem } from "@/lib/types";
 import { GROUP_LABELS } from "@/lib/types";
 import { SITE } from "@/lib/site";
@@ -14,6 +14,7 @@ import { scrollToEl } from "@/components/smooth-scroll-provider";
 import { MenuImage } from "@/components/site/menu-image";
 import { DietMark } from "@/components/site/diet-mark";
 import { AddToCart } from "@/components/site/add-to-cart";
+import { ProductDetails } from "@/components/menu/product-details";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -66,6 +67,37 @@ export function MenuExperience({
       .filter((c) => c.items.length > 0)
       .sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
   }, [categories, q, diet, group]);
+
+  /* Product details sheet: ?dish=slug keeps a shareable link to the open dish */
+  const [detail, setDetail] = useState<MenuItem | null>(null);
+  const detailSection = useMemo(() => (detail ? categories.find((c) => c.id === detail.categoryId) : undefined), [detail, categories]);
+  const related = useMemo(
+    () => (detail && detailSection ? detailSection.items.filter((i) => i.id !== detail.id && i.available).slice(0, 6) : []),
+    [detail, detailSection]
+  );
+  const openDetail = useCallback((item: MenuItem) => {
+    setDetail(item);
+    const url = new URL(window.location.href);
+    url.searchParams.set("dish", item.slug);
+    url.hash = "";
+    window.history.replaceState(null, "", url);
+  }, []);
+  const closeDetail = useCallback(() => {
+    setDetail(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("dish");
+    window.history.replaceState(null, "", url);
+  }, []);
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("dish");
+    if (!slug) return;
+    const found = categories.flatMap((c) => c.items).find((i) => i.slug === slug);
+    if (!found) return;
+    const t = window.setTimeout(() => setDetail(found), 300);
+    return () => window.clearTimeout(t);
+    // Only on first load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const total = filtered.reduce((n, c) => n + c.items.length, 0);
   const groups = GROUP_ORDER;
@@ -246,7 +278,7 @@ export function MenuExperience({
                   <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                     {c.items.map((i) => (
                       <li key={i.id} id={`item-${i.slug}`} data-pop className="scroll-mt-36 rounded-[1.5rem]">
-                        <MenuCard item={i} />
+                        <MenuCard item={i} onOpen={openDetail} />
                       </li>
                     ))}
                   </ul>
@@ -263,11 +295,13 @@ export function MenuExperience({
           </a>
         </div>
       </div>
+
+      <ProductDetails item={detail} sectionName={detailSection?.name ?? ""} related={related} onClose={closeDetail} onOpen={openDetail} />
     </div>
   );
 }
 
-function MenuCard({ item }: { item: MenuItem }) {
+function MenuCard({ item, onOpen }: { item: MenuItem; onOpen: (item: MenuItem) => void }) {
   return (
     <article
       className={cn(
@@ -275,7 +309,12 @@ function MenuCard({ item }: { item: MenuItem }) {
         !item.available && "opacity-70"
       )}
     >
-      <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl sm:aspect-[4/3] sm:h-auto sm:w-full sm:rounded-none">
+      <button
+        type="button"
+        onClick={() => onOpen(item)}
+        aria-label={`View details of ${item.name}`}
+        className="relative block h-28 w-28 shrink-0 cursor-pointer overflow-hidden rounded-2xl sm:aspect-[4/3] sm:h-auto sm:w-full sm:rounded-none"
+      >
         <MenuImage
           src={item.image}
           alt={item.name}
@@ -287,13 +326,27 @@ function MenuCard({ item }: { item: MenuItem }) {
             Favourite
           </span>
         )}
-      </div>
+        <span aria-hidden className="absolute right-2 bottom-2 hidden rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#4a0e14] shadow sm:inline-flex sm:opacity-0 sm:transition sm:group-hover:opacity-100">
+          View details
+        </span>
+      </button>
       <div className="flex min-w-0 flex-1 flex-col gap-2 py-1 pr-1 sm:p-5 sm:pt-4">
         <div className="flex items-start gap-2">
           <DietMark diet={item.diet} className="mt-1 shrink-0" />
-          <h4 className="font-serif text-lg leading-snug font-bold text-[#241410] sm:text-xl">{item.name}</h4>
+          <h4 className="font-serif text-lg leading-snug font-bold text-[#241410] sm:text-xl">
+            <button type="button" onClick={() => onOpen(item)} className="text-left hover:text-[#6b121b]">
+              {item.name}
+            </button>
+          </h4>
         </div>
         {item.description && <p className="line-clamp-2 text-sm text-[#5a4239]">{item.description}</p>}
+        <button
+          type="button"
+          onClick={() => onOpen(item)}
+          className="-mt-1 inline-flex w-fit items-center gap-0.5 text-xs font-bold text-[#c97719] hover:text-[#6b121b]"
+        >
+          View details <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+        </button>
         {item.options.length > 0 && !item.available && (
           <p className="text-xs text-[#5a4239]">{item.options.map((o) => `${o.label} ${formatINR(o.price)}`).join(" · ")}</p>
         )}
