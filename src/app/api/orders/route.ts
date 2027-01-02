@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { createOrder, OrderError } from "@/server/orders";
 import { getSettings } from "@/server/settings";
+import { getCustomer } from "@/server/customer";
 import { clientIp, jsonError, rateLimit, sameOrigin } from "@/server/guard";
 
 const schema = z.object({
@@ -56,6 +57,7 @@ export async function POST(req: NextRequest) {
       orderType: data.orderType,
       address: data.orderType === "delivery" ? data.address : "",
       notes: data.notes,
+      customerId: (await getCustomer())?.id ?? null,
       lines: data.lines,
     });
     return NextResponse.json(out, { status: 201 });

@@ -84,3 +84,30 @@ INSERT INTO settings (key, value) VALUES
   ('delivery_enabled', 'true'::jsonb),
   ('order_notice',     '""'::jsonb)
 ON CONFLICT (key) DO NOTHING;
+
+-- Google sign-in (customers and approved dashboard users)
+CREATE TABLE IF NOT EXISTS customers (
+  id          SERIAL PRIMARY KEY,
+  google_sub  TEXT NOT NULL UNIQUE,
+  email       TEXT NOT NULL,
+  name        TEXT NOT NULL DEFAULT '',
+  picture     TEXT NOT NULL DEFAULT '',
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_login  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS customer_sessions (
+  token_hash  TEXT PRIMARY KEY,
+  customer_id INT NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
+  expires_at  TIMESTAMPTZ NOT NULL
+);
+
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS customer_id INT REFERENCES customers(id) ON DELETE SET NULL;
+CREATE INDEX IF NOT EXISTS orders_customer_idx ON orders (customer_id, created_at DESC);
+
+-- Gmail addresses the owner allows to open the dashboard with Google
+CREATE TABLE IF NOT EXISTS admin_google (
+  email     TEXT PRIMARY KEY,
+  admin_id  INT NOT NULL REFERENCES admins(id) ON DELETE CASCADE,
+  added_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);

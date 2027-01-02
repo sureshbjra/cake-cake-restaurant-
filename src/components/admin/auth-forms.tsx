@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, LockKeyhole } from "lucide-react";
 import { MughalLogo } from "@/components/mughlai-ornaments";
+import { GOOGLE_MESSAGES, GoogleButton } from "@/components/site/google-button";
 
 function Shell({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
   return (
@@ -32,12 +33,12 @@ async function post(url: string, body: unknown) {
   return d;
 }
 
-export function LoginForm() {
+export function LoginForm({ googleOn = false, message = "" }: { googleOn?: boolean; message?: string }) {
   const router = useRouter();
   const [username, setU] = useState("");
   const [password, setP] = useState("");
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
+  const [err, setErr] = useState(message ? GOOGLE_MESSAGES[message] ?? "" : "");
   return (
     <Shell title="Sign in" sub="Cake & Cake dashboard">
       <form
@@ -69,6 +70,15 @@ export function LoginForm() {
           {busy && <Loader2 className="h-4 w-4 animate-spin" />} Sign in
         </button>
       </form>
+      {googleOn && (
+        <>
+          <div className="my-5 flex items-center gap-3 text-xs font-semibold text-[#5a4239] uppercase">
+            <span className="h-px flex-1 bg-[#e5d2be]" /> or <span className="h-px flex-1 bg-[#e5d2be]" />
+          </div>
+          <GoogleButton href="/api/auth/google?for=admin" className="w-full" />
+          <p className="mt-2 text-center text-xs text-[#5a4239]">Only Google accounts the owner has added in Settings.</p>
+        </>
+      )}
     </Shell>
   );
 }

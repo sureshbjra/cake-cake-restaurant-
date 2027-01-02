@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
-import { Menu, Phone, ShoppingBag, X } from "lucide-react";
+import { Menu, Phone, ShoppingBag, UserRound, X } from "lucide-react";
 import { MughalLogo } from "@/components/mughlai-ornaments";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -85,6 +85,13 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
             >
               <Phone className="h-4 w-4" aria-hidden /> {SITE.phone}
             </a>
+            <Link
+              href="/account"
+              aria-label="Your account and orders"
+              className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-[#faf1e6] transition hover:bg-white/20"
+            >
+              <UserRound className="h-5 w-5" />
+            </Link>
             <button
               type="button"
               data-cart-target

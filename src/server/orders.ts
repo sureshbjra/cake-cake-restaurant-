@@ -72,6 +72,7 @@ export interface NewOrderInput {
   orderType: OrderType;
   address: string;
   notes: string;
+  customerId?: number | null;
   lines: { itemId: number; option: string | null; qty: number }[];
 }
 
@@ -118,9 +119,9 @@ export async function createOrder(input: NewOrderInput): Promise<{ publicCode: s
     const subtotal = lines.reduce((s, l) => s + l.unit * l.qty, 0);
     const code = newPublicCode();
     const { rows } = await client.query<{ id: number; order_no: number }>(
-      `INSERT INTO orders (public_code, customer_name, phone, order_type, address, notes, subtotal)
-       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id, order_no`,
-      [code, input.customerName, input.phone, input.orderType, input.address, input.notes, subtotal]
+      `INSERT INTO orders (public_code, customer_name, phone, order_type, address, notes, subtotal, customer_id)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id, order_no`,
+      [code, input.customerName, input.phone, input.orderType, input.address, input.notes, subtotal, input.customerId ?? null]
     );
     const orderId = rows[0].id;
     for (const l of lines) {

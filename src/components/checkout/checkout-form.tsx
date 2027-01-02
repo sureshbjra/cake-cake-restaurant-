@@ -11,10 +11,21 @@ import { SITE } from "@/lib/site";
 import { cn, formatINR } from "@/lib/utils";
 import { cartCount, cartTotal, useCart, useHydrated } from "@/store/cart";
 import { MenuImage } from "@/components/site/menu-image";
+import { GoogleButton } from "@/components/site/google-button";
 
 gsap.registerPlugin(useGSAP);
 
-export function CheckoutForm({ settings }: { settings: ShopSettings }) {
+export function CheckoutForm({
+  settings,
+  googleOn = false,
+  customer = null,
+  saved = null,
+}: {
+  settings: ShopSettings;
+  googleOn?: boolean;
+  customer?: { name: string; email: string } | null;
+  saved?: { name: string; phone: string; address: string } | null;
+}) {
   const router = useRouter();
   const root = useRef<HTMLDivElement>(null);
   const { lines, setQty, clear } = useCart();
@@ -22,9 +33,9 @@ export function CheckoutForm({ settings }: { settings: ShopSettings }) {
   const list = hydrated ? lines : [];
   const defaultType: OrderType = settings.pickupEnabled ? "pickup" : "delivery";
   const [type, setType] = useState<OrderType>(defaultType);
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [address, setAddress] = useState("");
+  const [name, setName] = useState(saved?.name || customer?.name || "");
+  const [phone, setPhone] = useState(saved?.phone ?? "");
+  const [address, setAddress] = useState(saved?.address ?? "");
   const [notes, setNotes] = useState("");
   const [website, setWebsite] = useState("");
   const [busy, setBusy] = useState(false);
@@ -34,10 +45,10 @@ export function CheckoutForm({ settings }: { settings: ShopSettings }) {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-co]", { y: 30, opacity: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" });
+        gsap.fromTo("[data-co]", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: "power3.out", clearProps: "opacity,transform" });
       });
     },
-    { scope: root, dependencies: [hydrated] }
+    { scope: root, dependencies: [hydrated], revertOnUpdate: true }
   );
 
   const canOrder = settings.acceptingOrders && (settings.pickupEnabled || settings.deliveryEnabled);
@@ -148,6 +159,19 @@ export function CheckoutForm({ settings }: { settings: ShopSettings }) {
         <fieldset data-co className="flex flex-col gap-4 rounded-3xl bg-white p-5 shadow-[0_10px_30px_rgba(38,19,14,.06)]">
           <legend className="sr-only">Your details</legend>
           <p className="font-semibold text-[#241410]">Your details</p>
+          {customer ? (
+            <p className="-mt-2 text-sm text-[#5a4239]">
+              Signed in as <b className="text-[#241410]">{customer.email}</b>. This order will show in{" "}
+              <Link href="/account" className="font-semibold text-[#4a0e14] underline">your account</Link>.
+            </p>
+          ) : (
+            googleOn && (
+              <div className="-mt-1 flex flex-col gap-2 rounded-2xl bg-[#faf1e6] p-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-[#5a4239]">Sign in to fill your details next time and see your orders. It&apos;s optional.</p>
+                <GoogleButton href="/api/auth/google?for=customer&next=/checkout" label="Continue with Google" className="min-h-11 shrink-0 text-sm" />
+              </div>
+            )
+          )}
           <Field label="Name">
             <input required minLength={2} maxLength={80} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="input" />
           </Field>

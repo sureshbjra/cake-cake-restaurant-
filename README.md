@@ -26,6 +26,13 @@ npm run dev
 
 Open `/admin/setup`, enter the `SETUP_TOKEN` and choose the owner's username and password. There is no default password; setup works only once, while no owner account exists.
 
+## Google sign-in
+
+Customers can sign in with Google (optional) to see their orders, and Gmail addresses the owner adds can open the dashboard. Password login keeps working.
+Set it up in Dashboard → Settings → Google sign-in: copy the origin and redirect URI shown there into the Google Cloud OAuth client
+(`https://<site>/api/auth/callback/google`), then paste the Client ID and Client secret. The secret is stored encrypted with a key
+from `APP_SECRET` (or `SETUP_TOKEN`). Run `npm run db:migrate` after updating, for the new tables.
+
 ## Run on VPS
 
 On the server (Node 20+, PostgreSQL 14+, nginx):

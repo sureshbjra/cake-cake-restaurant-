@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { ShopSettings } from "@/lib/types";
 import { api } from "@/components/admin/api";
 import { Switch, useToast } from "@/components/admin/ui";
+import { GoogleSettings } from "@/components/admin/google-settings";
 
 export function SettingsPanel({ initial, username }: { initial: ShopSettings; username: string }) {
   const [s, setS] = useState(initial);
@@ -92,6 +93,7 @@ export function SettingsPanel({ initial, username }: { initial: ShopSettings; us
           </button>
         </form>
       </section>
+      <GoogleSettings />
     </div>
   );
 }
