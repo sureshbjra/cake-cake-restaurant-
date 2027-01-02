@@ -5,7 +5,6 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from "framer-motion";
@@ -27,7 +26,6 @@ export function TiltCard({
   glare?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
   const spring = { stiffness: 220, damping: 20, mass: 0.6 };
@@ -41,7 +39,9 @@ export function TiltCard({
     <motion.div
       ref={ref}
       onPointerMove={(e) => {
-        if (reduce || e.pointerType !== "mouse" || !ref.current) return;
+        if (e.pointerType !== "mouse" || !ref.current) return;
+        // Read it here, not while rendering, so server and browser HTML match.
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const r = ref.current.getBoundingClientRect();
         px.set((e.clientX - r.left) / r.width);
         py.set((e.clientY - r.top) / r.height);
@@ -50,19 +50,15 @@ export function TiltCard({
         px.set(0.5);
         py.set(0.5);
       }}
-      style={
-        reduce
-          ? undefined
-          : { rotateX, rotateY, transformPerspective: 1000, transformStyle: "preserve-3d" }
-      }
+      style={{ rotateX, rotateY, transformPerspective: 1000, transformStyle: "preserve-3d" }}
       className={cn("relative will-change-transform", className)}
     >
       {children}
-      {glare && !reduce && (
+      {glare && (
         <motion.span
           aria-hidden="true"
           style={{ background: glareBg }}
-          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 mix-blend-soft-light transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 mix-blend-soft-light motion-reduce:hidden transition-opacity duration-300 group-hover:opacity-100"
         />
       )}
     </motion.div>

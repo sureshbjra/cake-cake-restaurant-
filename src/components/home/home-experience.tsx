@@ -116,15 +116,17 @@ export function HomeExperience({ data }: { data: HomeData }) {
                 },
               });
               gsap.utils.toArray<HTMLElement>("[data-h-card]").forEach((card) => {
-                gsap.from(card, {
-                  rotateY: -25,
-                  scale: 0.86,
-                  opacity: 0.3,
-                  transformPerspective: 1400,
-                  transformOrigin: "left center",
-                  ease: "power2.out",
-                  scrollTrigger: { trigger: card, containerAnimation: tween, start: "left 100%", end: "left 55%", scrub: true },
-                });
+                gsap.fromTo(
+                  card,
+                  { rotateY: -22, scale: 0.9, opacity: 0.6, transformPerspective: 1400, transformOrigin: "left center" },
+                  {
+                    rotateY: 0,
+                    scale: 1,
+                    opacity: 1,
+                    ease: "power2.out",
+                    scrollTrigger: { trigger: card, containerAnimation: tween, start: "left 100%", end: "left 78%", scrub: true },
+                  }
+                );
                 const img = card.querySelector("[data-h-img]");
                 if (img) {
                   gsap.fromTo(
