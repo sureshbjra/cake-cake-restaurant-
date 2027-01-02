@@ -80,8 +80,11 @@ export function MenuExperience({
   const shown = useMemo(() => (sectionOpen ? filtered.filter((c) => c.slug === section) : filtered), [filtered, section, sectionOpen]);
   const openCat = sectionOpen ? categories.find((c) => c.slug === section) : undefined;
   const chipCats = useMemo(
-    () => categories.filter((c) => group === "all" || c.group === group).sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group)),
-    [categories, group]
+    () =>
+      categories
+        .filter((c) => (group === "all" || c.group === group) && c.items.some((i) => matchesDiet(i.diet, diet)))
+        .sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group)),
+    [categories, group, diet]
   );
   const openIndex = openCat ? chipCats.findIndex((c) => c.slug === openCat.slug) : -1;
   const prevCat = openIndex > 0 ? chipCats[openIndex - 1] : undefined;
@@ -115,6 +118,30 @@ export function MenuExperience({
     [toList]
   );
 
+  /* Kitchen and food type: change the list, then bring the dishes on screen (on a phone they sit below the banner) */
+  const pickKitchen = useCallback(
+    (g: "all" | MenuGroup) => {
+      setGroup(g);
+      setSection(null);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("section");
+      url.searchParams.delete("dish");
+      if (g === "all") url.searchParams.delete("kitchen");
+      else url.searchParams.set("kitchen", g);
+      url.hash = "";
+      window.history.replaceState(null, "", url);
+      toList();
+    },
+    [toList]
+  );
+  const pickDiet = useCallback(
+    (d: DietFilter) => {
+      setDiet(d);
+      toList();
+    },
+    [toList]
+  );
+
   /* Phone back button moves between sections and the full list */
   useEffect(() => {
     const onPop = () => {
@@ -127,10 +154,10 @@ export function MenuExperience({
 
   /* Landing on an open section: bring its dishes on screen */
   useEffect(() => {
-    if (!initialSection) return;
+    if (!initialSection && initialGroup === "all") return;
     const t = window.setTimeout(() => toList(), 450);
     return () => window.clearTimeout(t);
-  }, [initialSection, toList]);
+  }, [initialSection, initialGroup, toList]);
 
   /* Product details sheet: ?dish=slug keeps a shareable link to the open dish */
   const [detail, setDetail] = useState<MenuItem | null>(null);
@@ -166,7 +193,29 @@ export function MenuExperience({
   const total = shown.reduce((n, c) => n + c.items.length, 0);
   const groups = GROUP_ORDER;
 
-  useSiteMotion(root, [q, diet, group, section]);
+  useSiteMotion(root, [diet, group, section]);
+  /* Dishes are never hidden waiting for a scroll: after any change of section or filter the first ones
+     on screen just slide in once, and everything else is already visible. */
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const cards = gsap.utils.toArray<HTMLElement>("[data-card]", listTop.current).filter((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top < window.innerHeight && r.bottom > 0;
+        });
+        if (cards.length) gsap.from(cards.slice(0, 9), { y: 26, opacity: 0, duration: 0.55, ease: "power3.out", stagger: 0.05, clearProps: "all" });
+      });
+      return () => mm.revert();
+    },
+    { scope: root, dependencies: [shown], revertOnUpdate: true }
+  );
+
+  /* Search results move cards around: re-measure so the ones now on screen animate in instead of staying hidden */
+  useEffect(() => {
+    const t = window.setTimeout(() => ScrollTrigger.refresh(), 60);
+    return () => window.clearTimeout(t);
+  }, [q]);
 
   /* Highlight the chip of the section on screen */
   useGSAP(
@@ -192,27 +241,30 @@ export function MenuExperience({
     if (bar && chip) bar.scrollTo({ left: chip.offsetLeft - bar.clientWidth / 2 + chip.clientWidth / 2, behavior: "smooth" });
   }, [active, section, sectionOpen]);
 
-  /* Older links: #section opens that section, #restaurant / #juice-bar pick the kitchen, #item-… opens the dish */
-  useEffect(() => {
+  /* Older links: #section opens that section, #restaurant / #juice-bar pick the kitchen, #item-… opens the dish.
+     Runs on load and whenever only the hash changes (a link to /menu#… while already on the menu). */
+  const handleHash = useCallback(() => {
     const hash = decodeURIComponent(window.location.hash.slice(1));
     if (!hash) return;
-    const t = window.setTimeout(() => {
-      if (hash === "restaurant" || hash === "juice-bar") {
-        setGroup(hash);
-        toList();
-        return;
-      }
-      if (hash.startsWith("item-")) {
-        const found = categories.flatMap((c) => c.items).find((i) => `item-${i.slug}` === hash);
-        if (found) openDetail(found);
-        return;
-      }
-      if (categories.some((c) => c.slug === hash)) openSection(hash);
-    }, 300);
-    return () => window.clearTimeout(t);
-    // Only on first load.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (hash === "restaurant" || hash === "juice-bar") {
+      pickKitchen(hash);
+      return;
+    }
+    if (hash.startsWith("item-")) {
+      const found = categories.flatMap((c) => c.items).find((i) => `item-${i.slug}` === hash);
+      if (found) openDetail(found);
+      return;
+    }
+    if (categories.some((c) => c.slug === hash)) openSection(hash);
+  }, [categories, openDetail, openSection, pickKitchen]);
+  useEffect(() => {
+    const t = window.setTimeout(handleHash, 300);
+    window.addEventListener("hashchange", handleHash);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("hashchange", handleHash);
+    };
+  }, [handleHash]);
 
   return (
     <div ref={root} className="bg-[#faf1e6]">
@@ -242,18 +294,7 @@ export function MenuExperience({
                 type="button"
                 role="radio"
                 aria-checked={group === g}
-                onClick={() => {
-                  setGroup(g);
-                  setSection(null);
-                  const url = new URL(window.location.href);
-                  url.searchParams.delete("section");
-                  url.searchParams.delete("dish");
-                  if (g === "all") url.searchParams.delete("kitchen");
-                  else url.searchParams.set("kitchen", g);
-                  url.hash = "";
-                  window.history.replaceState(null, "", url);
-                  window.requestAnimationFrame(() => root.current && scrollToEl(root.current, 0));
-                }}
+                onClick={() => pickKitchen(g)}
                 className={cn(
                   "flex-1 rounded-full px-5 py-2.5 text-sm font-bold transition-all sm:flex-none",
                   group === g ? "bg-[#faf1e6] text-[#4a0e14] shadow-[0_6px_18px_rgba(0,0,0,.25)]" : "text-[#faf1e6]/75 hover:text-white"
@@ -270,6 +311,12 @@ export function MenuExperience({
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.currentTarget.blur();
+                    toList();
+                  }
+                }}
                 type="search"
                 enterKeyHint="search"
                 placeholder="Search mandi, shawarma, mango…"
@@ -288,7 +335,7 @@ export function MenuExperience({
                   type="button"
                   role="radio"
                   aria-checked={diet === f.id}
-                  onClick={() => setDiet(f.id)}
+                  onClick={() => pickDiet(f.id)}
                   className={cn(
                     "flex-1 rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap transition sm:flex-none sm:px-4",
                     diet === f.id ? "bg-[#f2a922] text-[#26130e]" : "text-[#faf1e6]/80 hover:text-white"
@@ -351,6 +398,27 @@ export function MenuExperience({
             <span className="text-xs font-bold tracking-[0.2em] text-[#c97719] uppercase">{GROUP_LABELS[openCat.group]}</span>
           </div>
         )}
+        {!openCat && total > 0 && (group !== "all" || diet !== "all" || q.trim()) && (
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm">
+            <p className="text-sm font-semibold text-[#241410]">
+              {[group !== "all" ? GROUP_LABELS[group] : "Full menu", diet !== "all" ? DIET_FILTERS.find((f) => f.id === diet)?.label : "", q.trim() ? `“${q.trim()}”` : ""]
+                .filter(Boolean)
+                .join(" · ")}
+              : {total} {total === 1 ? "dish" : "dishes"}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQ("");
+                setDiet("all");
+                pickKitchen("all");
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#4a0e14] px-4 py-2 text-sm font-bold text-[#faf1e6]"
+            >
+              <X className="h-4 w-4" aria-hidden /> Clear filters
+            </button>
+          </div>
+        )}
         {total === 0 && (
           <div className="py-24 text-center">
             <p className="font-serif text-3xl text-[#241410]">Nothing matches that.</p>
@@ -365,21 +433,21 @@ export function MenuExperience({
           return (
             <div key={g} id={g} className="scroll-mt-32">
               <div className={cn("mt-10 mb-2 flex items-center gap-4", sectionOpen && "sr-only")}>
-                <h2 data-split className="font-serif text-4xl font-bold text-[#4a0e14] sm:text-5xl">{GROUP_LABELS[g]}</h2>
+                <h2 className="font-serif text-4xl font-bold text-[#4a0e14] sm:text-5xl">{GROUP_LABELS[g]}</h2>
                 <span className="h-px flex-1 bg-gradient-to-r from-[#c97719] to-transparent" aria-hidden />
               </div>
               {cats.map((c) => (
                 <section key={c.slug} id={c.slug} aria-labelledby={`h-${c.slug}`} className={cn("scroll-mt-32", sectionOpen ? "pt-3" : "pt-8")}>
                   <div className="mb-5 flex items-end justify-between gap-4">
                     <div>
-                      <h3 id={`h-${c.slug}`} data-split className={cn("font-serif font-bold text-[#241410]", sectionOpen ? "text-4xl sm:text-5xl" : "text-3xl")}>{c.name}</h3>
-                      {c.description && <p data-reveal className="mt-1 text-[#5a4239]">{c.description}</p>}
+                      <h3 id={`h-${c.slug}`} className={cn("font-serif font-bold text-[#241410]", sectionOpen ? "text-4xl sm:text-5xl" : "text-3xl")}>{c.name}</h3>
+                      {c.description && <p className="mt-1 text-[#5a4239]">{c.description}</p>}
                     </div>
                     <span className="shrink-0 text-sm text-[#5a4239]">{c.items.length} {c.items.length === 1 ? "item" : "items"}</span>
                   </div>
                   <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                     {c.items.map((i) => (
-                      <li key={i.id} id={`item-${i.slug}`} data-pop className="scroll-mt-36 rounded-[1.5rem]">
+                      <li key={i.id} id={`item-${i.slug}`} data-card className="scroll-mt-36 rounded-[1.5rem]">
                         <MenuCard item={i} onOpen={openDetail} />
                       </li>
                     ))}
