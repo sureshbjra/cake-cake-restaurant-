@@ -33,6 +33,14 @@ Set it up in Dashboard → Settings → Google sign-in: copy the origin and redi
 (`https://<site>/api/auth/callback/google`), then paste the Client ID and Client secret. The secret is stored encrypted with a key
 from `APP_SECRET` (or `SETUP_TOKEN`). Run `npm run db:migrate` after updating, for the new tables.
 
+## New-order alerts
+
+On the dashboard, "Turn on sound and notifications" (once per device) plays a bell for each new order, shows the count in the
+tab title and icon, rings again every minute while an order waits to be confirmed, and shows a Chrome notification even on
+another tab or with the dashboard closed (Web Push, service worker `public/admin-sw.js`). The server makes its own VAPID key on
+first use and keeps it in the settings table (private half encrypted with `APP_SECRET`/`SETUP_TOKEN`). Needs HTTPS and
+`npm run db:migrate` (table `push_subscriptions`).
+
 ## Run on VPS
 
 On the server (Node 20+, PostgreSQL 14+, nginx):

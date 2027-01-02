@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bell, BellOff, Bike, MessageCircle, Phone, RefreshCw, Store } from "lucide-react";
+import { BellRing, BellOff, Bike, MessageCircle, Phone, RefreshCw, Store } from "lucide-react";
 import type { Order, OrderStatus } from "@/lib/types";
 import { STATUS_LABELS } from "@/lib/types";
 import { cn, formatINR } from "@/lib/utils";
 import { api } from "@/components/admin/api";
 import { useToast } from "@/components/admin/ui";
+import { useAlerts } from "@/components/admin/order-alerts";
 
 export interface OrderStats {
   counts: Record<string, number>;
@@ -57,27 +58,6 @@ function timeAgo(iso: string) {
   return new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
 }
 
-function chime() {
-  try {
-    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    const ctx = new Ctx();
-    [0, 0.18, 0.36].forEach((t, i) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.frequency.value = [880, 1175, 1568][i];
-      o.connect(g);
-      g.connect(ctx.destination);
-      g.gain.setValueAtTime(0.0001, ctx.currentTime + t);
-      g.gain.exponentialRampToValueAtTime(0.35, ctx.currentTime + t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.35);
-      o.start(ctx.currentTime + t);
-      o.stop(ctx.currentTime + t + 0.4);
-    });
-  } catch {
-    /* sound is optional */
-  }
-}
-
 export function OrdersPanel({
   initialOrders,
   initialStats,
@@ -90,11 +70,11 @@ export function OrdersPanel({
   const [filter, setFilter] = useState("active");
   const [orders, setOrders] = useState(initialOrders);
   const [stats, setStats] = useState(initialStats);
-  const [sound, setSound] = useState(false);
   const [loading, setLoading] = useState(false);
   const [fresh, setFresh] = useState<Set<number>>(new Set());
   const seen = useRef(new Set(initialOrders.map((o) => o.id)));
   const toast = useToast();
+  const alerts = useAlerts();
 
   const load = useCallback(
     async (f = filter) => {
@@ -106,24 +86,35 @@ export function OrdersPanel({
         if (arrivals.length) {
           setFresh((s) => new Set([...s, ...arrivals.map((a) => a.id)]));
           toast(`${arrivals.length} new order${arrivals.length > 1 ? "s" : ""}!`, "info");
-          if (sound) chime();
+          alerts?.arrivals(arrivals);
         }
         setOrders(d.orders);
         setStats(d.stats);
         onNewCount(d.stats.counts.new ?? 0);
+        alerts?.setPending(d.stats.counts.new ?? 0);
       } catch {
         /* keep the last list on a network blip */
       } finally {
         setLoading(false);
       }
     },
-    [filter, sound, toast, onNewCount]
+    [filter, alerts, toast, onNewCount]
   );
 
   useEffect(() => {
     const t = window.setInterval(() => load(), 10000);
-    return () => window.clearInterval(t);
-  }, [load]);
+    alerts?.setRefresher(() => load());
+    return () => {
+      window.clearInterval(t);
+      alerts?.setRefresher(null);
+    };
+  }, [load, alerts]);
+
+  useEffect(() => {
+    alerts?.setPending(initialStats.counts.new ?? 0);
+    // Only on first load; later counts come from load().
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function setStatus(o: Order, status: OrderStatus) {
     if (status === "cancelled" && !window.confirm(`Cancel order #${o.orderNo}?`)) return;
@@ -175,14 +166,19 @@ export function OrdersPanel({
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => setSound((s) => { if (!s) chime(); return !s; })} className={cn("grid h-10 w-10 place-items-center rounded-full", sound ? "bg-[#1f8a3b] text-white" : "bg-white text-[#5a4239]")} aria-label={sound ? "Turn new-order sound off" : "Turn new-order sound on"} title="New-order sound">
-          {sound ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
+        <button
+          type="button"
+          onClick={() => (alerts?.on ? alerts.test() : alerts?.enable())}
+          className={cn("grid h-10 w-10 place-items-center rounded-full", alerts?.on ? "bg-[#1f8a3b] text-white" : "bg-white text-[#5a4239]")}
+          aria-label={alerts?.on ? "Play a test alert" : "Turn on new-order alerts"}
+          title={alerts?.on ? "Test alert" : "Turn on new-order alerts"}
+        >
+          {alerts?.on ? <BellRing className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
         </button>
         <button type="button" onClick={() => load()} className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#5a4239]" aria-label="Refresh">
           <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} />
         </button>
       </div>
-      {!sound && <p className="-mt-2 text-xs text-[#5a4239]">Tip: tap the bell to hear a sound when a new order comes in. The list refreshes by itself.</p>}
 
       {orders.length === 0 ? (
         <div className="rounded-3xl bg-white p-10 text-center text-[#5a4239]">No orders here yet.</div>

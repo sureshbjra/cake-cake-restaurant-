@@ -111,3 +111,16 @@ CREATE TABLE IF NOT EXISTS admin_google (
   admin_id  INT NOT NULL REFERENCES admins(id) ON DELETE CASCADE,
   added_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Browsers that get a Chrome notification for new orders (Web Push)
+CREATE TABLE IF NOT EXISTS push_subscriptions (
+  id          SERIAL PRIMARY KEY,
+  admin_id    INT NOT NULL REFERENCES admins(id) ON DELETE CASCADE,
+  endpoint    TEXT NOT NULL UNIQUE,
+  p256dh      TEXT NOT NULL,
+  auth        TEXT NOT NULL,
+  user_agent  TEXT NOT NULL DEFAULT '',
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_ok     TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS push_subscriptions_admin_idx ON push_subscriptions (admin_id);

@@ -7,6 +7,7 @@ import type { MenuCategory, Order, ShopSettings } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { MughalLogo } from "@/components/mughlai-ornaments";
 import { ToastProvider } from "@/components/admin/ui";
+import { AlertsBar, AlertsProvider } from "@/components/admin/order-alerts";
 import { OrdersPanel, type OrderStats } from "@/components/admin/orders-panel";
 import { MenuPanel } from "@/components/admin/menu-panel";
 import { SettingsPanel } from "@/components/admin/settings-panel";
@@ -33,6 +34,7 @@ export function AdminDashboard(props: {
 
   return (
     <ToastProvider>
+      <AlertsProvider>
       <header className="sticky top-0 z-40 bg-[#26130e] text-[#faf1e6] shadow-lg">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <MughalLogo light />
@@ -72,6 +74,7 @@ export function AdminDashboard(props: {
           ))}
         </nav>
       </header>
+      <AlertsBar />
       <main className="mx-auto max-w-6xl px-3 py-5 pb-24 sm:px-4">
         <div hidden={tab !== "orders"}>
           <OrdersPanel initialOrders={props.initialOrders} initialStats={props.initialStats} onNewCount={setNewCount} />
@@ -79,6 +82,7 @@ export function AdminDashboard(props: {
         {tab === "menu" && <MenuPanel initial={props.initialMenu} />}
         {tab === "settings" && <SettingsPanel initial={props.initialSettings} username={props.username} />}
       </main>
+      </AlertsProvider>
     </ToastProvider>
   );
 }

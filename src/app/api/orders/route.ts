@@ -1,8 +1,10 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { createOrder, OrderError } from "@/server/orders";
 import { getSettings } from "@/server/settings";
 import { getCustomer } from "@/server/customer";
+import { notifyNewOrder } from "@/server/push";
+import { siteOrigin } from "@/server/google";
 import { clientIp, jsonError, rateLimit, sameOrigin } from "@/server/guard";
 
 const schema = z.object({
@@ -60,6 +62,9 @@ export async function POST(req: NextRequest) {
       customerId: (await getCustomer())?.id ?? null,
       lines: data.lines,
     });
+    const origin = siteOrigin(req);
+    // Tell the dashboard browsers after the customer has their answer.
+    after(() => notifyNewOrder(out.publicCode, origin).catch((e) => console.error("new-order push failed", e)));
     return NextResponse.json(out, { status: 201 });
   } catch (e) {
     if (e instanceof OrderError) return jsonError(e.message, e.status);
